@@ -1,8 +1,8 @@
-"""Compare historical records to original, pre-refactor source fingerprints.
+"""Compare archived results with the source versions used to generate them.
 
-The old records cannot verify the new package: public-path edits necessarily
-change source hashes. The original fingerprints were checked during migration
-and retained separately, without relabeling old results as new runs.
+These fingerprints identify the original experimental code. They differ from
+the packaged modules, whose imports and paths have changed. Matching a saved
+fingerprint checks historical provenance; it does not repeat a calculation.
 """
 
 import json

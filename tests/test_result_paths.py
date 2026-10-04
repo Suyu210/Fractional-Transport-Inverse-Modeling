@@ -1,4 +1,4 @@
-"""Publication refactoring must not write into archived evidence."""
+"""Experiment outputs stay separate from archived evidence."""
 
 import importlib
 import tempfile
@@ -9,7 +9,7 @@ from unittest.mock import patch
 from ftim import paths
 
 
-class PublicPathTests(unittest.TestCase):
+class ResultPathTests(unittest.TestCase):
     def test_result_reads_prefer_fresh_file_and_fall_back_per_file(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

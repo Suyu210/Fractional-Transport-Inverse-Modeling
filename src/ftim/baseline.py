@@ -1,17 +1,13 @@
-"""Adapted four-continuum baseline supplied in the research materials.
+"""Four-continuum shale-gas transport with reflected spatial operators.
 
-The project correction changes the Knudsen porosity exponent to -1/3.
-The legacy optimization entry is retained for traceability but is not invoked
-by this module. See README.md for contribution and release boundaries.
+Adapted from the solver supplied through the supervising research project.
+This version uses the corrected Knudsen porosity exponent of -1/3.
 
-Original description: standalone solver for the four user-specified Riesz shale-gas equations.
-
-Modified version with improved optimization strategy:
-- First calibrate the unreported NF parameters (k_nf0, phi_nf0, well_index_multiplier)
-  using the integer model.
-- Then perform sequential multistart history matching for fractional orders,
-  starting from the improved integer solution.
-- No hardcoded multiplier values from previous runs.
+The inherited calibration routine first fits NF permeability, NF porosity,
+and the well-index multiplier with the integer model, then uses sequential
+multistart least squares for the spatial fractional configurations. It is
+available as ``legacy_main`` and is not run when this module is invoked.
+The later controlled comparisons use separate experiment drivers.
 """
 
 from __future__ import annotations

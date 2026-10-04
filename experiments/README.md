@@ -9,13 +9,22 @@ python -m ftim.smoke
 python experiments/verify_saved_parameters.py
 ```
 
-The package is intended for an editable checkout: the code, data, configurations, and historical evidence stay together. The local verification environment used Python 3.14.3, NumPy 2.4.4, SciPy 1.18.0, and Matplotlib 3.10.9. The dependency ranges in `pyproject.toml` are compatibility requirements, not evidence that every allowed combination was tested.
+To regenerate the three overview figures from archived experiment results:
+
+```sh
+python experiments/render_summary.py
+python experiments/render_research_figures.py
+```
+
+These commands reconstruct strict-comparison metrics and plot the reduced-memory and spatial-inference results. They do not simulate new observations or repeat fitting. The memory chart recomputes pooled and window-specific log RMSE directly from saved predictions; the spatial chart reads saved selection rates, grid summaries, and the archived generating protocol.
+
+The package is intended for an editable checkout: the code, data, configurations, and historical evidence stay together. The verification run on 2026-10-04 used Python 3.14.3, NumPy 2.4.4, SciPy 1.18.0, and Matplotlib 3.10.9. The dependency ranges in `pyproject.toml` are compatibility requirements, not evidence that every allowed combination was tested.
 
 The smoke run checks a reflected spatial operator, the integer Caputo limit, and one five-day step of the coupled four-continuum model. It uses previously calibrated integer parameters and performs no fitting. Its JSON is written to `outputs/smoke/smoke_results.json`.
 
-`verify_saved_parameters.py` checks the public solver against the archived corrected strict comparison. It runs the saved integer, diffusion/NF-fractional, and full-spatial-fractional parameter sets once each, using the original 25 observation times plus time zero, BDF tolerances `rtol=3e-5`, `atol=1e-7`, and a maximum step of 20 days. The new predictions, maximum errors, RMSE differences, per-model time, environment, and parameter/source hashes are written to `outputs/saved_parameter_check/`. This verifies the forward calculation after migration; it does not repeat calibration or order selection. Its agreement tolerances (`atol=1e-8`, `rtol=1e-7`) apply to fresh versus archived predictions, not the observation noise.
+`verify_saved_parameters.py` checks the packaged solver against the archived corrected strict comparison. It runs the saved integer, diffusion/NF-fractional, and full-spatial-fractional parameter sets once each, using the original 25 observation times plus time zero, BDF tolerances `rtol=3e-5`, `atol=1e-7`, and a maximum step of 20 days. The new predictions, maximum errors, RMSE differences, per-model time, environment, and parameter/source hashes are written to `outputs/saved_parameter_check/`. This verifies the forward calculation; it does not repeat calibration or order selection. Its agreement tolerances (`atol=1e-8`, `rtol=1e-7`) apply to fresh versus archived predictions, not the observation noise.
 
-The local verification completed these three forward solves in 69.47 seconds. Every prediction and the corresponding training, post-800, and all-data RMSE values matched the archived strict result exactly in the tested environment.
+The 2026-10-04 verification completed these three forward solves in 64.16 seconds. Every prediction and the corresponding training, post-800, and all-data RMSE values matched the archived strict result exactly in the tested environment.
 
 ## Evidence and output locations
 
@@ -41,18 +50,18 @@ Each command is run from the installed checkout. `--help` displays the purpose w
 | Coupled kerogen memory and independent-channel design | `python -m ftim.validate_ke_time_memory_pde` | corrected strict result and memory protocol | `ke_time_memory_pde_20260816`; full coupled PDE, desorption controls, new-well/pressure design, and time-step convergence. Independent field data remain absent. |
 | Time-order selection conditional on fixed spatial profiles | `python -m ftim.validate_time_fractional_staged` | corrected strict result, prior memory result, and staged protocol | `time_fractional_staged_20260818`; 18 PDE cases under two frozen NF-space profiles, with strong integer-time controls. |
 
-Several full-PDE and optimization studies can take minutes or longer. Historical result files sometimes report a sub-second **cache-aware orchestration** time, which is not the cost of computing all PDE solutions. The local public-version review reran the complete spatial-scale stability study in 33.15 seconds; its decision and all synthetic gate values matched the archived result. The expensive calibration and the other full historical studies were not rerun. Consult the [results](../reports/README.md) for the explicit distinction between archived evidence and fresh verification.
+Several full-PDE and optimization studies can take minutes or longer. Historical result files sometimes report a sub-second **cache-aware orchestration** time, which is not the cost of computing all PDE solutions. The 2026-10-04 spatial-scale stability run took 33.15 seconds; its decision and all synthetic gate values matched the archived result. The expensive calibration and the other full historical studies were not rerun. Consult the [results](../reports/README.md) for the explicit distinction between archived evidence and fresh verification.
 
 ## Baseline and historical comparisons
 
 `ftim.baseline` is an adapted supplied solver. It provides the four-continuum equations, reflected spatial operator, integer flow, and BDF integration used by the later checks. The project correction changes the Knudsen porosity exponent from `+1/3` to `-1/3`. The older optimization is retained as `legacy_main` for traceability and is not a default command. Its asymmetric calibration and parameter counting are not the protocol of the corrected studies above.
 
-The original 1600-day strict-control artifact has no identified generating script in the reviewed materials. The professor-code well-index audit and Figure 2 reproduction are represented as historical evidence, with their scope and limitations in the reports; the teacher-supplied optimized script is not silently substituted for the corrected baseline.
+The original 1600-day strict-control artifact has no identified generating script in the reviewed materials. The professor-code well-index audit and Figure 2 reproduction are represented as historical evidence, with their scope and limitations in the reports; the supplied optimized script and corrected baseline use different formula versions and calibration protocols.
 
 ## What the tests verify
 
-The 74 migrated checks comprise 38 mathematical/implementation/protocol checks and 36 archive checks. Two added path tests protect the archive from output writes and check file-wise fallback to historical inputs. The mathematical checks include Knudsen scaling, integer nesting, Caputo L1 convergence, mass conservation, nonnegativity, symmetric positive semidefinite graph operators, aggregation, and the short coupled PDE solve.
+The 74 original checks comprise 38 mathematical/implementation/protocol checks and 36 archive checks. Two added path tests protect the archive from output writes and check file-wise fallback to historical inputs. The mathematical checks include Knudsen scaling, integer nesting, Caputo L1 convergence, mass conservation, nonnegativity, symmetric positive semidefinite graph operators, aggregation, and the short coupled PDE solve.
 
 Five additional checkpoint regressions verify that changed common parameters, observations, or relevant source files invalidate cached results, while unchanged inputs can be resumed. The current total is 81 tests.
 
-Historical source hashes are compared against `tests/fixtures/historical_source_hashes.json`, which records the source fingerprints verified before migration. They are deliberately not compared to the refactored public source or relabeled as new-run hashes. The archive manifest separately records any privacy-only transformations to archived files.
+Historical source hashes are checked against `tests/fixtures/historical_source_hashes.json`, which records the code versions used in the original experiments. Fresh runs record the current package hashes. The archive manifest records the removal of private path fields from historical metadata.

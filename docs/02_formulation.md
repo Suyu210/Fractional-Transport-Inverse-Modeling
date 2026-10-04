@@ -1,6 +1,6 @@
 # From four-continuum conservation to inverse modeling
 
-This formulation explains the mathematical structure used in the project. The four-continuum framework and original spatial solver are inherited from the supervisor's model. The discussion distinguishes the implemented discrete model, simplified explanatory calculations, and proposed analysis.
+Four coupled inventories are the starting point. Spatial transport redistributes their contents, exchange moves gas between continua, and the well turns the resulting state into a single production signal. This formulation follows that chain, then introduces temporal memory and finite interaction lengths as separate extensions. The four-continuum framework and original spatial solver come from the supervising research project.
 
 ```mermaid
 flowchart TD
@@ -105,7 +105,7 @@ Changing `D_2` rescales the decay spectrum; changing `s` changes relative decay 
 
 The implemented two-dimensional operator sums one-dimensional operators along the coordinate axes. On the whole space its constant-coefficient transport generator has symbol `-(|xi_x|^s + |xi_y|^s)`, which generally differs from the rotationally invariant generator symbol `-(xi_x^2 + xi_y^2)^(s/2)`. Finite-domain fractional operators also require explicit boundary definitions; [Lischke et al., *What Is the Fractional Laplacian?*](https://arxiv.org/abs/1801.09767) discuss why different definitions have different boundary behavior.
 
-The three historical spatial configurations are:
+The three spatial configurations compared in the historical and corrected studies are:
 
 | Configuration | Kerogen/matrix Knudsen terms | Kerogen/matrix pressure terms | Natural-fracture pressure term | Other terms |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ Hydraulic-fracture transport and surface diffusion remain local; the base model 
 
 ## 3. Constitutive conventions and the well observation
 
-The corrected development branch uses this Knudsen closure:
+The corrected spatial model uses this Knudsen closure:
 
 ```math
 D_K=\frac{16}{3}\phi^{-1/3}
@@ -133,7 +133,7 @@ D_{K,pore}=\frac{2r}{3}\sqrt{\frac{8RT}{\pi M_g}},
 \qquad \tau=\phi^{-1/3}.
 ```
 
-The manuscript-reproduction branch uses the earlier positive porosity exponent. These are different constitutive versions, with coefficient ratio `phi^(-2/3)`. The internal derivation and regression tests support the corrected branch under the stated closure; exact correspondence to the original published constitutive definitions remains a provenance question. A change of tortuosity or effective-diffusivity convention must also change the associated flux convention explicitly.
+The manuscript-reproduction branch uses the earlier positive porosity exponent. These are different constitutive versions, with coefficient ratio `phi^(-2/3)`. The derivation above and the regression tests establish the corrected exponent under this closure. Its correspondence to the original published constitutive definitions remains unresolved. A change of tortuosity or effective-diffusivity convention must also change the associated flux convention explicitly.
 
 The output is a nonlinear observation of the state:
 
@@ -178,4 +178,4 @@ w_{ij}^{finite}=w_{ij}^{Riesz}
 
 Here `ell` is a cutoff length and `ell_t` a tempering length, both distinct from grid spacing and `L_ref`. This is a modification of the project's coordinate-separable discrete operator. It is not an established discretization of a rotationally invariant continuous kernel. Exponential tempering has a separate mathematical literature, including [Zhang, Deng, and Karniadakis (2018)](https://doi.org/10.1137/17M1151791); that theory does not automatically validate this implementation.
 
-See [methods](03_methods.md) for the discrete construction and [evaluation](04_evaluation.md) for what is actually tested.
+The [model-component reference](model_components.md) expands the constitutive closures, exchange terms, and well coupling. See [methods](03_methods.md) for the discrete construction and [evaluation](04_evaluation.md) for what is actually tested.

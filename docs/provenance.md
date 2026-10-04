@@ -1,23 +1,21 @@
-# Method, code, and evidence provenance
+# Sources and attribution
 
-The four-continuum physical model and the original solver were supplied through the supervising research project. The spatial solver is an adaptation of that baseline. It is not presented as a wholly independent solver invention by the repository maintainer.
+The four-continuum physical model and original spatial solver were supplied through the supervising research project. FTIM adapts that baseline and collects the subsequent formula audit, controlled model comparisons, memory experiments, spatial prototypes, and numerical reproduction studies. Attribution to the supervising project applies to the inherited model and code; the repository does not assign sole authorship of the subsequent work.
 
-The subsequent project material contains a constitutive-formula audit and correction, controlled comparisons, reduced and full-PDE time-memory experiments, spatial-grid and finite-range prototypes, synthetic recovery checks, and manuscript/figure consistency work. This repository organizes those research outputs and their limitations. Exact individual contribution allocation, collaborator names, and redistribution permission for inherited code still require confirmation. No software licence or author declaration has been inferred from file ownership or account names.
-
-| Component | Origin and interpretation |
+| Component | Source and role |
 |---|---|
-| Four-continuum physical model and baseline solver | Inherited supervising-project material, subsequently adapted; established physical closures and numerical methods retain their original roles. |
-| Corrected Knudsen coefficient | Project correction to the inherited porosity exponent under the stated closure; this is not a new universal transport law. |
-| Validation modules and numerical records | Subsequent project experiments. Their presence establishes implemented analyses, not sole personal authorship. |
-| Riesz operators, Grünwald differences, BDF, TRF, Nelder-Mead, Caputo/L1, SVD and Galerkin projection | Existing mathematical and numerical tools applied to this model and its validation questions. |
-| English research documentation and relative-path package | Organization of the current review edition; numerical assumptions and historical outcomes are retained. |
+| Four-continuum physical model and baseline solver | Supplied through the supervising research project; the starting point for the spatial model and later controlled comparisons. |
+| Knudsen coefficient correction | Audit of the inherited porosity exponent under the capillary/tortuosity closure stated in [the formulation](02_formulation.md). |
+| Validation modules and numerical records | Subsequent project experiments: common-parameter controls, reduced and full-PDE memory, grid effects, finite interaction lengths, and synthetic recovery. |
+| Riesz operators, Grünwald differences, BDF, TRF, Nelder–Mead, Caputo/L1, SVD, and Galerkin projection | Established mathematical and numerical methods; their roles and supporting references are given in [methods](03_methods.md). |
+| English documentation and Python package | A reorganized account of the research, with repository-relative inputs and separate destinations for new runs. |
 
-The current local edition has no redistribution licence. Before publication, confirm inherited-code permission, attribution, data conditions, and an appropriate licence. Original manuscripts, correspondence, source PDFs, document revision histories, and private work notes remain outside this repository.
+No software or data redistribution licence is granted by this repository. The production-data source and its unresolved provenance are described in [data/README.md](../data/README.md).
 
-## Historical evidence versus new execution
+## Reading the numerical archive
 
-[The archive manifest](../reports/archive/manifest.json) records original and review-edition hashes for selected numerical artifacts. Some JSON metadata contained private machine paths; those strings were removed without changing numerical fields. Original code hashes recorded inside historical results identify their historical source version, not the reorganized package. Historical computation times and environment versions are likewise not measurements of the current edition.
+[The archive manifest](../reports/archive/manifest.json) records source and repository-file hashes. Private machine-path strings were removed from some JSON metadata; numerical fields were preserved. Source hashes embedded in historical result files identify the code used for those experiments. Their recorded environments and computation times also belong to those runs.
 
-Archive records retain their original protocol names and decisions, including historical uses of words such as `strict` and `independent`. [The coverage guide](../reports/coverage.md) explains where later audits narrow those labels. Fresh execution writes to `outputs/`, while `reports/archive/` remains unchanged.
+The archive retains the original protocol names. Some use “strict,” “blind holdout,” or “independent” more broadly than the later analysis supports: exclusion from one fit differs from an untouched development dataset, and an independent synthetic channel differs from an independent field measurement. The [experiment index](../reports/coverage.md) identifies the design of each comparison.
 
-See [local validation](../reports/local_validation.md) for exactly which tests and experiments were rerun for this edition.
+New calculations write to `outputs/`. Saved results remain in `reports/archive/`; [numerical verification](../reports/numerical_verification.md) records the tests and experiments repeated with the packaged solver.

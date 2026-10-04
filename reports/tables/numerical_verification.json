@@ -1,12 +1,11 @@
 {
-  "review_date": "2026-10-04",
   "tests": {
     "passed": 81,
     "subtests_passed": 36,
     "command": "python -m pytest -q"
   },
   "smoke": {
-    "kind": "fresh_public_package_smoke_check",
+    "kind": "coupled_transport_smoke_check",
     "scope": "Operator invariants, integer time limit, and one 5-day PDE step; no refitting or physical confirmation.",
     "passed": true,
     "checks": {
@@ -27,24 +26,24 @@
     },
     "parameter_input_role": "Previously calibrated integer parameters; this check does not repeat calibration.",
     "parameter_input_sha256": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
-    "elapsed_seconds": 0.19280260000232374,
+    "elapsed_seconds": 0.2180540999979712,
     "environment": {
       "python": "3.14.3",
       "numpy": "2.4.4",
       "scipy": "1.18.0"
     },
     "source_sha256": {
-      "baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+      "baseline.py": "4fc248e281c7b57ef2bbe6bc93d18d26e85c76ff8133f7eb8008b7e295113bd8",
       "fractional_reduced_model.py": "d6a67deef5e3f0dc4b6bb2ed9fa6dae36145de9afe38ab3ca786cd901a1b9de3",
       "ke_time_memory_pde.py": "b8cca73f2eb6126f5b5432bb85f005c5f4000dfb34ecb80668b8ba9c00273bf3",
-      "smoke.py": "9ada89534a2341044ac9e6656b828b074efc9027bfe2cac22728134757ce4764"
+      "smoke.py": "94d6352cf3e5a3b3fe32f1463ddcae2c46ca7e98e07a4f0f107f22e78ab245b9"
     }
   },
   "saved_parameter_forward_check": {
-    "kind": "fresh_public_solver_saved_parameter_forward_check",
+    "kind": "saved_parameter_forward_check",
     "passed": true,
     "scope": "Three BDF forward solves using archived fitted parameters; no calibration or fractional-order search was repeated.",
-    "evidence_boundary": "The 25 observations remain development data. Agreement verifies the code migration, not parameter identifiability or physical confirmation.",
+    "evidence_boundary": "The 25 observations remain development data. Agreement verifies forward prediction reproducibility, not parameter identifiability or physical confirmation.",
     "solver_settings": {
       "method": "BDF",
       "rtol": 3e-05,
@@ -87,7 +86,7 @@
         "passed_prediction_agreement": true,
         "finite_states": true,
         "nonnegative_rates": true,
-        "elapsed_seconds": 18.95918530000199,
+        "elapsed_seconds": 17.155311400005303,
         "prediction_max_absolute_error_1e5_m3_day": 0.0,
         "prediction_difference_rmse_1e5_m3_day": 0.0,
         "metrics": {
@@ -128,7 +127,7 @@
         "passed_prediction_agreement": true,
         "finite_states": true,
         "nonnegative_rates": true,
-        "elapsed_seconds": 22.17085959999531,
+        "elapsed_seconds": 20.185444499998994,
         "prediction_max_absolute_error_1e5_m3_day": 0.0,
         "prediction_difference_rmse_1e5_m3_day": 0.0,
         "metrics": {
@@ -169,7 +168,7 @@
         "passed_prediction_agreement": true,
         "finite_states": true,
         "nonnegative_rates": true,
-        "elapsed_seconds": 28.33916339999996,
+        "elapsed_seconds": 26.815335300001607,
         "prediction_max_absolute_error_1e5_m3_day": 0.0,
         "prediction_difference_rmse_1e5_m3_day": 0.0,
         "metrics": {
@@ -208,8 +207,8 @@
       }
     },
     "provenance": {
-      "created_utc": "2026-10-04T17:51:19.001430+00:00",
-      "elapsed_seconds": 69.47421290000057,
+      "created_utc": "2026-10-04T18:12:00.070600+00:00",
+      "elapsed_seconds": 64.1612771,
       "python": "3.14.3",
       "numpy": "2.4.4",
       "scipy": "1.18.0",
@@ -219,9 +218,9 @@
         "barnett_digitized.csv": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418"
       },
       "source_sha256": {
-        "baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+        "baseline.py": "4fc248e281c7b57ef2bbe6bc93d18d26e85c76ff8133f7eb8008b7e295113bd8",
         "rerun_knudsen_fixed.py": "793b7eb76be3a9ce90fb62aa7e6854024708b130d68d06883944091f66a9d4d4",
-        "verify_saved_parameters.py": "782697522d299e81445082a493a9aa3a0bb7249d2cf771534ccd377fd0f67355"
+        "verify_saved_parameters.py": "33a7146e038da932c48f95bfb299fa8ae41f251111a6ba9e54af34a7ed22cc74"
       }
     }
   },
@@ -269,15 +268,20 @@
       "all_synthetic_gates_pass": false
     },
     "synthetic_gate_analysis_matches_archive": true,
-    "scope": "Fresh synthetic study; Barnett component reanalyses historical grid runs."
+    "scope": "Fresh synthetic study; Barnett component reanalyses historical grid runs.",
+    "source_sha256": {
+      "src/ftim/paths.py": "939a3f9deac605c6e6718a3e29fa382a4438381711b70768233b4e86ce40972c",
+      "src/ftim/spatial_multiscale_models.py": "647689f64940abb64080707f5486f1f283ddf6148fc8696ab95702738bf03478",
+      "src/ftim/validate_spatial_scale_stability.py": "d19364238019d2e97e5bfd44048200f6dffc253320644df8375e1186aad2a809"
+    }
   },
   "current_python_source_sha256": {
-    "src/ftim/baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+    "src/ftim/baseline.py": "4fc248e281c7b57ef2bbe6bc93d18d26e85c76ff8133f7eb8008b7e295113bd8",
     "src/ftim/fractional_reduced_model.py": "d6a67deef5e3f0dc4b6bb2ed9fa6dae36145de9afe38ab3ca786cd901a1b9de3",
     "src/ftim/ke_time_memory_pde.py": "b8cca73f2eb6126f5b5432bb85f005c5f4000dfb34ecb80668b8ba9c00273bf3",
     "src/ftim/paths.py": "939a3f9deac605c6e6718a3e29fa382a4438381711b70768233b4e86ce40972c",
     "src/ftim/rerun_knudsen_fixed.py": "793b7eb76be3a9ce90fb62aa7e6854024708b130d68d06883944091f66a9d4d4",
-    "src/ftim/smoke.py": "9ada89534a2341044ac9e6656b828b074efc9027bfe2cac22728134757ce4764",
+    "src/ftim/smoke.py": "94d6352cf3e5a3b3fe32f1463ddcae2c46ca7e98e07a4f0f107f22e78ab245b9",
     "src/ftim/spatial_multiscale_models.py": "647689f64940abb64080707f5486f1f283ddf6148fc8696ab95702738bf03478",
     "src/ftim/validate_fractional_value.py": "e7537a0878cdd3267e8fcc6e697d616ef4107a57e7cb020ef28edd6e7d0ec758",
     "src/ftim/validate_ke_time_memory_pde.py": "bb883409fbe50f100825427a8a9c679afd8cd45c5ecf5cd498c20bf813f93d02",
@@ -286,16 +290,17 @@
     "src/ftim/validate_spatial_scale_stability.py": "d19364238019d2e97e5bfd44048200f6dffc253320644df8375e1186aad2a809",
     "src/ftim/validate_time_fractional_staged.py": "9e8e6fbe84eb5ff820e009e97cf3771fdbdeb23c2820fbe19c102ebbb0762661",
     "src/ftim/__init__.py": "61542148d98fd0fe57ea1aa240f956c21a4921587e4044b16a885d2cf0ed8e47",
+    "experiments/render_research_figures.py": "69773792e6658f36572e19cb87068c99bfb67e1daf3883a40ed53c22672b398f",
     "experiments/render_summary.py": "8a92d492fd1e535eaba5356448d64f25ef09e0de1548834e4e5c547d5eae5130",
-    "experiments/verify_saved_parameters.py": "782697522d299e81445082a493a9aa3a0bb7249d2cf771534ccd377fd0f67355",
-    "tests/historical_provenance.py": "32abadcbfaf84f3b747d7db161b9b122689f40b71391e6a366534ceacc32d664",
+    "experiments/verify_saved_parameters.py": "33a7146e038da932c48f95bfb299fa8ae41f251111a6ba9e54af34a7ed22cc74",
+    "tests/historical_provenance.py": "098a8c1b5b223ee29b7606b8ea7a574048f605d48a05bbfd7d46d0aac3928f1f",
     "tests/test_checkpoint_dependencies.py": "8a61fba81be4cd2dde50caae324298a5e678ab1f4fea315a6ca4a58bdd70c748",
     "tests/test_fractional_reduced_model.py": "c480c1e926efbf66fc544efc910a270dcb229f3b249cfcdac7750dc72d08f020",
     "tests/test_fractional_value_artifacts.py": "0e9e842f5cd14709b498fefcdef8eadffb9da8fa9682f5190db20dcd7d27ae5e",
     "tests/test_ke_time_memory_pde.py": "2805f467a367a1d5526aebf9e6d2f2002c3f8037b8d07a014335add4483d2b50",
     "tests/test_ke_time_memory_pde_artifacts.py": "3905f9d2fd8c8114df26a91cd2013788fd461360e63540cbdc42849e77f492e2",
     "tests/test_knudsen_formula.py": "283fb9ddd4b7cde2fb53b7882038469f4f55a30879161e172930fb9dd5a81d8d",
-    "tests/test_public_paths.py": "d05cd3a77e0a08053c085c68068f35e15f54ddd9b0aa77e44f7a7f9ed47ecb2b",
+    "tests/test_result_paths.py": "1d9d5d2b451280cfbca3df8e674b7669b34d5800fc93f7dc60f4819232e0a254",
     "tests/test_spatial_grid_direction.py": "effcee22c42b79d5f396dba8499b64243aa11854791bac95cc1a18f76e5c3906",
     "tests/test_spatial_mechanism_artifacts.py": "9208ed2f1785ec055ebf0495328165deb6b0a609b8c33deb88e92137366a5b09",
     "tests/test_spatial_multiscale_models.py": "a377cbae5cb54f9f3b5323e4e9091f76c77f240271ab7971b4860c7c2188418c",
@@ -310,9 +315,20 @@
     "Independent field confirmation"
   ],
   "visual_check": {
-    "public_figures_opened": 24,
+    "repository_figures_opened": 26,
     "fresh_scale_figures_opened": 3,
-    "scope": "Visual layout and labels; historical legends interpreted with current protocol boundaries."
+    "summary_figures_added": [
+      "memory_comparison.png",
+      "spatial_inference.png"
+    ],
+    "scope": "Visual layout and labels; overview figures read archived data. All three memory forecast windows and biased cross-grid parameter estimates are displayed."
   },
-  "math_check_scope": "Static GitHub-specific syntax check only; no live GitHub front-end rendering verification."
+  "math_check_scope": "Static GitHub-specific syntax check only; no live GitHub front-end rendering verification.",
+  "verification_date": "2026-10-04",
+  "documentation_check": {
+    "markdown_files": 13,
+    "formulas_static_checked": 58,
+    "relative_file_links_checked": 180,
+    "live_github_rendering_checked": false
+  }
 }

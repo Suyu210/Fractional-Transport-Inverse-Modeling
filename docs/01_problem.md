@@ -2,7 +2,7 @@
 
 Shale gas is stored in low-permeability pores and adsorbed phases, while fractures provide comparatively rapid routes to a well. A declining production curve reflects the interaction of storage, exchange, transport, and the well connection. Several different mechanisms can produce similar curves. The research problem is therefore both a forward problem—constructing a conservative transport model—and an inverse problem—determining which of its mechanisms the observations can distinguish.
 
-This project builds on a supervisor-provided four-continuum model and associated solver. Its documented work includes model and implementation audits, numerical reproduction, controlled comparisons, reduced memory models, and spatial-scale prototypes. The repository does not claim that the underlying four-continuum model, all inherited code, or standard fractional-calculus methods were independently invented here. [Provenance](provenance.md) records the attribution and redistribution boundaries separately from numerical validation.
+An initially better fractional fit prompted the central question: **does the gain come from a different transport mechanism, or from the freedom to change the grid, well connection, and shared parameters?** The studies follow that question through controlled spatial comparisons, reduced memory models, full-PDE adsorption kinetics, and synthetic spatial observations. The four-continuum model and original solver were supplied through the supervising research project; [sources and attribution](provenance.md) describe that starting point.
 
 ## From heterogeneous storage to an observable signal
 
@@ -18,19 +18,19 @@ The initial spatial model replaces selected local transport terms by Riesz-type 
 
 The well observes only a compressed output of the internal dynamics. A `10 × 6` grid has 240 density states, whereas the development dataset has 17 production observations through day 800. Comparing these two counts alone does not establish non-identifiability: the equations constrain the states. The relevant difficulty is whether distinct parameter changes produce distinguishable output directions.
 
-## What the available evidence can support
+## One production curve, several possible explanations
 
 The historical case uses 25 approximately digitized production observations associated with a Barnett example: 17 early points and 8 later points. These are sampled gas rates, not a complete daily production record. The full sequence has informed model development, so the later points are a **development holdout**, even when an individual fitting run excludes them. Data provenance and permitted inputs are described in [data/README.md](../data/README.md).
 
 The project contains several complementary investigations:
 
-| Investigation | Question | Present evidence boundary |
+| Investigation | Question | Finding and scope |
 |---|---|---|
-| Four-continuum spatial model | Can nonlocal transport improve the production response? | Historical fits and controlled development comparisons; no unique recovery of field properties |
-| Well-index and parameter controls | Can shared parameters explain an apparent fractional improvement? | Conditional comparisons under specified optimization permissions |
-| Reduced Caputo relaxation | Can one memory order summarize a broad range of decay times? | A useful reduced prediction model on this development sequence |
-| Dynamic sorption in the full PDE | Does the same memory mechanism add value after physical storage and exchange are represented? | The reduced-model advantage did not establish an advantage in the full model |
-| Grid, finite-range, and local-refinement studies | Which spatial responses survive discretization and observation? | Operator tests and synthetic spatial experiments; stable physical parameter recovery remains unresolved |
+| Four-continuum spatial model | Can nonlocal transport improve the production response? | The corrected comparison leaves the local and nonlocal production curves nearly indistinguishable. |
+| Well-index and parameter controls | Can shared parameters explain an apparent fractional improvement? | Fine-grid well-index refitting accounts for the earlier apparent fit advantage within that control. |
+| Reduced Caputo relaxation | Can one memory order summarize a broad range of decay times? | Caputo improves pooled rolling prediction, while the biexponential wins the last window. |
+| Dynamic sorption in the full PDE | Does the same memory mechanism add value after physical storage and exchange are represented? | The fixed-space order profiles favor the integer-time endpoint. |
+| Grid, finite-range, and local-refinement studies | Which spatial responses survive discretization and observation? | Synthetic pressure can select the model family; cross-grid order and range recovery remain biased. |
 | Sensitivity and observation design | Which parameter combinations or measurements contain information? | Existing common-parameter SVD and synthetic controls; further conditional-order analysis is proposed |
 
 The [results](../reports/README.md) preserve both favorable and unfavorable findings. Historical manuscript reproduction, a corrected-formula comparison, and later mechanism experiments answer different questions; they are not one interchangeable benchmark.
@@ -39,6 +39,6 @@ The [results](../reports/README.md) preserve both favorable and unfavorable find
 
 The objective is to find a parsimonious transport description that preserves the mass-balance structure, has a defined spatial or temporal meaning, and improves predictions by more than numerical and observational uncertainty. A lower calibration error is one piece of evidence. It is insufficient by itself to establish a new mechanism or a unique physical parameter.
 
-Current work does not reconstruct a reservoir uniquely from a single production curve, validate fractional orders as fixed rock properties, or provide a production-ready reservoir simulator. No independent real desorption, pressure-interference, or new-well dataset has yet established those stronger claims. Synthetic experiments assess the ability of a specified method and observation design to recover a specified synthetic mechanism.
+The numerical studies concern one digitized development sequence and specified synthetic mechanisms. Field identification still requires independent measurements: controlled desorption for temporal kinetics, and spatial pressure, interference, or tracer responses for nonlocal transport. FTIM is a research implementation rather than a field-calibrated reservoir simulator.
 
-Continue with the [mathematical formulation](02_formulation.md), [numerical methods](03_methods.md), and [evaluation design](04_evaluation.md).
+Continue with the [mathematical formulation](02_formulation.md), [numerical methods](03_methods.md), and [evaluation design](04_evaluation.md). The [research questions](research_questions.md) trace the wider scope, including completed, deferred, and superseded directions.

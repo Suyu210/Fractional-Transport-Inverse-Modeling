@@ -1,12 +1,20 @@
-# Results and interpretation
+# What remains of a fractional-model advantage?
 
-The project asks whether a fractional transport or memory term adds identifiable information beyond a four-continuum integer model. The answer depends on the model, the observation channel and the comparison protocol. The archived results support a useful reduced temporal model and several numerical prototypes; they do not establish a fractional transport law or improved field forecasting for the complete reservoir model.
+The historical production fits looked promising: fractional curves followed the data more closely. The well-index control and the corrected, shared-parameter comparison each undermine a mechanism-based interpretation of that advantage. Temporal memory produces a different result: it helps a small relaxation model predict the decline, but its advantage disappears against strong integer controls in the full four-continuum model. Additional pressure observations make some nonlocal responses distinguishable in synthetic tests, while cross-grid inversion exposes a separate problem with parameter recovery.
 
-The [coverage ledger](coverage.md) lists every substantive experiment family, its baselines, failed alternatives and unfinished questions. The [archive manifest](archive/manifest.json) records file provenance and public-file hashes.
+The sections below organize the evidence by comparison question, rather than by run date. The [experiment index](coverage.md) contains every archived experiment family, including failed alternatives and unfinished questions. The [archive manifest](archive/manifest.json) records their file provenance.
 
-## Spatial transport: compare on equal terms
+## 1. Well-index calibration can account for the apparent gain
 
-The main corrected-formula experiment uses a common 10 × 6 grid, fits three shared parameters in the integer model, freezes them, and adds only three spatial orders in each fractional candidate. Seventeen observations at or before day 800 determine the fit; eight later observations are excluded from that run's fitting and order selection. Production RMSE is in units of 10⁵ m³/day.
+An earlier comparison lowered training RMSE from **0.188415** to approximately **0.133984** after moving to a finer grid and refitting the fractional model. The integer model had not received the same calibration freedom. In the [well-index control](archive/well_index_control/fair_integer_control_results.json), refitting its well connection on that fine grid reached **0.133983**.
+
+Within this control, the well connection accounts for the apparent fractional gain. That matters physically: the well index changes extraction and the subsequent reservoir state, rather than merely scaling a plotted curve. Grid resolution and well calibration therefore belong in the comparison design.
+
+This control uses the earlier positive-exponent Knudsen closure. Its absolute errors remain separate from the corrected model below.
+
+## 2. Correcting the formula and fixing the common parameters left almost no spatial gain
+
+The corrected experiment uses a common 10 × 6 grid and the negative porosity exponent in the Knudsen closure. It fits three shared parameters in the integer model, freezes them, and searches three spatial orders in each fractional candidate. Seventeen observations through day 800 determine the fit; eight later observations are excluded from that run's fitting and order selection. Production RMSE is in units of 10⁵ m³/day.
 
 | Model | Counted parameters | Training RMSE | Training AICc | Later-period RMSE |
 |---|---:|---:|---:|---:|
@@ -14,36 +22,59 @@ The main corrected-formula experiment uses a common 10 × 6 grid, fits three sha
 | Fractional diffusion + NF transport | 6 | 0.13521999 | −47.6290 | 0.22139841 |
 | Full spatial fractional candidate | 6 | 0.13522492 | −47.6277 | 0.22139985 |
 
-The diffusion + NF candidate improves later-period RMSE by about **0.000535%**. All tested order combinations lie within 1% of their family's minimum training SSE. Shared-parameter optimization reaches its evaluation budget, and the preferred orders change between passes while the predictions barely change. These are conditional fits to a weakly informative inverse problem. See the [full metrics and order search](archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics.json), [first pass](archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics_pass1.json) and [observation-level predictions](archive/barnett_knudsen_fixed_strict_20260815/predictions_at_observations.csv).
+The diffusion + NF candidate improves later-period RMSE by about **0.000535%**. All tested order combinations lie within 1% of their family's minimum training SSE. The preferred orders change between calibration passes while the predictions barely move; common-parameter optimization also reaches its evaluation budget. The stored noninteger optima therefore offer little evidence for a resolved physical order. AICc favors the simpler integer model.
 
-The public-version checks [recomputed RMSE, MAE and SSE](tables/strict_metrics_recomputed.csv) from those archived predictions and produced a [comparison figure](figures/strict_comparison.png). This verifies the reported arithmetic and displays the saved predictions; it is not a new parameter optimization.
+![Corrected spatial comparison and prediction differences](figures/strict_comparison.png)
 
-An earlier comparison appeared to improve training RMSE from 0.188415 to approximately 0.133984 after moving to a finer grid. A [well-index control](archive/well_index_control/fair_integer_control_results.json) lets the integer model refit the same well connection on that grid and reaches **0.133983**. Unequal calibration permissions can therefore account for the apparent advantage in this control. This control deliberately inherits the older positive-exponent Knudsen closure; its absolute errors must not be pooled with the corrected-formula table above.
+*These are the saved corrected-model predictions. [RMSE, MAE, and SSE](tables/strict_metrics_recomputed.csv) were reconstructed from the observation-level data; the figure does not add a new optimization.*
 
-## Temporal memory: distinguish compression from physical identification
+The [final metrics and order search](archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics.json), [first pass](archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics_pass1.json), and [25 predictions](archive/barnett_knudsen_fixed_strict_20260815/predictions_at_observations.csv) show how this conclusion follows from the calculation. The earlier [21/4 comparison](archive/barnett_1600day_strict_control/barnett_1600_strict_control_metrics.json), split at day 1240, uses a different protocol. [Figure 2 reproduction](archive/historical_figure2/figure2_reproduction_metrics.json) checks the historical forward curves at rounded parameters.
 
-The reduced relaxation experiment compares single exponential, biexponential and Caputo models using the same log-rate objective. Across three rolling forecast windows, the pooled log-RMSE is 0.903451, 0.293767 and **0.266534**, respectively. Caputo improves on the biexponential by about 9.27% with one fewer parameter, but loses the final window. A profile, 120 block-bootstrap replicates, 720 synthetic positive/negative controls and a time-step study support this development result. See the [reduced-model evidence](archive/fractional_value_validation_20260816/validation_results.json) and [rolling predictions](archive/fractional_value_validation_20260816/rolling_predictions.csv).
+## 3. Memory helped the reduced model, but added little to the full PDE
 
-That gain does not carry over to the complete four-continuum model. When Caputo memory acts only in dynamic kerogen adsorption while ordinary total mass conservation is retained, the [complete-PDE comparison](archive/ke_time_memory_pde_20260816/ke_time_memory_pde_results.json) fails against the strongest integer alternatives. A later [staged experiment](archive/time_fractional_staged_20260818/time_fractional_staged_results.json) fixes the spatial operators, shared parameters and well index, then selects one temporal order under two spatial conditions. Both order profiles favor **α = 1** once the integer endpoint is included.
+A small relaxation model asks whether one memory order can summarize a wide range of decay times. Single exponential, biexponential, and Caputo models were fitted with the same log-rate objective. Across three rolling forecast windows:
 
-Synthetic pressure-step desorption can distinguish the chosen Caputo truth at the specified noise levels: the main positive selection rate is 95%, and integer false selection is 4.17%. The synthetic new-well/pressure design fails its discrimination gate. These experiments assess possible measurements; there are no real independent desorption, pressure or new-well observations in this evidence set.
+| Reduced model | Parameters | Pooled log-RMSE |
+|---|---:|---:|
+| Single exponential | 2 | 0.903451 |
+| Biexponential | 4 | 0.293767 |
+| Caputo relaxation | 3 | **0.266534** |
 
-## Spatial resolution and finite interaction lengths
+Caputo improves on the biexponential by about **9.27%**, using one fewer parameter. It wins two windows and loses the final one. An order profile, 120 block-bootstrap replicates, 720 synthetic positive/negative controls, and a time-step study support this development comparison. The [reduced-model record](archive/fractional_value_validation_20260816/validation_results.json) and [rolling predictions](archive/fractional_value_validation_20260816/rolling_predictions.csv) retain the individual windows and controls.
 
-An [operator and production grid study](archive/spatial_grid_direction_20260816/grid_direction_results.json) finds that coarse grids attenuate isolated nonlocal operator differences. In the complete model, however, the fractional production signal remains much smaller than ordinary grid changes. Refining the full domain does not produce a useful predictive gain in this setup.
+The complete model already contains several coupled storage and exchange processes. Adding Caputo kinetics to kerogen adsorption consequently asks a harder question: does memory help after those processes are explicitly represented? Ordinary total mass conservation is retained while the adsorption populations carry the memory.
 
-The [finite-range and local-refinement experiments](archive/spatial_mechanism_direction_20260816/spatial_mechanism_results.json) test a different question: whether spatial observations can distinguish a finite interaction range and whether local degrees of freedom preserve fracture-channel responses. Fixed-grid synthetic pressure data identify the candidate family, and local graph refinement improves on coarse baselines. A minimal global piecewise-constant projection performs poorly and is retained as a failed alternative.
+The [full-PDE comparison](archive/ke_time_memory_pde_20260816/ke_time_memory_pde_results.json) fails against its strongest integer alternatives. A later [staged experiment](archive/time_fractional_staged_20260818/time_fractional_staged_results.json) fixes the spatial operators, shared parameters, and well index, then profiles one temporal order under two spatial conditions. **Both same-timescale profiles minimize training log SSE at α = 1** once the integer endpoint is included; AICc favors instantaneous equilibrium. A useful compressed description of decline is thus compatible with integer dynamics in a more explicit model.
 
-The stronger [independent-grid follow-up](archive/spatial_scale_stability_20260817/spatial_scale_stability_results.json) qualifies that success. Model-family selection remains reliable on medium, fine and local grids, but the recovered order and range are biased: a truth of `s = 1.35, ℓ = 40 m` leads to `s = 1.70, ℓ = 20 m` on the fine and local grids. Local refinement uses 42.62% of the fine-grid degrees of freedom and reproduces its behavior economically; it also reproduces its bias. This is a linear graph-transport prototype, not adaptive meshing of the complete nonlinear four-continuum PDE.
+The measurement question remains useful. In synthetic pressure-step desorption, the main Caputo-truth selection rate is **95%**, with **4.17%** false selection under integer truth. The synthetic new-well/pressure design fails its discrimination criterion. Those outcomes suggest a specific measurement design to investigate, while showing that adding pressure observations alone does not guarantee useful separation.
 
-## How to read the evidence
+## 4. Spatial observations found a family; grid changes exposed biased parameters
 
-- **Development data:** the 25 Barnett observations are approximately digitized from a published figure; [the data record](../data/README.md) identifies the immediate source and remaining provenance limitations. Later observations were excluded from particular fits, but the complete series influenced subsequent project development. They are not an independent project-level confirmation set.
-- **Observation model:** the corrected strict table uses information criteria computed from linear-rate SSE. Reduced-memory and NF-profile experiments use log-rate SSE. Their AICc values answer different likelihood questions and must not be directly ranked against one another. Shared parameters are locked rather than jointly refitted for every strict candidate, so those information criteria are conditional comparisons; temporal residual dependence is another limitation.
-- **Numerical checks:** conservation, constant-state preservation and exact integer endpoints are useful implementation checks. They do not by themselves prove continuum convergence, variable-coefficient stability or field validity.
-- **Historical results:** the earlier [21/4 comparison](archive/barnett_1600day_strict_control/barnett_1600_strict_control_metrics.json) uses day 1240 as its split. The [Figure 2 reproduction](archive/historical_figure2/figure2_reproduction_metrics.json) checks forward curves at rounded historical parameters. Neither replaces the corrected 17/8 protocol.
-- **Reproduction status:** these archives preserve earlier project validation runs. The full experiment suite has not been rerun for this public-version preparation. Original embedded source hashes identify the source files used then, not the reorganized package. The manifest distinguishes source bytes from public bytes where private path fields were sanitized. Current package tests and small forward checks are separate from reproducing every archived optimization and Monte Carlo run.
+The [operator and production grid study](archive/spatial_grid_direction_20260816/grid_direction_results.json) starts with a plausible explanation for the weak spatial signal: a coarse grid may suppress nonlocal effects. Isolated operator tests confirm that suppression. In the complete model, however, the fractional production signal remains much smaller than ordinary grid changes. Uniform refinement does not recover a useful prediction gain in this setup.
 
-The evidence supports continuing work on identifiable observables, conservative algorithms and controlled comparisons. It does not support treating a fitted order as a measured rock property or attributing a historical fitting improvement to nonlocal physics without the corresponding controls.
+The computational cost helps explain the next step. Measured integer solves rose from **2.52 s** on 5 × 3 cells to **97.64 s** on 15 × 9 cells; the archived empirical runtime exponent against state count is about **1.52**. A power-law fit to those runs gives rough per-solve projections of **2.4 min** at 20 × 12, **19.5 min** at 40 × 24, and **160 min** at 80 × 48. These are extrapolations from the original environment, not measured larger-grid benchmarks or asymptotic complexity bounds.
 
-See [validation of this edition](local_validation.md) for freshly executed checks and their limits. Historical figure legends retain the terminology used in their original run: "blind holdout" means exclusion from that fit, and "independent" in synthetic figures means a synthetic control or observation channel. Neither denotes independent real field confirmation.
+Resolving a 15 m length with at least three cells in each direction requires about 110 × 29 cells over the 550 m × 145 m domain: **12,760 density states**. One dense double-precision Jacobian alone would occupy about **1.30 GB**, before factorization and working arrays. The current BDF path supplies no sparse Jacobian. The [recorded grid runs](archive/spatial_grid_direction_20260816/production_grid_runs.csv) therefore support studying more informative observations and selective resolution before committing to uniform full-PDE refinement.
+
+The [finite-range and local-refinement experiments](archive/spatial_mechanism_direction_20260816/spatial_mechanism_results.json) turn to that question. Fixed-grid synthetic pressure data distinguish a finite-interaction candidate family. Local graph refinement preserves fracture-channel responses better than coarse baselines; a minimal global piecewise-constant projection performs poorly.
+
+The [independent-grid follow-up](archive/spatial_scale_stability_20260817/spatial_scale_stability_results.json) then places the truth and inverse models on different grids. Family selection remains reliable on medium, fine, and local grids, but the fitted parameters are biased:
+
+| Quantity | Synthetic truth | Fine-grid recovery | Local-grid recovery |
+|---|---:|---:|---:|
+| Spatial order | 1.35 | 1.70 | 1.70 |
+| Interaction range | 40 m | 20 m | 20 m |
+
+Local refinement uses **42.62%** of the fine-grid degrees of freedom and reproduces its behavior at lower cost. It also reproduces its bias. Selecting the right family and approximating a fine-grid solution efficiently are useful results; recovering the physical order and range is an additional requirement that this construction fails.
+
+These spatial experiments use a linear graph-transport prototype. They motivate a grid-consistent continuous finite-range operator and better spatial observations; they do not constitute adaptive meshing of the complete nonlinear four-continuum PDE.
+
+## Data, objectives, and reproduction
+
+The field-development sequence contains 25 approximately digitized Barnett observations. Although later points are excluded from individual fits, the complete sequence has informed subsequent project development. No real independent desorption, pressure, or new-well observations accompany it. [Data provenance](../data/README.md) gives the immediate source and missing measurement information.
+
+The strict spatial table uses linear-rate SSE for its information criteria. Reduced-memory and NF-profile studies use log-rate SSE, so their AICc values cannot be ranked against the strict table. Locked common parameters make the strict comparisons conditional on their calibration, and temporal dependence limits an independent Gaussian-error interpretation. [Evaluation](../docs/04_evaluation.md) gives the parameter counts and assumptions.
+
+The archive preserves the original optimization and Monte Carlo runs. [Numerical verification](numerical_verification.md) records the repeated checks: package tests, a small coupled solve, exact saved-parameter forward reproduction in the tested environment, metric reconstruction, and a complete rerun of the spatial-scale study. The remaining full suites were not repeated. Constant preservation, mass balance, and integer endpoints test the implementation; continuum convergence and physical confirmation remain separate questions.
+
+The experiments leave three concrete directions: separate order sensitivity from common-parameter compensation, define a finite-range operator consistently across grids, and collect observations that resolve the proposed mechanism. The negative comparisons make those next questions more specific.

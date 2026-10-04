@@ -1,7 +1,7 @@
 """Recompute three strict-control forward predictions without recalibration.
 
 The archived corrected strict result supplies the saved integer, diffusion/NF,
-and full-spatial parameters. The public solver uses the original observation
+and full-spatial parameters. The solver uses the original observation
 times and BDF settings, then compares its predictions with the archived table.
 """
 
@@ -92,10 +92,10 @@ def run():
     np.savetxt(destination / "predictions_at_observations.csv", np.column_stack(columns), delimiter=",",
                header="time_day,observed_rate,integer_rate,diffusion_nf_fractional_rate,full_fractional_rate,is_training", comments="")
     result = {
-        "kind": "fresh_public_solver_saved_parameter_forward_check",
+        "kind": "saved_parameter_forward_check",
         "passed": all(r["passed_prediction_agreement"] and r["finite_states"] and r["nonnegative_rates"] for r in records.values()),
         "scope": "Three BDF forward solves using archived fitted parameters; no calibration or fractional-order search was repeated.",
-        "evidence_boundary": "The 25 observations remain development data. Agreement verifies the code migration, not parameter identifiability or physical confirmation.",
+        "evidence_boundary": "The 25 observations remain development data. Agreement verifies forward prediction reproducibility, not parameter identifiability or physical confirmation.",
         "solver_settings": {
             "method": "BDF", "rtol": 3e-5, "atol": 1e-7, "max_step_day": strict.MAX_STEP_DAY,
             "solve_times_day": solve_times.tolist(), "initialization": "Uniform m0 in all four continua, solved in log state",

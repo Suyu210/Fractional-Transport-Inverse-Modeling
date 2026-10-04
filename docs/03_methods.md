@@ -1,8 +1,8 @@
-# Numerical methods and their roles
+# Numerical methods: conserving the model, solving the inverse problem
 
 The base computation follows a nested sequence: construct a spatial transport operator, evaluate nonlinear storage and fluxes, integrate the state, map the state to production, and fit a selected parameter subset. **Riesz specifies a spatial model; Grünwald weights discretize it; BDF integrates the resulting stiff ordinary system; TRF is one of the parameter-estimation methods used in the project.** The corrected strict comparison uses a different outer search, described below.
 
-The [baseline solver](../src/ftim/baseline.py) contains the spatial and BDF methods; [strict calibration](../src/ftim/rerun_knudsen_fixed.py), [reduced memory](../src/ftim/fractional_reduced_model.py), [coupled memory](../src/ftim/ke_time_memory_pde.py), and [spatial prototypes](../src/ftim/spatial_multiscale_models.py) retain their separate roles. Runnable protocols belong in [experiments](../experiments/README.md). This document explains the algorithms without treating every historical implementation branch as one identical procedure.
+The [baseline solver](../src/ftim/baseline.py) contains the spatial and BDF methods; [strict calibration](../src/ftim/rerun_knudsen_fixed.py), [reduced memory](../src/ftim/fractional_reduced_model.py), [coupled memory](../src/ftim/ke_time_memory_pde.py), and [spatial prototypes](../src/ftim/spatial_multiscale_models.py) retain their separate roles. The [experiment guide](../experiments/README.md) connects these algorithms to the protocols and commands that use them.
 
 ## 1. Conservative Grünwald spatial construction
 
@@ -71,7 +71,7 @@ The code includes finite-range clipping when evaluating trial states and convert
 
 Fast fracture transport and slow storage/exchange create stiffness. The base solver uses SciPy's implicit BDF integrator with relative tolerance `3e-5` and absolute tolerance `1e-7`; the maximum time step depends on the experiment. BDF adapts its numerical order between 1 and 5. Those are integration orders, not time-fractional derivatives. [SciPy BDF documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.BDF.html).
 
-The baseline call supplies no sparse Jacobian structure. A dense Jacobian has quadratic storage and its direct factorization has cubic worst-case cost in the number of states. Actual run time also depends on time steps, nonlinear iterations, and repeated evaluations. Sparse derivatives, matrix-free methods, and fast nonlocal products are possible improvements, not implemented speedups claimed by this project.
+The baseline call supplies no sparse Jacobian structure. A dense Jacobian has quadratic storage and its direct factorization has cubic worst-case cost in the number of states. Actual run time also depends on time steps, nonlinear iterations, and repeated evaluations. Sparse derivatives, matrix-free methods, and fast nonlocal products are directions for reducing these costs.
 
 ## 3. Parameter estimation and comparison protocols
 
@@ -152,4 +152,4 @@ Under a local linear model with whitened errors, unconstrained nuisance perturba
 \mathcal I_{s\mid\eta}=J_s^T(I-P_\eta)J_s.
 ```
 
-**This conditional-order projection has not been computed as a project result.** It is an explanatory proposal for a further experiment. Active bounds, nonlinear effects, and prior information require modified analysis; neither this local formula nor the existing SVD proves global identifiability.
+Computing this conditional-order projection is an open experiment. It would measure the part of the order response that the common parameters cannot reproduce. Active bounds, nonlinear effects, and prior information require modified analysis; neither this local formula nor the existing SVD proves global identifiability.

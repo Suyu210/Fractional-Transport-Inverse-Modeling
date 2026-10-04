@@ -1,5 +1,5 @@
 {
-  "meaning": "Pre-refactor source fingerprints recorded during local migration; these are NOT hashes of the new public source and do NOT establish a fresh experimental run.",
+  "meaning": "Source fingerprints for the original experimental code. These identify historical versions, differ from the packaged modules, and do not establish a new experimental run.",
   "sha256": {
     "barnett_800 -0815.py": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
     "fractional_reduced_model.py": "db998888da1f56c6948c50ba5b720dd1418ac151c673f9982af1ae9b7821dbba",

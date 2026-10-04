@@ -1,6 +1,6 @@
-# Evaluation: separate representation, prediction, and identification
+# Evaluation: what would count as evidence for a mechanism?
 
-Each experiment must specify the model version, observations, fixed and fitted parameters, objective, grid, integration settings, and selection rule. A successful forward solve establishes a different claim from a lower calibration error, and neither establishes a physical mechanism. Detailed outcomes and archived evidence are indexed in [reports](../reports/README.md); execution instructions are in [experiments](../experiments/README.md).
+A useful mechanism must change an observable response by more than discretization error, remain useful against equally calibrated alternatives, and survive measurements capable of distinguishing it. The comparisons therefore specify the model version, observations, fitted parameters, objective, grid, integration settings, and selection rule. [Results](../reports/README.md) report the outcomes; [experiments](../experiments/README.md) gives the execution instructions.
 
 ## 1. Data roles and comparison conditions
 
@@ -67,7 +67,7 @@ Finite-range tests must hold lengths in physical units while the grid changes. T
 
 ## 4. Complete map of the experimental questions
 
-The following groups retain the substantive scope of the original investigations. Their stored results are historical development evidence unless a current run is explicitly identified in the reports.
+The investigations move from an apparent fitting gain to controlled comparisons, then to the observation and resolution requirements for detecting a mechanism. The [numerical verification record](../reports/numerical_verification.md) identifies which archived calculations have been repeated with the packaged solver.
 
 | Group | Design and observations | Interpretation to retain |
 |---|---|---|
@@ -91,7 +91,7 @@ Reduced-memory uncertainty includes fixed-order profiles and a circular time-blo
 
 The conditional-order sensitivity projection proposed in [methods](03_methods.md) has not been executed. A future analysis would ask whether the order-response columns add directions outside the common-parameter sensitivity space. It would need noise scaling, one-sided perturbations near order bounds, and profiles to address nonlinearity.
 
-## 6. Decision rules and unresolved work
+## 6. From a working solver to a physical explanation
 
 For each mechanism, evidence should progress through four distinct levels:
 
@@ -104,4 +104,4 @@ A group can pass one level and fail the next. In particular, synthetic finite-ra
 
 Unresolved work includes a continuous boundary/operator definition for the finite-range construction, forward grid convergence for a fixed physical problem, conditional-order information analysis, stronger provenance for the field scenario and constitutive source, and independent measurements. Proposed observations include controlled pressure-step desorption for temporal kinetics and spatial pressure/interference or tracer responses for spatial transport. Their value must be tested for the actual measurement design, rather than inferred from the label of the data type.
 
-The [results report](../reports/README.md) states which historical and current checks are available. A local test pass, an archived metric, and a fresh experiment are reported as separate forms of evidence.
+The [results report](../reports/README.md) follows these questions through the experiments, including the comparisons that failed. Execution dates and reproduction details are recorded in [numerical verification](../reports/numerical_verification.md).

@@ -42,7 +42,7 @@ def run():
         "nonnegative_rates": bool((solved.rates >= 0).all()),
     }
     return {
-        "kind": "fresh_public_package_smoke_check",
+        "kind": "coupled_transport_smoke_check",
         "scope": "Operator invariants, integer time limit, and one 5-day PDE step; no refitting or physical confirmation.",
         "passed": all(checks.values()),
         "checks": checks,
