@@ -1,0 +1,69 @@
+{
+  "protocol_version": "2026-08-16-ke-memory-pde-v1",
+  "status": "complete-PDE development validation plus synthetic independent-data confirmation capability; no real independent confirmation data available",
+  "research_question": "Does a mechanism-matched Caputo law for dynamic kerogen sorption retain predictive or parsimonious value after embedding in the complete four-continuum PDE, and can independent desorption, pressure, or new-well data distinguish it from strong integer alternatives?",
+  "evidence_roles": {
+    "barnett_single_well": "development only; all 25 digitized points have informed prior design",
+    "synthetic_desorption": "algorithm and parameter-recovery confirmation capability, not rock evidence",
+    "synthetic_new_well_pressure": "cross-observation confirmation capability, not field evidence",
+    "real_independent_data": "not present in the workspace; required for physical confirmation"
+  },
+  "full_pde": {
+    "grid": {"nx": 4, "ny": 3},
+    "end_day": 1600.0,
+    "dt_day": 5.0,
+    "max_nfev": 400,
+    "scaled_residual_tolerance": 0.0001,
+    "primary_well_cell": [2, 1],
+    "new_well_cell": [1, 0],
+    "sensor_cells": [[0, 0, 0], [0, 3, 2], [1, 1, 1], [2, 2, 1]],
+    "observation_times_day": [10, 30, 60, 120, 240, 480, 800, 1200, 1600],
+    "models": [
+      {"id": "instantaneous_equilibrium", "parameter_count": 1, "populations": []},
+      {"id": "single_integer_kinetic", "parameter_count": 2, "populations": [{"weight": 1.0, "alpha": 1.0, "tau_day": 422.9256692247135}]},
+      {"id": "biexponential_integer_kinetic", "parameter_count": 4, "populations": [{"weight": 0.7018110113884989, "alpha": 1.0, "tau_day": 75.71223744714352}, {"weight": 0.29818898861150106, "alpha": 1.0, "tau_day": 938.5284484137287}]},
+      {"id": "single_caputo_kinetic", "parameter_count": 3, "populations": [{"weight": 1.0, "alpha": 0.643968322464755, "tau_day": 83.08856036587697}]}
+    ],
+    "local_identifiability_cases": [
+      {"id": "caputo_alpha_0_55", "end_day": 800.0, "populations": [{"weight": 1.0, "alpha": 0.55, "tau_day": 83.08856036587697}]},
+      {"id": "caputo_alpha_0_75", "end_day": 800.0, "populations": [{"weight": 1.0, "alpha": 0.75, "tau_day": 83.08856036587697}]},
+      {"id": "caputo_tau_40", "end_day": 800.0, "populations": [{"weight": 1.0, "alpha": 0.643968322464755, "tau_day": 40.0}]},
+      {"id": "caputo_tau_160", "end_day": 800.0, "populations": [{"weight": 1.0, "alpha": 0.643968322464755, "tau_day": 160.0}]}
+    ]
+  },
+  "numerical_convergence": {
+    "end_day": 400.0,
+    "time_steps_day": [10.0, 5.0, 2.5],
+    "reference_time_step_day": 2.5,
+    "rate_relative_l2_max": 0.02,
+    "pressure_drawdown_relative_l2_max": 0.02,
+    "global_mass_balance_relative_residual_max": 0.00001
+  },
+  "desorption_experiment": {
+    "times_day": [0, 1, 2, 5, 10, 20, 40, 80, 160, 320, 640, 1000],
+    "dt_day": 0.5,
+    "positive_truth": {"alpha": 0.65, "tau_day": 80.0},
+    "negative_truth": {"alpha": 1.0, "tau_day": 80.0},
+    "noise_sigma_log": [0.03, 0.08],
+    "primary_noise_sigma_log": 0.08,
+    "replicates": 120,
+    "random_seed": 20260816
+  },
+  "new_well_pressure_experiment": {
+    "rate_noise_sigma_log": 0.05,
+    "pressure_drawdown_noise_relative": 0.02,
+    "replicates": 120,
+    "random_seed": 20260817,
+    "truth_models": ["single_caputo_kinetic", "single_integer_kinetic"],
+    "observation_roles": ["new_well_rate_only", "pressure_only", "new_well_rate_plus_pressure"]
+  },
+  "success_gates": {
+    "barnett_full_pde_development": "Caputo validation log-RMSE must beat the biexponential integer PDE and training AICc must not be worse by more than 2",
+    "desorption_positive_selection_rate_min": 0.8,
+    "desorption_median_alpha_absolute_error_max": 0.1,
+    "desorption_negative_caputo_false_positive_rate_max": 0.1,
+    "new_well_caputo_combined_selection_rate_min": 0.8,
+    "new_well_integer_negative_control_selection_rate_min": 0.8,
+    "physical_confirmation": "requires real new-well, pressure-transient, or desorption observations not used in model design"
+  }
+}

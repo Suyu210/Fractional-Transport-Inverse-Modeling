@@ -1,0 +1,1190 @@
+{
+  "status": "complete_spatial_scale_stability_validation",
+  "protocol": {
+    "protocol_version": "2026-08-17-spatial-scale-stability-v1",
+    "status": "frozen synthetic confirmation plus Barnett field-boundary audit",
+    "research_question": "Can a finite-horizon NF/HF transport model recover a physical interaction length and fractional order stably across grids, retain that inference under local refinement, and improve unseen spatial/late-time prediction?",
+    "physical_domain": {
+      "lx_m": 240.0,
+      "ly_m": 120.0,
+      "truth_grid": {
+        "nx": 64,
+        "ny": 32
+      },
+      "uniform_inference_grids": [
+        {
+          "id": "uniform_12x6",
+          "nx": 12,
+          "ny": 6
+        },
+        {
+          "id": "uniform_24x12",
+          "nx": 24,
+          "ny": 12
+        },
+        {
+          "id": "uniform_48x24",
+          "nx": 48,
+          "ny": 24
+        }
+      ],
+      "local_refinement": {
+        "id": "local_12x6_on_48x24",
+        "fine_nx": 48,
+        "fine_ny": 24,
+        "block_nx": 4,
+        "block_ny": 4,
+        "fracture_threshold": 20.0,
+        "dilation_layers": 1,
+        "endpoint_radius_cells": 3
+      }
+    },
+    "finite_truth": {
+      "order": 1.35,
+      "interaction_length_m": 40.0,
+      "tempering_length_m": 40.0
+    },
+    "global_negative_truth": {
+      "order": 1.35,
+      "interaction_length_m": null,
+      "tempering_length_m": null
+    },
+    "candidate_orders": [
+      1.2,
+      1.35,
+      1.5,
+      1.7
+    ],
+    "candidate_interaction_lengths_m": [
+      20.0,
+      40.0,
+      60.0,
+      80.0
+    ],
+    "times": [
+      0.0,
+      0.2,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      20.0
+    ],
+    "dt": 0.05,
+    "sink_strength": 0.0,
+    "diffusion_scale": 1.0,
+    "pressure_pulse": {
+      "center_xy_fraction": [
+        0.08,
+        0.5
+      ],
+      "sigma_m": 15.0
+    },
+    "producer_xy_fraction": [
+      0.9,
+      0.5
+    ],
+    "sensor_xy_fractions": [
+      [
+        0.78,
+        0.5
+      ],
+      [
+        0.63,
+        0.32
+      ],
+      [
+        0.55,
+        0.68
+      ],
+      [
+        0.43,
+        0.5
+      ],
+      [
+        0.28,
+        0.3
+      ],
+      [
+        0.22,
+        0.75
+      ]
+    ],
+    "train_sensor_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "holdout_sensor_indices": [
+      4,
+      5
+    ],
+    "train_time_max": 4.0,
+    "noise_relative": 0.02,
+    "replicates": 100,
+    "random_seed": 20260817,
+    "gates": {
+      "finite_family_selection_rate_min": 0.8,
+      "global_truth_global_family_selection_rate_min": 0.8,
+      "medium_fine_local_order_absolute_error_max": 0.15,
+      "medium_fine_local_length_absolute_error_m_max": 20.0,
+      "medium_fine_local_order_range_max": 0.2,
+      "medium_fine_local_length_range_m_max": 20.0,
+      "finite_holdout_improvement_over_integer_min": 0.2,
+      "finite_holdout_improvement_over_global_min": 0.1,
+      "local_holdout_error_fraction_of_fine_max": 1.25,
+      "local_dof_fraction_of_fine_max": 0.65
+    },
+    "barnett_evidence_policy": {
+      "source": "existing corrected-formula frozen-parameter grid screen",
+      "train_days_max": 800.0,
+      "blind_days_min_exclusive": 800.0,
+      "interpretation": "field confirmation fails unless selected order and holdout gain remain stable across grids; no synthetic result upgrades this gate"
+    }
+  },
+  "synthetic": {
+    "resolution_meta": {
+      "uniform_12x6": {
+        "kind": "uniform",
+        "nx": 12,
+        "ny": 6,
+        "dof": 72,
+        "nnz": 324,
+        "candidate_runtime_seconds": 0.09370609998586588
+      },
+      "uniform_24x12": {
+        "kind": "uniform",
+        "nx": 24,
+        "ny": 12,
+        "dof": 288,
+        "nnz": 1368,
+        "candidate_runtime_seconds": 0.3893399000080535
+      },
+      "uniform_48x24": {
+        "kind": "uniform",
+        "nx": 48,
+        "ny": 24,
+        "dof": 1152,
+        "nnz": 5616,
+        "candidate_runtime_seconds": 4.686410599999363
+      },
+      "local_12x6_on_48x24": {
+        "kind": "local",
+        "nx": 48,
+        "ny": 24,
+        "dof": 491,
+        "nnz": 2481,
+        "candidate_runtime_seconds": 1.5717892999964533
+      },
+      "uniform_64x32_self_check": {
+        "kind": "uniform",
+        "nx": 64,
+        "ny": 32,
+        "dof": 2048,
+        "nnz": 10048,
+        "candidate_runtime_seconds": 18.18064069999673
+      }
+    },
+    "truth_cases": {
+      "finite_truth": {
+        "truth": {
+          "order": 1.35,
+          "interaction_length_m": 40.0,
+          "tempering_length_m": 40.0
+        },
+        "summaries": {
+          "uniform_12x6": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.35_l20m",
+            "modal_finite_order": 1.35,
+            "modal_finite_interaction_length_m": 20.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 219560.68329564214,
+              "global": 605545.6527414671,
+              "finite": 11.938499329281415
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.35_l20m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.1971133379805535,
+                "holdout_rmse": 11.938499329281415
+              },
+              {
+                "id": "finite_s1.20_l20m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.2500340822354282,
+                "holdout_rmse": 17.72516187746309
+              },
+              {
+                "id": "finite_s1.50_l20m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.26079134635049445,
+                "holdout_rmse": 19.05186800758999
+              },
+              {
+                "id": "finite_s1.70_l20m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.5640875518838946,
+                "holdout_rmse": 78.67838846431617
+              },
+              {
+                "id": "finite_s1.20_l40m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 40.0,
+                "train_rmse": 1.8550274522650954,
+                "holdout_rmse": 304.2075487388181
+              },
+              {
+                "id": "finite_s1.35_l40m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 40.0,
+                "train_rmse": 1.9257919021877625,
+                "holdout_rmse": 249.6427708430856
+              },
+              {
+                "id": "finite_s1.50_l40m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 40.0,
+                "train_rmse": 2.6423037414218005,
+                "holdout_rmse": 467.07220938049534
+              },
+              {
+                "id": "finite_s1.70_l40m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 40.0,
+                "train_rmse": 5.023374432768643,
+                "holdout_rmse": 1899.4462514239374
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.9999456255138667,
+            "finite_holdout_improvement_over_global": 0.9999802847245699
+          },
+          "uniform_24x12": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.50_l20m",
+            "modal_finite_order": 1.5,
+            "modal_finite_interaction_length_m": 20.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 1375.1276906178932,
+              "global": 398830.06212617556,
+              "finite": 0.3936855377392368
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.50_l20m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.011718206372019577,
+                "holdout_rmse": 0.3936855377392368
+              },
+              {
+                "id": "finite_s1.35_l20m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.0141951238489561,
+                "holdout_rmse": 0.3941228858194588
+              },
+              {
+                "id": "finite_s1.70_l20m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.014464982914637884,
+                "holdout_rmse": 2.6168842837405957
+              },
+              {
+                "id": "finite_s1.20_l20m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.014573690084767423,
+                "holdout_rmse": 0.4038403490784468
+              },
+              {
+                "id": "finite_s1.20_l40m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.049790650803310604,
+                "holdout_rmse": 1.5356389023388284
+              },
+              {
+                "id": "finite_s1.35_l40m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.06481614247827375,
+                "holdout_rmse": 2.4090437528121478
+              },
+              {
+                "id": "finite_s1.50_l40m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.08576130351864496,
+                "holdout_rmse": 6.7407360940953085
+              },
+              {
+                "id": "finite_s1.70_l40m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.11642699186862418,
+                "holdout_rmse": 31.314625438063977
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.9997137098318758,
+            "finite_holdout_improvement_over_global": 0.9999990128990387
+          },
+          "uniform_48x24": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.70_l20m",
+            "modal_finite_order": 1.7,
+            "modal_finite_interaction_length_m": 20.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 4177.913638952427,
+              "global": 145548.42265736032,
+              "finite": 1.9622816594491466
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.70_l20m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.015377329822022558,
+                "holdout_rmse": 1.9622816594491466
+              },
+              {
+                "id": "finite_s1.20_l40m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.02461771294013949,
+                "holdout_rmse": 0.2474316867366817
+              },
+              {
+                "id": "finite_s1.50_l20m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.024853029776974955,
+                "holdout_rmse": 0.3458296786536867
+              },
+              {
+                "id": "finite_s1.35_l20m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02753223707584629,
+                "holdout_rmse": 0.4236596002430893
+              },
+              {
+                "id": "finite_s1.20_l20m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02850089435869734,
+                "holdout_rmse": 0.43849430783937365
+              },
+              {
+                "id": "finite_s1.35_l40m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.03792958117629091,
+                "holdout_rmse": 0.4273468546449349
+              },
+              {
+                "id": "finite_s1.50_l40m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.05038677050012173,
+                "holdout_rmse": 1.9214606902040432
+              },
+              {
+                "id": "finite_s1.70_l40m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.06830366023538723,
+                "holdout_rmse": 16.586143082984442
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.9995303201959097,
+            "finite_holdout_improvement_over_global": 0.9999865180149422
+          },
+          "local_12x6_on_48x24": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.70_l20m",
+            "modal_finite_order": 1.7,
+            "modal_finite_interaction_length_m": 20.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 4473.78848648003,
+              "global": 140072.01710550388,
+              "finite": 2.19503612957979
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.70_l20m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.013888494951593909,
+                "holdout_rmse": 2.19503612957979
+              },
+              {
+                "id": "finite_s1.50_l20m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02383763712398008,
+                "holdout_rmse": 0.33740035764449217
+              },
+              {
+                "id": "finite_s1.35_l20m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02696573857151989,
+                "holdout_rmse": 0.41855714751274525
+              },
+              {
+                "id": "finite_s1.20_l20m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02814957839417209,
+                "holdout_rmse": 0.435317975459255
+              },
+              {
+                "id": "finite_s1.20_l40m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.09901018975447255,
+                "holdout_rmse": 0.6416595934363375
+              },
+              {
+                "id": "finite_s1.35_l40m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.1346327807420925,
+                "holdout_rmse": 1.3707287142531146
+              },
+              {
+                "id": "finite_s1.50_l40m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.16969913082386026,
+                "holdout_rmse": 4.594888985480283
+              },
+              {
+                "id": "finite_s1.70_l40m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.2040229024950961,
+                "holdout_rmse": 30.491740360731384
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.9995093563014404,
+            "finite_holdout_improvement_over_global": 0.99998432923167
+          },
+          "uniform_64x32_self_check": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.35_l40m",
+            "modal_finite_order": 1.35,
+            "modal_finite_interaction_length_m": 40.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 3285.939678056596,
+              "global": 160244.4594765322,
+              "finite": 0.0
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.35_l40m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.0,
+                "holdout_rmse": 0.0
+              },
+              {
+                "id": "finite_s1.50_l40m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.00640936387833526,
+                "holdout_rmse": 0.9610371920930554
+              },
+              {
+                "id": "finite_s1.20_l40m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.00716054719564356,
+                "holdout_rmse": 0.22718555259147494
+              },
+              {
+                "id": "finite_s1.70_l40m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 40.0,
+                "train_rmse": 0.017573785615105517,
+                "holdout_rmse": 11.759665235589623
+              },
+              {
+                "id": "finite_s1.70_l20m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.02992433692416546,
+                "holdout_rmse": 1.6622970854102277
+              },
+              {
+                "id": "finite_s1.50_l20m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.034930494991119894,
+                "holdout_rmse": 0.31321412710457414
+              },
+              {
+                "id": "finite_s1.35_l20m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.035627723707577205,
+                "holdout_rmse": 0.38879376697278306
+              },
+              {
+                "id": "finite_s1.20_l20m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 20.0,
+                "train_rmse": 0.03581834435846105,
+                "holdout_rmse": 0.4027942092305234
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 1.0,
+            "finite_holdout_improvement_over_global": 1.0
+          }
+        }
+      },
+      "global_truth": {
+        "truth": {
+          "order": 1.35,
+          "interaction_length_m": null,
+          "tempering_length_m": null
+        },
+        "summaries": {
+          "uniform_12x6": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 0.0,
+              "finite": 1.0
+            },
+            "modal_finite_candidate": "finite_s1.70_l80m",
+            "modal_finite_order": 1.7,
+            "modal_finite_interaction_length_m": 80.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 1.3611894030236358,
+              "global": 1.1745610580611572,
+              "finite": 0.8476498424848512
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "finite_s1.70_l80m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.08672451445908316,
+                "holdout_rmse": 0.8476498424848512
+              },
+              {
+                "id": "finite_s1.50_l80m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.086903974113129,
+                "holdout_rmse": 0.8155423006375032
+              },
+              {
+                "id": "finite_s1.35_l80m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.08729427784064747,
+                "holdout_rmse": 0.8100684494171692
+              },
+              {
+                "id": "finite_s1.20_l80m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.08839649988569877,
+                "holdout_rmse": 0.8157226497337966
+              },
+              {
+                "id": "integer",
+                "family": "integer",
+                "order": 2.0,
+                "interaction_length_m": null,
+                "train_rmse": 0.09227717142258823,
+                "holdout_rmse": 1.3611894030236358
+              },
+              {
+                "id": "finite_s1.70_l60m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.09742392850463874,
+                "holdout_rmse": 0.8425777893570544
+              },
+              {
+                "id": "finite_s1.50_l60m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.09889047148036216,
+                "holdout_rmse": 0.8233791977474068
+              },
+              {
+                "id": "finite_s1.35_l60m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.10037709199232368,
+                "holdout_rmse": 0.8223942081408839
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.37727267006196896,
+            "finite_holdout_improvement_over_global": 0.2783262848131002
+          },
+          "uniform_24x12": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 1.0,
+              "finite": 0.0
+            },
+            "modal_finite_candidate": "finite_s1.35_l80m",
+            "modal_finite_order": 1.35,
+            "modal_finite_interaction_length_m": 80.0,
+            "modal_global_candidate": "global_s1.70",
+            "median_holdout_rmse_by_family": {
+              "integer": 1.1246848940765217,
+              "global": 0.699567339913691,
+              "finite": 0.5782393246664906
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "global_s1.70",
+                "family": "global",
+                "order": 1.7,
+                "interaction_length_m": null,
+                "train_rmse": 0.07587218922206339,
+                "holdout_rmse": 0.699567339913691
+              },
+              {
+                "id": "finite_s1.35_l80m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.0973430224199123,
+                "holdout_rmse": 0.5782393246664906
+              },
+              {
+                "id": "finite_s1.50_l80m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.09752325827295454,
+                "holdout_rmse": 0.6216315799229274
+              },
+              {
+                "id": "finite_s1.20_l80m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.09848564808836018,
+                "holdout_rmse": 0.5745347002814934
+              },
+              {
+                "id": "finite_s1.70_l80m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.09988834658842896,
+                "holdout_rmse": 0.7414173481267251
+              },
+              {
+                "id": "finite_s1.50_l60m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.10967891530316642,
+                "holdout_rmse": 0.6342807043266205
+              },
+              {
+                "id": "finite_s1.70_l60m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.10969705300517027,
+                "holdout_rmse": 0.7435483071539869
+              },
+              {
+                "id": "finite_s1.35_l60m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 60.0,
+                "train_rmse": 0.10975800503898936,
+                "holdout_rmse": 0.5951615400132949
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.4858654831126876,
+            "finite_holdout_improvement_over_global": 0.17343293250678227
+          },
+          "uniform_48x24": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 1.0,
+              "finite": 0.0
+            },
+            "modal_finite_candidate": "finite_s1.50_l80m",
+            "modal_finite_order": 1.5,
+            "modal_finite_interaction_length_m": 80.0,
+            "modal_global_candidate": "global_s1.35",
+            "median_holdout_rmse_by_family": {
+              "integer": 0.5507954687752667,
+              "global": 0.20880118145710655,
+              "finite": 0.520730182855372
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "global_s1.35",
+                "family": "global",
+                "order": 1.35,
+                "interaction_length_m": null,
+                "train_rmse": 0.013095351589874089,
+                "holdout_rmse": 0.20880118145710655
+              },
+              {
+                "id": "global_s1.20",
+                "family": "global",
+                "order": 1.2,
+                "interaction_length_m": null,
+                "train_rmse": 0.014837963702926584,
+                "holdout_rmse": 0.2160357084296526
+              },
+              {
+                "id": "global_s1.50",
+                "family": "global",
+                "order": 1.5,
+                "interaction_length_m": null,
+                "train_rmse": 0.01859916659831135,
+                "holdout_rmse": 0.21357009836714913
+              },
+              {
+                "id": "global_s1.70",
+                "family": "global",
+                "order": 1.7,
+                "interaction_length_m": null,
+                "train_rmse": 0.03874958620801163,
+                "holdout_rmse": 0.2614411225573158
+              },
+              {
+                "id": "finite_s1.50_l80m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10594445128994238,
+                "holdout_rmse": 0.520730182855372
+              },
+              {
+                "id": "finite_s1.35_l80m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10618772069923502,
+                "holdout_rmse": 0.5214734729242091
+              },
+              {
+                "id": "finite_s1.70_l80m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10631948361486109,
+                "holdout_rmse": 0.522111482883956
+              },
+              {
+                "id": "finite_s1.20_l80m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10664291009979542,
+                "holdout_rmse": 0.5236231222221942
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.05458520925516519,
+            "finite_holdout_improvement_over_global": -1.4939043889574166
+          },
+          "local_12x6_on_48x24": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 1.0,
+              "finite": 0.0
+            },
+            "modal_finite_candidate": "finite_s1.50_l80m",
+            "modal_finite_order": 1.5,
+            "modal_finite_interaction_length_m": 80.0,
+            "modal_global_candidate": "global_s1.35",
+            "median_holdout_rmse_by_family": {
+              "integer": 0.5496019937874076,
+              "global": 0.24851112347590051,
+              "finite": 0.5225832274722417
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "global_s1.35",
+                "family": "global",
+                "order": 1.35,
+                "interaction_length_m": null,
+                "train_rmse": 0.028740114520249098,
+                "holdout_rmse": 0.24851112347590051
+              },
+              {
+                "id": "global_s1.20",
+                "family": "global",
+                "order": 1.2,
+                "interaction_length_m": null,
+                "train_rmse": 0.03028530593362756,
+                "holdout_rmse": 0.2570362223491806
+              },
+              {
+                "id": "global_s1.50",
+                "family": "global",
+                "order": 1.5,
+                "interaction_length_m": null,
+                "train_rmse": 0.031457213425477706,
+                "holdout_rmse": 0.2483957448466884
+              },
+              {
+                "id": "global_s1.70",
+                "family": "global",
+                "order": 1.7,
+                "interaction_length_m": null,
+                "train_rmse": 0.04656095980252349,
+                "holdout_rmse": 0.28618785944775
+              },
+              {
+                "id": "finite_s1.50_l80m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10578426318032808,
+                "holdout_rmse": 0.5225832274722417
+              },
+              {
+                "id": "finite_s1.35_l80m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.1060733936158472,
+                "holdout_rmse": 0.5233207570593462
+              },
+              {
+                "id": "finite_s1.70_l80m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10611997719999747,
+                "holdout_rmse": 0.5233856213914616
+              },
+              {
+                "id": "finite_s1.20_l80m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10656908936932699,
+                "holdout_rmse": 0.5252097231547567
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.049160604620399284,
+            "finite_holdout_improvement_over_global": -1.10285648450227
+          },
+          "uniform_64x32_self_check": {
+            "family_selection_rates": {
+              "integer": 0.0,
+              "global": 1.0,
+              "finite": 0.0
+            },
+            "modal_finite_candidate": "finite_s1.50_l80m",
+            "modal_finite_order": 1.5,
+            "modal_finite_interaction_length_m": 80.0,
+            "modal_global_candidate": "global_s1.35",
+            "median_holdout_rmse_by_family": {
+              "integer": 0.5644992890427879,
+              "global": 0.0,
+              "finite": 0.48504663250304225
+            },
+            "noise_free_top_candidates": [
+              {
+                "id": "global_s1.35",
+                "family": "global",
+                "order": 1.35,
+                "interaction_length_m": null,
+                "train_rmse": 0.0,
+                "holdout_rmse": 0.0
+              },
+              {
+                "id": "global_s1.20",
+                "family": "global",
+                "order": 1.2,
+                "interaction_length_m": null,
+                "train_rmse": 0.005054562896909824,
+                "holdout_rmse": 0.031708319386892385
+              },
+              {
+                "id": "global_s1.50",
+                "family": "global",
+                "order": 1.5,
+                "interaction_length_m": null,
+                "train_rmse": 0.00784100470176157,
+                "holdout_rmse": 0.05878516817140549
+              },
+              {
+                "id": "global_s1.70",
+                "family": "global",
+                "order": 1.7,
+                "interaction_length_m": null,
+                "train_rmse": 0.03133265881878324,
+                "holdout_rmse": 0.18566855360839998
+              },
+              {
+                "id": "finite_s1.50_l80m",
+                "family": "finite",
+                "order": 1.5,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10757624363991893,
+                "holdout_rmse": 0.48504663250304225
+              },
+              {
+                "id": "finite_s1.35_l80m",
+                "family": "finite",
+                "order": 1.35,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10767013824599576,
+                "holdout_rmse": 0.48617097398690273
+              },
+              {
+                "id": "finite_s1.70_l80m",
+                "family": "finite",
+                "order": 1.7,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10785503436201208,
+                "holdout_rmse": 0.49228971976735697
+              },
+              {
+                "id": "finite_s1.20_l80m",
+                "family": "finite",
+                "order": 1.2,
+                "interaction_length_m": 80.0,
+                "train_rmse": 0.10794706279091862,
+                "holdout_rmse": 0.48832833122821423
+              }
+            ],
+            "finite_holdout_improvement_over_integer": 0.14074890452824518,
+            "finite_holdout_improvement_over_global": -4.850466325030422e+299
+          }
+        }
+      }
+    }
+  },
+  "synthetic_gate_analysis": {
+    "strict_resolution_ids": [
+      "uniform_24x12",
+      "uniform_48x24",
+      "local_12x6_on_48x24"
+    ],
+    "modal_orders": [
+      1.5,
+      1.7,
+      1.7
+    ],
+    "modal_lengths_m": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "order_range": 0.19999999999999996,
+    "length_range_m": 0.0,
+    "local_dof_fraction_of_fine": 0.4262152777777778,
+    "local_holdout_error_fraction_of_fine": 1.1186142004690511,
+    "checks": {
+      "finite_family_selection_gate": true,
+      "global_negative_control_gate": true,
+      "order_accuracy_gate": false,
+      "length_accuracy_gate": true,
+      "order_cross_grid_stability_gate": true,
+      "length_cross_grid_stability_gate": true,
+      "holdout_vs_integer_gate": true,
+      "holdout_vs_global_gate": true,
+      "local_accuracy_gate": true,
+      "local_dof_gate": true
+    },
+    "all_synthetic_gates_pass": false
+  },
+  "barnett_existing_grid_evidence": {
+    "records": [
+      {
+        "nx": 5,
+        "ny": 3,
+        "available_orders": [
+          2.0,
+          1.5
+        ],
+        "selected_order_by_training": 1.5,
+        "selected_training_rmse": 0.17061372168892933,
+        "selected_blind_rmse": 0.2151998282582271,
+        "integer_blind_rmse": 0.21519905078947835,
+        "blind_improvement_over_integer": -3.612788931350863e-06
+      },
+      {
+        "nx": 8,
+        "ny": 5,
+        "available_orders": [
+          2.0,
+          1.5
+        ],
+        "selected_order_by_training": 2.0,
+        "selected_training_rmse": 0.13978628139965765,
+        "selected_blind_rmse": 0.21928226630439834,
+        "integer_blind_rmse": 0.21928226630439834,
+        "blind_improvement_over_integer": 0.0
+      },
+      {
+        "nx": 10,
+        "ny": 6,
+        "available_orders": [
+          2.0,
+          1.5,
+          1.2
+        ],
+        "selected_order_by_training": 1.5,
+        "selected_training_rmse": 0.13522872025736543,
+        "selected_blind_rmse": 0.22139844239262924,
+        "integer_blind_rmse": 0.2213995977675237,
+        "blind_improvement_over_integer": 5.2185049390640614e-06
+      },
+      {
+        "nx": 12,
+        "ny": 7,
+        "available_orders": [
+          2.0,
+          1.5
+        ],
+        "selected_order_by_training": 2.0,
+        "selected_training_rmse": 0.13710705079555247,
+        "selected_blind_rmse": 0.22317932870920673,
+        "integer_blind_rmse": 0.22317932870920673,
+        "blind_improvement_over_integer": 0.0
+      },
+      {
+        "nx": 15,
+        "ny": 9,
+        "available_orders": [
+          2.0,
+          1.5,
+          1.2
+        ],
+        "selected_order_by_training": 1.5,
+        "selected_training_rmse": 0.14890626406452115,
+        "selected_blind_rmse": 0.2255875424371723,
+        "integer_blind_rmse": 0.22558778627701973,
+        "blind_improvement_over_integer": 1.0809089067143063e-06
+      }
+    ],
+    "selected_order_range": 0.5,
+    "adjacent_grid_selection_flips": 4,
+    "maximum_blind_improvement_over_integer": 5.2185049390640614e-06,
+    "order_stability_gate": false,
+    "predictive_gain_gate": false,
+    "interaction_length_stability": "not_testable_from_single_well_grid_screen",
+    "field_confirmation": false
+  },
+  "decision": {
+    "synthetic_finite_horizon_grid_stability": "FAIL",
+    "nf_hf_local_refinement": "PASS",
+    "barnett_field_confirmation": "FAIL",
+    "overall": "DIRECTION_NOT_YET_STABLE_FIELD_NOT_CONFIRMED"
+  },
+  "evidence_boundaries": [
+    "Parameter recovery uses synthetic pressure-pulse observations.",
+    "Local refinement is a conservative linear NF/HF surrogate, not the full nonlinear four-continuum PDE.",
+    "Barnett has no pressure-interference, tracer, or second-well observations; its spatial mechanism gate remains failed.",
+    "The finite-horizon operator is coordinate-separable and inherits the project reflected-boundary convention."
+  ],
+  "provenance": {
+    "created_local": "2026-08-17 00:26:20",
+    "elapsed_seconds": 27.149219300001278,
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "files_sha256": {
+      "barnett_800 -0815.py": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
+      "spatial_multiscale_models.py": "7c1ab139aa42b08f4bc00641e5fb8c6c5578d84a9d874170dc35d293bc5efe3a",
+      "spatial_scale_stability_protocol.json": "bccc970c40e3b31d907d08fe2fc7ca604d640c377066119ef989730b24ce1ca7",
+      "production_grid_runs.csv": "ec39b61957a1268ecd4c671ab2cda72264d1a04d46e684d14efffcbda3cf31a4",
+      "validate_spatial_scale_stability.py": "c7a2f036bfbf67ed2ddb3551116c6a600a8afdb044a79332bb0dae4221f36bb4"
+    }
+  }
+}

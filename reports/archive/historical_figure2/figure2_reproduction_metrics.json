@@ -1,0 +1,147 @@
+{
+  "scope": "Forward reproduction using rounded manuscript Table 2 parameters",
+  "not_performed": "No parameter re-optimization was performed",
+  "paper_parameters": {
+    "integer": {
+      "label": "Integer-order model",
+      "k_nf0": 8.3872e-18,
+      "phi_nf0": 0.041742,
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "well_index_multiplier": 0.00023265,
+      "fractional_pressure": false,
+      "fractional_diffusion": false,
+      "fractional_nf_pressure": false,
+      "parameter_count": 3
+    },
+    "diffusion_fractional": {
+      "label": "Fractional diffusion model",
+      "k_nf0": 8.3872e-18,
+      "phi_nf0": 0.041742,
+      "s_ke": 1.5215,
+      "s_ma": 1.9645,
+      "s_nf": 1.9413,
+      "well_index_multiplier": 0.00019526,
+      "fractional_pressure": false,
+      "fractional_diffusion": true,
+      "fractional_nf_pressure": true,
+      "parameter_count": 6
+    },
+    "full_fractional": {
+      "label": "Fractional diffusion + pressure model",
+      "k_nf0": 8.3872e-18,
+      "phi_nf0": 0.041742,
+      "s_ke": 1.7749,
+      "s_ma": 1.9954,
+      "s_nf": 1.1667,
+      "well_index_multiplier": 0.00019528,
+      "fractional_pressure": true,
+      "fractional_diffusion": true,
+      "fractional_nf_pressure": true,
+      "parameter_count": 6
+    }
+  },
+  "paper_metrics": {
+    "integer": {
+      "sse": 0.60601,
+      "rmse": 0.18881,
+      "r_squared": 0.89839
+    },
+    "diffusion_fractional": {
+      "sse": 0.30106,
+      "rmse": 0.13308,
+      "r_squared": 0.94952
+    },
+    "full_fractional": {
+      "sse": 0.30106,
+      "rmse": 0.13308,
+      "r_squared": 0.94952
+    }
+  },
+  "reproduced_metrics": {
+    "integer": {
+      "sample_count": 17,
+      "sse": 0.6061844019640432,
+      "rmse": 0.18883301087967883,
+      "r_squared": 0.8983552122391474,
+      "aic": -50.6743346229778
+    },
+    "diffusion_fractional": {
+      "sample_count": 17,
+      "sse": 0.3010716578498631,
+      "rmse": 0.1330792903519559,
+      "r_squared": 0.9495164100827975,
+      "aic": -56.57154545149692
+    },
+    "full_fractional": {
+      "sample_count": 17,
+      "sse": 0.30106593018364547,
+      "rmse": 0.13307802447826603,
+      "r_squared": 0.9495173704958586,
+      "aic": -56.57186886703394
+    }
+  },
+  "forward_runtime_seconds": {
+    "integer": 13.614735399998608,
+    "diffusion_fractional": 18.397620300005656,
+    "full_fractional": 20.819143800006714
+  },
+  "image_comparison": {
+    "normalized_size_px": [
+      1268,
+      875
+    ],
+    "rgb_mae_0_255": 2.231059035601622,
+    "rgb_rmse_0_255": 18.01756896330506,
+    "psnr_db": 23.016879748232355,
+    "grayscale_pixel_correlation": 0.8294653052969059,
+    "dark_ink_iou_at_245": 0.7333045861095269,
+    "curve_color_chamfer": {
+      "integer": {
+        "original_color_pixels": 1777,
+        "reproduced_color_pixels": 1762,
+        "symmetric_mean_distance_px": 0.07538972366275976,
+        "symmetric_p95_distance_px": 1.0
+      },
+      "diffusion_fractional": {
+        "original_color_pixels": 0,
+        "reproduced_color_pixels": 0,
+        "symmetric_mean_distance_px": null,
+        "symmetric_p95_distance_px": null,
+        "note": "Curve is visually covered by the later red curve outside the legend"
+      },
+      "full_fractional": {
+        "original_color_pixels": 4602,
+        "reproduced_color_pixels": 4594,
+        "symmetric_mean_distance_px": 0.03610265332753371,
+        "symmetric_p95_distance_px": 0.0
+      }
+    }
+  },
+  "software": {
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "matplotlib": "3.10.9",
+    "pillow": "12.2.0",
+    "platform": "Windows-11-10.0.26220-SP0"
+  },
+  "inputs": {
+    "solver": "[historical local path removed]/barnett_800day_optimized.py",
+    "solver_sha256": "986bf7641b1c0c97855e59d1a019c53ff4c270d8408f1f516c6caee2cc0a120b",
+    "source_report": "[historical local path removed]/parameters_and_metrics.json",
+    "source_report_sha256": "980c2190419cca57c45ba314ea8aa843be16e2a6f9bcccde846d6a3f7884c962",
+    "field_data": "[historical local path removed]/field_data_barnett_fig4_9b.csv",
+    "field_data_sha256": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+    "manuscript": "[historical local path removed]/Nonlocal Transport in Shale Gas Reservoirs.docx",
+    "manuscript_sha256": "ee6d52c96cb81e3641d337a790c55325817ac3acd3f427c77324ebd48c78cd21",
+    "original_figure_sha256": "ec4524aae355a7925b004f18239306d8a61511c3354da624565a3444aa6001fb"
+  },
+  "outputs": {
+    "reproduced_figure_sha256": "75cba1d5dbd2f792438b502bdab3af2e0048a546a055aa55554e2532f76528f6",
+    "high_resolution_figure_sha256": "b34bbb44b609c6f2fd7a33fcb4c63e168129cbc63ca8f8c73c94bf161938bfe3",
+    "curve_csv_sha256": "c26a7f99d273a31ee9bcee52916c3911a14bdd9cf823f1c0e5a3373c3a2e4d62",
+    "prediction_csv_sha256": "9b7211497101e2574e5673d2a1fa0b4fac40c8bb0358c81f387682d190415416"
+  }
+}

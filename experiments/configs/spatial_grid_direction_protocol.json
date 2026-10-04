@@ -1,0 +1,39 @@
+{
+  "protocol_version": "2026-08-16-grid-v1",
+  "status": "directional development screen; not a grid-converged production study",
+  "research_question": "Can finer spatial grids reveal an NF fractional signal that the current 10x6 grid suppresses?",
+  "parameter_policy": "Freeze all corrected common parameters from the 10x6 strict integer calibration; never recalibrate by grid.",
+  "production_screen": {
+    "grids": [
+      {"nx": 5, "ny": 3},
+      {"nx": 8, "ny": 5},
+      {"nx": 10, "ny": 6},
+      {"nx": 12, "ny": 7},
+      {"nx": 15, "ny": 9}
+    ],
+    "orders_each_grid": [2.0, 1.5],
+    "extreme_order": 1.2,
+    "extreme_order_grids": [{"nx": 10, "ny": 6}, {"nx": 15, "ny": 9}],
+    "max_step_day": 20.0,
+    "per_solve_soft_stop_seconds": 180.0,
+    "maximum_state_count": 540
+  },
+  "operator_screen": {
+    "grids": [
+      {"nx": 10, "ny": 6},
+      {"nx": 20, "ny": 12},
+      {"nx": 40, "ny": 24},
+      {"nx": 80, "ny": 48},
+      {"nx": 160, "ny": 96}
+    ],
+    "orders": [1.2, 1.5, 1.8],
+    "gaussian_scales_m": [15.0, 30.0, 60.0, 120.0],
+    "field_representation": "exact cell average of a centered Gaussian perturbation"
+  },
+  "direction_gates": {
+    "production_curve_relative_l2_min": 0.01,
+    "validation_rmse_relative_improvement_min": 0.02,
+    "fractional_signal_over_integer_grid_shift_min": 1.0,
+    "operator_current_to_finest_relative_change_min": 0.10
+  }
+}

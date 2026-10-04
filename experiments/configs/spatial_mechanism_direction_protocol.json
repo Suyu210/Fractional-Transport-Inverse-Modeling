@@ -1,0 +1,67 @@
+{
+  "protocol_version": "2026-08-16-spatial-mechanism-v1",
+  "status": "directional prototype validation; synthetic spatial controls plus Barnett development screen",
+  "research_questions": [
+    "Can an explicit NF interaction length or exponential tempering be numerically distinguished?",
+    "Can NF/HF-local refinement preserve fine connectivity at materially lower cost?",
+    "Do pressure interference and tracer observations identify spatial structure better than one well-rate series?"
+  ],
+  "full_pde_screen": {
+    "grid": {"nx": 10, "ny": 6},
+    "s_nf": 1.5,
+    "max_step_day": 20.0,
+    "cases": [
+      {"id": "integer", "interaction_length_m": null, "tempering_length_m": null, "integer": true},
+      {"id": "global_riesz", "interaction_length_m": null, "tempering_length_m": null, "integer": false},
+      {"id": "truncated_30_5m", "interaction_length_m": 30.5, "tempering_length_m": null, "integer": false},
+      {"id": "truncated_61m", "interaction_length_m": 61.0, "tempering_length_m": null, "integer": false},
+      {"id": "truncated_122m", "interaction_length_m": 122.0, "tempering_length_m": null, "integer": false},
+      {"id": "tempered_61m", "interaction_length_m": null, "tempering_length_m": 61.0, "integer": false},
+      {"id": "truncated_tempered_61m", "interaction_length_m": 61.0, "tempering_length_m": 61.0, "integer": false}
+    ]
+  },
+  "synthetic_spatial_data": {
+    "grid": {"nx": 24, "ny": 12, "lx_m": 244.0, "ly_m": 122.0},
+    "s_nf": 1.3,
+    "times": [0.0, 0.2, 0.5, 1.0, 2.0, 4.0, 8.0, 12.0, 20.0],
+    "dt": 0.05,
+    "sink_strength": 4.0,
+    "diffusion_scale": 20.0,
+    "replicates": 120,
+    "noise_relative": [0.02, 0.05],
+    "primary_noise_relative": 0.02,
+    "random_seed": 20260816,
+    "candidates": [
+      {"id": "global", "interaction_length_m": null, "tempering_length_m": null},
+      {"id": "truncated_20_3m", "interaction_length_m": 20.3, "tempering_length_m": null},
+      {"id": "truncated_40_7m", "interaction_length_m": 40.7, "tempering_length_m": null},
+      {"id": "truncated_81_3m", "interaction_length_m": 81.3, "tempering_length_m": null},
+      {"id": "tempered_40_7m", "interaction_length_m": null, "tempering_length_m": 40.7},
+      {"id": "truncated_tempered_40_7m", "interaction_length_m": 40.7, "tempering_length_m": 40.7}
+    ],
+    "finite_truth_id": "truncated_tempered_40_7m",
+    "global_truth_id": "global"
+  },
+  "multiscale_screen": {
+    "fine_grid": {"nx": 48, "ny": 16},
+    "block": {"nx": 4, "ny": 4},
+    "realizations": 12,
+    "random_seed": 20260816,
+    "times": [0.0, 0.1, 0.2, 0.5, 1.0, 2.0, 4.0, 8.0, 12.0, 20.0],
+    "dt": 0.05,
+    "sink_strength": 8.0,
+    "pressure_diffusion_scale": 0.03,
+    "tracer_diffusion_scale": 0.3,
+    "local_fracture_threshold": 12.0,
+    "local_dilation_layers": 1,
+    "endpoint_radius_cells": 4
+  },
+  "direction_gates": {
+    "spatial_finite_truth_selection_rate_min": 0.9,
+    "spatial_global_truth_selection_rate_min": 0.9,
+    "spatial_selection_gain_over_well_only_min": 0.2,
+    "local_pressure_sensor_error_fraction_of_naive_max": 0.25,
+    "local_tracer_sensor_error_fraction_of_naive_max": 0.25,
+    "local_dof_fraction_of_fine_max": 0.65
+  }
+}

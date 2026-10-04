@@ -1,0 +1,1004 @@
+{
+  "status": "complete_ke_time_memory_pde_directional_validation",
+  "protocol": {
+    "protocol_version": "2026-08-16-ke-memory-pde-v1",
+    "status": "complete-PDE development validation plus synthetic independent-data confirmation capability; no real independent confirmation data available",
+    "research_question": "Does a mechanism-matched Caputo law for dynamic kerogen sorption retain predictive or parsimonious value after embedding in the complete four-continuum PDE, and can independent desorption, pressure, or new-well data distinguish it from strong integer alternatives?",
+    "evidence_roles": {
+      "barnett_single_well": "development only; all 25 digitized points have informed prior design",
+      "synthetic_desorption": "algorithm and parameter-recovery confirmation capability, not rock evidence",
+      "synthetic_new_well_pressure": "cross-observation confirmation capability, not field evidence",
+      "real_independent_data": "not present in the workspace; required for physical confirmation"
+    },
+    "full_pde": {
+      "grid": {
+        "nx": 4,
+        "ny": 3
+      },
+      "end_day": 1600.0,
+      "dt_day": 5.0,
+      "max_nfev": 400,
+      "scaled_residual_tolerance": 0.0001,
+      "primary_well_cell": [
+        2,
+        1
+      ],
+      "new_well_cell": [
+        1,
+        0
+      ],
+      "sensor_cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "observation_times_day": [
+        10,
+        30,
+        60,
+        120,
+        240,
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "models": [
+        {
+          "id": "instantaneous_equilibrium",
+          "parameter_count": 1,
+          "populations": []
+        },
+        {
+          "id": "single_integer_kinetic",
+          "parameter_count": 2,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 1.0,
+              "tau_day": 422.9256692247135
+            }
+          ]
+        },
+        {
+          "id": "biexponential_integer_kinetic",
+          "parameter_count": 4,
+          "populations": [
+            {
+              "weight": 0.7018110113884989,
+              "alpha": 1.0,
+              "tau_day": 75.71223744714352
+            },
+            {
+              "weight": 0.29818898861150106,
+              "alpha": 1.0,
+              "tau_day": 938.5284484137287
+            }
+          ]
+        },
+        {
+          "id": "single_caputo_kinetic",
+          "parameter_count": 3,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 0.643968322464755,
+              "tau_day": 83.08856036587697
+            }
+          ]
+        }
+      ],
+      "local_identifiability_cases": [
+        {
+          "id": "caputo_alpha_0_55",
+          "end_day": 800.0,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 0.55,
+              "tau_day": 83.08856036587697
+            }
+          ]
+        },
+        {
+          "id": "caputo_alpha_0_75",
+          "end_day": 800.0,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 0.75,
+              "tau_day": 83.08856036587697
+            }
+          ]
+        },
+        {
+          "id": "caputo_tau_40",
+          "end_day": 800.0,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 0.643968322464755,
+              "tau_day": 40.0
+            }
+          ]
+        },
+        {
+          "id": "caputo_tau_160",
+          "end_day": 800.0,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 0.643968322464755,
+              "tau_day": 160.0
+            }
+          ]
+        }
+      ]
+    },
+    "numerical_convergence": {
+      "end_day": 400.0,
+      "time_steps_day": [
+        10.0,
+        5.0,
+        2.5
+      ],
+      "reference_time_step_day": 2.5,
+      "rate_relative_l2_max": 0.02,
+      "pressure_drawdown_relative_l2_max": 0.02,
+      "global_mass_balance_relative_residual_max": 1e-05
+    },
+    "desorption_experiment": {
+      "times_day": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20,
+        40,
+        80,
+        160,
+        320,
+        640,
+        1000
+      ],
+      "dt_day": 0.5,
+      "positive_truth": {
+        "alpha": 0.65,
+        "tau_day": 80.0
+      },
+      "negative_truth": {
+        "alpha": 1.0,
+        "tau_day": 80.0
+      },
+      "noise_sigma_log": [
+        0.03,
+        0.08
+      ],
+      "primary_noise_sigma_log": 0.08,
+      "replicates": 120,
+      "random_seed": 20260816
+    },
+    "new_well_pressure_experiment": {
+      "rate_noise_sigma_log": 0.05,
+      "pressure_drawdown_noise_relative": 0.02,
+      "replicates": 120,
+      "random_seed": 20260817,
+      "truth_models": [
+        "single_caputo_kinetic",
+        "single_integer_kinetic"
+      ],
+      "observation_roles": [
+        "new_well_rate_only",
+        "pressure_only",
+        "new_well_rate_plus_pressure"
+      ]
+    },
+    "success_gates": {
+      "barnett_full_pde_development": "Caputo validation log-RMSE must beat the biexponential integer PDE and training AICc must not be worse by more than 2",
+      "desorption_positive_selection_rate_min": 0.8,
+      "desorption_median_alpha_absolute_error_max": 0.1,
+      "desorption_negative_caputo_false_positive_rate_max": 0.1,
+      "new_well_caputo_combined_selection_rate_min": 0.8,
+      "new_well_integer_negative_control_selection_rate_min": 0.8,
+      "physical_confirmation": "requires real new-well, pressure-transient, or desorption observations not used in model design"
+    }
+  },
+  "data_audit": {
+    "barnett_observations": 25,
+    "training_observations": 17,
+    "post_800_development_observations": 8,
+    "real_new_well_records": 0,
+    "real_pressure_transient_records": 0,
+    "real_desorption_records": 0
+  },
+  "desorption_experiment": {
+    "records": [
+      {
+        "truth_id": "positive_caputo",
+        "noise_sigma_log": 0.03,
+        "replicates": 120,
+        "successful_replicates": 120,
+        "failure_count": 0,
+        "single_integer_selected": 0,
+        "biexponential_integer_selected": 0,
+        "single_caputo_selected": 120,
+        "caputo_selection_rate": 1.0,
+        "alpha_hat_median": 0.6496588962979781,
+        "alpha_absolute_error_median": 0.004736465650722721
+      },
+      {
+        "truth_id": "positive_caputo",
+        "noise_sigma_log": 0.08,
+        "replicates": 120,
+        "successful_replicates": 120,
+        "failure_count": 0,
+        "single_integer_selected": 0,
+        "biexponential_integer_selected": 6,
+        "single_caputo_selected": 114,
+        "caputo_selection_rate": 0.95,
+        "alpha_hat_median": 0.6534051770720521,
+        "alpha_absolute_error_median": 0.01576345447839106
+      },
+      {
+        "truth_id": "negative_integer",
+        "noise_sigma_log": 0.03,
+        "replicates": 120,
+        "successful_replicates": 120,
+        "failure_count": 0,
+        "single_integer_selected": 111,
+        "biexponential_integer_selected": 4,
+        "single_caputo_selected": 5,
+        "caputo_selection_rate": 0.041666666666666664,
+        "alpha_hat_median": 0.9999994871281177,
+        "alpha_absolute_error_median": 5.128718823521616e-07
+      },
+      {
+        "truth_id": "negative_integer",
+        "noise_sigma_log": 0.08,
+        "replicates": 120,
+        "successful_replicates": 120,
+        "failure_count": 0,
+        "single_integer_selected": 115,
+        "biexponential_integer_selected": 0,
+        "single_caputo_selected": 5,
+        "caputo_selection_rate": 0.041666666666666664,
+        "alpha_hat_median": 0.9999999999999998,
+        "alpha_absolute_error_median": 1.6653345369377348e-16
+      }
+    ],
+    "analysis": {
+      "positive_caputo_selection_rate": 0.95,
+      "positive_median_alpha_absolute_error": 0.01576345447839106,
+      "negative_caputo_false_positive_rate": 0.041666666666666664
+    },
+    "example": {
+      "positive_caputo": {
+        "times": [
+          0.0,
+          1.0,
+          2.0,
+          5.0,
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          160.0,
+          320.0,
+          640.0,
+          1000.0
+        ],
+        "truth": [
+          1.0,
+          0.9457679303685523,
+          0.9118727575296014,
+          0.8423164704291289,
+          0.765047670918988,
+          0.6633894837336353,
+          0.54019899995973,
+          0.4070142496167383,
+          0.2824129208088963,
+          0.1830142761549632,
+          0.11414423087770334,
+          0.08368561261818981
+        ]
+      },
+      "negative_integer": {
+        "times": [
+          0.0,
+          1.0,
+          2.0,
+          5.0,
+          10.0,
+          20.0,
+          40.0,
+          80.0,
+          160.0,
+          320.0,
+          640.0,
+          1000.0
+        ],
+        "truth": [
+          1.0,
+          0.9876162185100881,
+          0.9753857950641661,
+          0.9395957987674725,
+          0.8828402650614845,
+          0.7794069336138322,
+          0.6074751681653167,
+          0.36902607993747977,
+          0.1361802476740232,
+          0.018545059856558303,
+          0.0003439192450833303,
+          3.874478436414064e-06
+        ]
+      }
+    }
+  },
+  "complete_pde": {
+    "primary_runs": [
+      {
+        "id": "instantaneous_equilibrium",
+        "location_id": "primary_well",
+        "well_cell": [
+          2,
+          1
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 19.73152119999577,
+        "max_scaled_residual": 8.958753914164399e-07,
+        "max_global_mass_balance_relative_residual": 1.5590796412708092e-09,
+        "optimizer_success_fraction": 0.390625,
+        "mean_nfev_per_step": 122.9125,
+        "populations": []
+      },
+      {
+        "id": "single_integer_kinetic",
+        "location_id": "primary_well",
+        "well_cell": [
+          2,
+          1
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 27.763145000004442,
+        "max_scaled_residual": 9.369303418384183e-07,
+        "max_global_mass_balance_relative_residual": 3.546501563903922e-10,
+        "optimizer_success_fraction": 0.315625,
+        "mean_nfev_per_step": 120.890625,
+        "populations": [
+          {
+            "weight": 1.0,
+            "alpha": 1.0,
+            "tau_day": 422.9256692247135
+          }
+        ]
+      },
+      {
+        "id": "biexponential_integer_kinetic",
+        "location_id": "primary_well",
+        "well_cell": [
+          2,
+          1
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 31.617800799998804,
+        "max_scaled_residual": 9.953154289125025e-07,
+        "max_global_mass_balance_relative_residual": 8.915487706233853e-10,
+        "optimizer_success_fraction": 0.31875,
+        "mean_nfev_per_step": 121.096875,
+        "populations": [
+          {
+            "weight": 0.7018110113884989,
+            "alpha": 1.0,
+            "tau_day": 75.71223744714352
+          },
+          {
+            "weight": 0.29818898861150106,
+            "alpha": 1.0,
+            "tau_day": 938.5284484137287
+          }
+        ]
+      },
+      {
+        "id": "single_caputo_kinetic",
+        "location_id": "primary_well",
+        "well_cell": [
+          2,
+          1
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 28.04150080000545,
+        "max_scaled_residual": 8.692561240527303e-07,
+        "max_global_mass_balance_relative_residual": 1.0605088349822805e-09,
+        "optimizer_success_fraction": 0.28125,
+        "mean_nfev_per_step": 119.40625,
+        "populations": [
+          {
+            "weight": 1.0,
+            "alpha": 0.643968322464755,
+            "tau_day": 83.08856036587697
+          }
+        ]
+      }
+    ],
+    "barnett_model_records": [
+      {
+        "id": "instantaneous_equilibrium",
+        "fitted_rate_scale": 1.100202700964566,
+        "parameter_count": 1,
+        "training": {
+          "sample_count": 17,
+          "linear_sse": 0.3386017135240576,
+          "linear_rmse": 0.14113025137920052,
+          "mae": 0.10875868449607187,
+          "log_sse": 0.8009374585223091,
+          "log_rmse": 0.2170575226716898,
+          "fitted_parameter_count": 1,
+          "aic": -49.938157890528636,
+          "aicc": -49.67149122386197,
+          "bic": -49.10494454647242
+        },
+        "validation": {
+          "sample_count": 8,
+          "linear_sse": 0.3196804724433122,
+          "linear_rmse": 0.19990012269984736,
+          "mae": 0.18952824795195328,
+          "log_sse": 6.062326484288947,
+          "log_rmse": 0.8705118095328279
+        }
+      },
+      {
+        "id": "single_integer_kinetic",
+        "fitted_rate_scale": 1.10190687216291,
+        "parameter_count": 2,
+        "training": {
+          "sample_count": 17,
+          "linear_sse": 0.3372126398886618,
+          "linear_rmse": 0.14084046875990408,
+          "mae": 0.10862995422204559,
+          "log_sse": 0.8023568738082533,
+          "log_rmse": 0.21724977138121773,
+          "fitted_parameter_count": 2,
+          "aic": -47.90805728369848,
+          "aicc": -47.05091442655563,
+          "bic": -46.24163059558605
+        },
+        "validation": {
+          "sample_count": 8,
+          "linear_sse": 0.3197168094317018,
+          "linear_rmse": 0.19991148335941766,
+          "mae": 0.18955302091444223,
+          "log_sse": 6.05899553900147,
+          "log_rmse": 0.8702726253164486
+        }
+      },
+      {
+        "id": "biexponential_integer_kinetic",
+        "fitted_rate_scale": 1.1012238095709224,
+        "parameter_count": 4,
+        "training": {
+          "sample_count": 17,
+          "linear_sse": 0.3377059553932474,
+          "linear_rmse": 0.140943450360784,
+          "mae": 0.10859645406015031,
+          "log_sse": 0.8014039752125659,
+          "log_rmse": 0.21712072749192216,
+          "fitted_parameter_count": 4,
+          "aic": -43.92825889672934,
+          "aicc": -40.594925563396004,
+          "bic": -40.59540552050447
+        },
+        "validation": {
+          "sample_count": 8,
+          "linear_sse": 0.31988227551350945,
+          "linear_rmse": 0.1999632077137909,
+          "mae": 0.189599622386827,
+          "log_sse": 6.067167113726628,
+          "log_rmse": 0.8708592820977614
+        }
+      },
+      {
+        "id": "single_caputo_kinetic",
+        "fitted_rate_scale": 1.1010504167446853,
+        "parameter_count": 3,
+        "training": {
+          "sample_count": 17,
+          "linear_sse": 0.33787553899753076,
+          "linear_rmse": 0.1409788342473334,
+          "mae": 0.10862917504467318,
+          "log_sse": 0.8013429789646919,
+          "log_rmse": 0.21711246461693695,
+          "fitted_parameter_count": 3,
+          "aic": -45.92955284548607,
+          "aicc": -44.083398999332225,
+          "bic": -43.42991281331742
+        },
+        "validation": {
+          "sample_count": 8,
+          "linear_sse": 0.3198586874307963,
+          "linear_rmse": 0.19995583494574382,
+          "mae": 0.1895904250458857,
+          "log_sse": 6.06695362572633,
+          "log_rmse": 0.8708439603142409
+        }
+      }
+    ],
+    "barnett_analysis": {
+      "caputo_validation_log_rmse": 0.8708439603142409,
+      "biexponential_validation_log_rmse": 0.8708592820977614,
+      "caputo_relative_validation_gain_vs_biexponential": 1.7593868303911187e-05,
+      "caputo_minus_biexponential_training_aicc": -3.4884734359362213,
+      "best_validation_integer_id": "single_integer_kinetic",
+      "best_validation_integer_log_rmse": 0.8702726253164486,
+      "caputo_relative_validation_gain_vs_best_integer": -0.0006565011712100777,
+      "best_training_aicc_integer_id": "instantaneous_equilibrium",
+      "best_training_aicc_integer": -49.67149122386197,
+      "caputo_minus_best_integer_training_aicc": 5.5880922245297455,
+      "paired_bootstrap_replicates": 10000,
+      "caputo_minus_best_integer_validation_log_rmse_ci95": [
+        0.0003738867354860398,
+        0.0010431691616738818
+      ],
+      "caputo_beats_best_integer_bootstrap_probability": 0.0,
+      "omnibus_integer_superiority": false
+    },
+    "local_identifiability_records": [
+      {
+        "id": "single_caputo_kinetic",
+        "alpha": 0.643968322464755,
+        "tau_day": 83.08856036587697,
+        "fitted_rate_scale": 1.1010504167446853,
+        "training_log_sse": 0.8013429789646919,
+        "training_log_rmse": 0.21711246461693695,
+        "training_aicc": -44.083398999332225
+      },
+      {
+        "id": "caputo_alpha_0_55",
+        "alpha": 0.55,
+        "tau_day": 83.08856036587697,
+        "fitted_rate_scale": 1.1011451907162542,
+        "training_log_sse": 0.8017284738972796,
+        "training_log_rmse": 0.2171646805181401,
+        "training_aicc": -44.07522292711958
+      },
+      {
+        "id": "caputo_alpha_0_75",
+        "alpha": 0.75,
+        "tau_day": 83.08856036587697,
+        "fitted_rate_scale": 1.100947111812016,
+        "training_log_sse": 0.8009318758231894,
+        "training_log_rmse": 0.21705676620254263,
+        "training_aicc": -44.092122538290624
+      },
+      {
+        "id": "caputo_tau_40",
+        "alpha": 0.643968322464755,
+        "tau_day": 40.0,
+        "fitted_rate_scale": 1.1007867675381224,
+        "training_log_sse": 0.8010623512719571,
+        "training_log_rmse": 0.21707444525024902,
+        "training_aicc": -44.0893533864467
+      },
+      {
+        "id": "caputo_tau_160",
+        "alpha": 0.643968322464755,
+        "tau_day": 160.0,
+        "fitted_rate_scale": 1.1013438774674593,
+        "training_log_sse": 0.8018189265191253,
+        "training_log_rmse": 0.21717693065104168,
+        "training_aicc": -44.07330506105262
+      }
+    ],
+    "local_identifiability_analysis": {
+      "local_minimum_id": "caputo_alpha_0_75",
+      "local_minimum_alpha": 0.75,
+      "local_minimum_tau_day": 83.08856036587697,
+      "log_sse_range": [
+        0.8009318758231894,
+        0.8018189265191253
+      ]
+    },
+    "new_well_runs": [
+      {
+        "id": "instantaneous_equilibrium",
+        "location_id": "new_well",
+        "well_cell": [
+          1,
+          0
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 21.915282200003276,
+        "max_scaled_residual": 7.33174104526027e-05,
+        "max_global_mass_balance_relative_residual": 7.050413888731272e-08,
+        "optimizer_success_fraction": 0.328125,
+        "mean_nfev_per_step": 122.04375,
+        "populations": []
+      },
+      {
+        "id": "single_integer_kinetic",
+        "location_id": "new_well",
+        "well_cell": [
+          1,
+          0
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 29.36294810000254,
+        "max_scaled_residual": 9.98038355871678e-05,
+        "max_global_mass_balance_relative_residual": 5.007062397941021e-07,
+        "optimizer_success_fraction": 0.284375,
+        "mean_nfev_per_step": 120.98125,
+        "populations": [
+          {
+            "weight": 1.0,
+            "alpha": 1.0,
+            "tau_day": 422.9256692247135
+          }
+        ]
+      },
+      {
+        "id": "biexponential_integer_kinetic",
+        "location_id": "new_well",
+        "well_cell": [
+          1,
+          0
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 32.82690069999808,
+        "max_scaled_residual": 9.983161504025892e-05,
+        "max_global_mass_balance_relative_residual": 5.041952014696223e-07,
+        "optimizer_success_fraction": 0.353125,
+        "mean_nfev_per_step": 124.746875,
+        "populations": [
+          {
+            "weight": 0.7018110113884989,
+            "alpha": 1.0,
+            "tau_day": 75.71223744714352
+          },
+          {
+            "weight": 0.29818898861150106,
+            "alpha": 1.0,
+            "tau_day": 938.5284484137287
+          }
+        ]
+      },
+      {
+        "id": "single_caputo_kinetic",
+        "location_id": "new_well",
+        "well_cell": [
+          1,
+          0
+        ],
+        "end_day": 1600.0,
+        "dt_day": 5.0,
+        "success": true,
+        "elapsed_seconds": 28.5030912000002,
+        "max_scaled_residual": 9.990045142785295e-05,
+        "max_global_mass_balance_relative_residual": 5.135020656511294e-07,
+        "optimizer_success_fraction": 0.30625,
+        "mean_nfev_per_step": 122.25625,
+        "populations": [
+          {
+            "weight": 1.0,
+            "alpha": 0.643968322464755,
+            "tau_day": 83.08856036587697
+          }
+        ]
+      }
+    ],
+    "new_well_selection_records": [
+      {
+        "truth_id": "single_caputo_kinetic",
+        "role": "new_well_rate_only",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 54,
+          "single_integer_kinetic": 48,
+          "biexponential_integer_kinetic": 5,
+          "single_caputo_kinetic": 13
+        },
+        "truth_selection_rate": 0.10833333333333334
+      },
+      {
+        "truth_id": "single_caputo_kinetic",
+        "role": "pressure_only",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 47,
+          "single_integer_kinetic": 59,
+          "biexponential_integer_kinetic": 10,
+          "single_caputo_kinetic": 4
+        },
+        "truth_selection_rate": 0.03333333333333333
+      },
+      {
+        "truth_id": "single_caputo_kinetic",
+        "role": "new_well_rate_plus_pressure",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 53,
+          "single_integer_kinetic": 45,
+          "biexponential_integer_kinetic": 14,
+          "single_caputo_kinetic": 8
+        },
+        "truth_selection_rate": 0.06666666666666667
+      },
+      {
+        "truth_id": "single_integer_kinetic",
+        "role": "new_well_rate_only",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 44,
+          "single_integer_kinetic": 56,
+          "biexponential_integer_kinetic": 6,
+          "single_caputo_kinetic": 14
+        },
+        "truth_selection_rate": 0.4666666666666667
+      },
+      {
+        "truth_id": "single_integer_kinetic",
+        "role": "pressure_only",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 53,
+          "single_integer_kinetic": 48,
+          "biexponential_integer_kinetic": 11,
+          "single_caputo_kinetic": 8
+        },
+        "truth_selection_rate": 0.4
+      },
+      {
+        "truth_id": "single_integer_kinetic",
+        "role": "new_well_rate_plus_pressure",
+        "replicates": 120,
+        "selection_counts": {
+          "instantaneous_equilibrium": 40,
+          "single_integer_kinetic": 59,
+          "biexponential_integer_kinetic": 11,
+          "single_caputo_kinetic": 10
+        },
+        "truth_selection_rate": 0.49166666666666664
+      }
+    ],
+    "new_well_analysis": {
+      "caputo_truth_combined_selection_rate": 0.06666666666666667,
+      "integer_truth_combined_selection_rate": 0.49166666666666664,
+      "standardized_separations": [
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.05619904975467585,
+          "standardized_rms_separation": 0.018733016584891952
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "single_integer_kinetic",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.053697047159477526,
+          "standardized_rms_separation": 0.017899015719825842
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.010268510231236955,
+          "standardized_rms_separation": 0.0034228367437456513
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.10057683024574143,
+          "standardized_rms_separation": 0.016762805040956903
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "single_integer_kinetic",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.10596050328532204,
+          "standardized_rms_separation": 0.017660083880887006
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.020541587197139645,
+          "standardized_rms_separation": 0.003423597866189941
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.11521298527340232,
+          "standardized_rms_separation": 0.01717493779746732
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "single_integer_kinetic",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.1187897349526713,
+          "standardized_rms_separation": 0.017708128158890384
+        },
+        {
+          "truth_id": "single_caputo_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.022965171607168745,
+          "standardized_rms_separation": 0.003423445655238494
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.09958833206651314,
+          "standardized_rms_separation": 0.03319611068883772
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.04478006507805378,
+          "standardized_rms_separation": 0.01492668835935126
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "single_caputo_kinetic",
+          "role": "new_well_rate_only",
+          "observation_count": 9,
+          "standardized_l2_distance": 0.053697047159477526,
+          "standardized_rms_separation": 0.017899015719825842
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.1979103345690415,
+          "standardized_rms_separation": 0.03298505576150692
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.0871422351081764,
+          "standardized_rms_separation": 0.014523705851362732
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "single_caputo_kinetic",
+          "role": "pressure_only",
+          "observation_count": 36,
+          "standardized_l2_distance": 0.10599442297226129,
+          "standardized_rms_separation": 0.017665737162043546
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "instantaneous_equilibrium",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.22155436446393928,
+          "standardized_rms_separation": 0.03302737464354213
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "biexponential_integer_kinetic",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.09797460573048213,
+          "standardized_rms_separation": 0.014605191898806566
+        },
+        {
+          "truth_id": "single_integer_kinetic",
+          "candidate_id": "single_caputo_kinetic",
+          "role": "new_well_rate_plus_pressure",
+          "observation_count": 45,
+          "standardized_l2_distance": 0.11881999231976824,
+          "standardized_rms_separation": 0.017712638660866982
+        }
+      ]
+    },
+    "numerical_convergence_records": [
+      {
+        "dt_day": 10.0,
+        "rate_relative_l2_vs_dt_2_5": 0.009049342546732227,
+        "pressure_drawdown_relative_l2_vs_dt_2_5": 0.010349289477623301,
+        "max_scaled_residual": 1.6426161533508838e-06,
+        "max_global_mass_balance_relative_residual": 2.913551244766768e-11
+      },
+      {
+        "dt_day": 5.0,
+        "rate_relative_l2_vs_dt_2_5": 0.0030820101013172107,
+        "pressure_drawdown_relative_l2_vs_dt_2_5": 0.0035359486232520634,
+        "max_scaled_residual": 8.692561240527303e-07,
+        "max_global_mass_balance_relative_residual": 1.0605088349822805e-09
+      },
+      {
+        "dt_day": 2.5,
+        "rate_relative_l2_vs_dt_2_5": 0.0,
+        "pressure_drawdown_relative_l2_vs_dt_2_5": 0.0,
+        "max_scaled_residual": 4.743000055067755e-07,
+        "max_global_mass_balance_relative_residual": 6.607780913324065e-11
+      }
+    ],
+    "numerical_analysis": {
+      "primary_rate_convergence_gate": true,
+      "primary_pressure_convergence_gate": true,
+      "mass_balance_gate": true
+    }
+  },
+  "decision": {
+    "barnett_declared_biexponential_comparator_gate": true,
+    "barnett_omnibus_integer_superiority_gate": false,
+    "desorption_confirmation_capability_gate": true,
+    "new_well_pressure_confirmation_capability_gate": false,
+    "numerical_credibility_gate": true,
+    "ke_time_memory_next_stage_direction": "REVISE_BEFORE_REAL_CONFIRMATION",
+    "physical_confirmation": "NOT_ESTABLISHED_DATA_ABSENT",
+    "claim_boundary": "Complete-PDE implementation and synthetic desorption confirmation capability are verified. The current synthetic new-well/pressure design failed its discrimination gate, and no real independent confirmation data exist in the workspace."
+  },
+  "evidence_boundaries": [
+    "Barnett is development data, not a blind confirmation set.",
+    "Synthetic desorption and new-well experiments test capability, not geology.",
+    "The 4x3 grid is a complete-domain mechanism screen, not a field-resolution forecast.",
+    "Reduced-model memory parameters were transferred into the PDE and remain effective parameters."
+  ],
+  "provenance": {
+    "created_local": "2026-08-16 03:46:31",
+    "elapsed_seconds": 0.3223731999969459,
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "files_sha256": {
+      "barnett_800 -0815.py": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
+      "field_data_barnett_fig4_9b.csv": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+      "rerun_metrics.json": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+      "ke_time_memory_pde_protocol.json": "1d88a08d650c4661f111a550b0f8b3ec622362fcf368f61cbaba6bac61865b98",
+      "fractional_reduced_model.py": "db998888da1f56c6948c50ba5b720dd1418ac151c673f9982af1ae9b7821dbba",
+      "ke_time_memory_pde.py": "680d4baa25ce08f012e21d8213f45e6ec55742dcc1cf5aa49a2ee091a894d32b",
+      "validate_ke_time_memory_pde.py": "c0942681a1ce2848edb9edae4157e434bd13ed941b1fe6dd7b7e725f207e0563"
+    }
+  }
+}

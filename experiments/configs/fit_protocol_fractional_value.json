@@ -1,0 +1,42 @@
+{
+  "protocol_version": "2026-08-16-v1",
+  "protocol_status": "development protocol; thresholds were fixed before the packaged run but after exploratory inspection of the same Barnett series, so this is not a preregistration",
+  "research_objective": "Test whether a mechanism-matched fractional operator provides predictive or parsimonious value beyond integer alternatives.",
+  "evidence_roles": {
+    "barnett": "development evidence because all 25 digitized observations have already informed model design",
+    "synthetic_positive_control": "algorithmic detection and order-recovery evidence",
+    "synthetic_negative_control": "false-positive evidence",
+    "new_well_or_new_experiment": "required for confirmatory physical evidence"
+  },
+  "data": {
+    "primary_split_day": 800.0,
+    "rolling_origin_folds": [
+      {"train_end_day": 390.0, "validation_end_day": 770.0},
+      {"train_end_day": 770.0, "validation_end_day": 1100.0},
+      {"train_end_day": 1100.0, "validation_end_day": 1600.0}
+    ],
+    "fit_objective": "log_rate_least_squares",
+    "reported_metrics": ["linear_rmse", "log_rmse", "mae", "AIC", "AICc", "BIC"]
+  },
+  "reduced_model": {
+    "time_step_day": 1.0,
+    "alpha_bounds": [0.2, 1.0],
+    "multistart_count": 7,
+    "bootstrap_replicates": 120,
+    "synthetic_replicates": 120,
+    "synthetic_noise_sigma_log": [0.08, 0.18, 0.25],
+    "synthetic_primary_noise_sigma_log": 0.18,
+    "resampling_fit_policy": "warm-start from the generating or full-sample optimum, with a second perturbed start for the Caputo model; every failed fit is counted and reported",
+    "random_seed": 20260816
+  },
+  "pde_nf_profile": {
+    "orders": [1.05, 1.2, 1.35, 1.5, 1.65, 1.8, 1.95, 2.0],
+    "common_parameters": "frozen from corrected strict rerun"
+  },
+  "success_gates": {
+    "barnett_development": "fractional model improves aggregate rolling log-RMSE and is not rejected by AICc versus the closest integer comparator",
+    "synthetic_positive": "fractional AICc selection rate >= 0.8 and median alpha error <= 0.1",
+    "synthetic_negative": "fractional false-positive AICc selection rate <= 0.1",
+    "physical_confirmation": "requires a new well, new time period, pressure transient, or independent pore/fracture experiment"
+  }
+}

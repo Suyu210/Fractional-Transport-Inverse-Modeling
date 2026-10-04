@@ -1,0 +1,27 @@
+{
+  "meaning": "Pre-refactor source fingerprints recorded during local migration; these are NOT hashes of the new public source and do NOT establish a fresh experimental run.",
+  "sha256": {
+    "barnett_800 -0815.py": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
+    "fractional_reduced_model.py": "db998888da1f56c6948c50ba5b720dd1418ac151c673f9982af1ae9b7821dbba",
+    "ke_time_memory_pde.py": "680d4baa25ce08f012e21d8213f45e6ec55742dcc1cf5aa49a2ee091a894d32b",
+    "rerun_knudsen_fixed.py": "c99fc7b73c7cbc155388f1381fc4ad2c12763e65ecb3762bcb074272e7e7c238",
+    "spatial_multiscale_models.py": "7c1ab139aa42b08f4bc00641e5fb8c6c5578d84a9d874170dc35d293bc5efe3a",
+    "validate_fractional_value.py": "3bdd4e897c0845df33ce772a6fd060531d8e1f685b22a707e9a66639a9a6b770",
+    "validate_ke_time_memory_pde.py": "c0942681a1ce2848edb9edae4157e434bd13ed941b1fe6dd7b7e725f207e0563",
+    "validate_spatial_grid_direction.py": "bae18928352d63b2cc8d10712e00b829f006f272c68b606a7854b4f18ea2e4d5",
+    "validate_spatial_mechanism_directions.py": "263177dcf518056e2fd2446d1f0ec43e340febebc45faf758825f18d2a247d07",
+    "validate_spatial_scale_stability.py": "c7a2f036bfbf67ed2ddb3551116c6a600a8afdb044a79332bb0dae4221f36bb4",
+    "validate_time_fractional_staged.py": "b634135cea677bf88158ffc18c6fc20de5c77dc65e47f6041a9b44a01d7cc76a",
+    "fit_protocol_fractional_value.json": "866e40307b076ef2f420043276693fdafb366045138492f20a00738b67fd1915",
+    "ke_time_memory_pde_protocol.json": "1d88a08d650c4661f111a550b0f8b3ec622362fcf368f61cbaba6bac61865b98",
+    "parameter_registry_fractional_value.json": "c2b66875284c3992da76e0d63dc4644300eb52088e1840b63cbdbccf1ad4a3cb",
+    "spatial_grid_direction_protocol.json": "915748ad645f18c0c0dd433aaa47ae39c010c93607946a14f055748247e352fa",
+    "spatial_mechanism_direction_protocol.json": "c18ac932e0d42a9fc29cbc5c0a241f62f3b4075d2fe849eb02644f88171070e5",
+    "spatial_scale_stability_protocol.json": "bccc970c40e3b31d907d08fe2fc7ca604d640c377066119ef989730b24ce1ca7",
+    "time_fractional_staged_protocol.json": "c46a33126e50d2b10126722df4dc0e6879e4a7a8a1bee1698aa755867346a4b0",
+    "field_data_barnett_fig4_9b.csv": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+    "rerun_metrics.json": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+    "ke_time_memory_pde_results.json": "99f331f58ebf0d5ccfbbd084f1a222611647937660a9ac5e9ba52d6944b6f939",
+    "production_grid_runs.csv": "ec39b61957a1268ecd4c671ab2cda72264d1a04d46e684d14efffcbda3cf31a4"
+  }
+}

@@ -1,0 +1,7 @@
+truth_id,role,replicates,selection_counts,truth_selection_rate
+single_caputo_kinetic,new_well_rate_only,120,"{""instantaneous_equilibrium"": 54, ""single_integer_kinetic"": 48, ""biexponential_integer_kinetic"": 5, ""single_caputo_kinetic"": 13}",0.10833333333333334
+single_caputo_kinetic,pressure_only,120,"{""instantaneous_equilibrium"": 47, ""single_integer_kinetic"": 59, ""biexponential_integer_kinetic"": 10, ""single_caputo_kinetic"": 4}",0.03333333333333333
+single_caputo_kinetic,new_well_rate_plus_pressure,120,"{""instantaneous_equilibrium"": 53, ""single_integer_kinetic"": 45, ""biexponential_integer_kinetic"": 14, ""single_caputo_kinetic"": 8}",0.06666666666666667
+single_integer_kinetic,new_well_rate_only,120,"{""instantaneous_equilibrium"": 44, ""single_integer_kinetic"": 56, ""biexponential_integer_kinetic"": 6, ""single_caputo_kinetic"": 14}",0.4666666666666667
+single_integer_kinetic,pressure_only,120,"{""instantaneous_equilibrium"": 53, ""single_integer_kinetic"": 48, ""biexponential_integer_kinetic"": 11, ""single_caputo_kinetic"": 8}",0.4
+single_integer_kinetic,new_well_rate_plus_pressure,120,"{""instantaneous_equilibrium"": 40, ""single_integer_kinetic"": 59, ""biexponential_integer_kinetic"": 11, ""single_caputo_kinetic"": 10}",0.49166666666666664

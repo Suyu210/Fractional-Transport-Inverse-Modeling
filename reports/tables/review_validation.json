@@ -1,0 +1,318 @@
+{
+  "review_date": "2026-10-04",
+  "tests": {
+    "passed": 81,
+    "subtests_passed": 36,
+    "command": "python -m pytest -q"
+  },
+  "smoke": {
+    "kind": "fresh_public_package_smoke_check",
+    "scope": "Operator invariants, integer time limit, and one 5-day PDE step; no refitting or physical confirmation.",
+    "passed": true,
+    "checks": {
+      "closed_operator_row_sum": true,
+      "symmetric_operator": true,
+      "caputo_integer_limit": true,
+      "coupled_pde_residual": true,
+      "coupled_pde_mass_balance": true,
+      "finite_states": true,
+      "nonnegative_rates": true
+    },
+    "measurements": {
+      "operator_row_sum_absolute_max": 2.6020852139652106e-18,
+      "operator_symmetry_absolute_max": 0.0,
+      "integer_limit_absolute_max_error": 0.0,
+      "pde_scaled_residual_max": 5.348552430142973e-07,
+      "pde_mass_balance_relative_residual_max": 4.145127857117818e-14
+    },
+    "parameter_input_role": "Previously calibrated integer parameters; this check does not repeat calibration.",
+    "parameter_input_sha256": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+    "elapsed_seconds": 0.19280260000232374,
+    "environment": {
+      "python": "3.14.3",
+      "numpy": "2.4.4",
+      "scipy": "1.18.0"
+    },
+    "source_sha256": {
+      "baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+      "fractional_reduced_model.py": "d6a67deef5e3f0dc4b6bb2ed9fa6dae36145de9afe38ab3ca786cd901a1b9de3",
+      "ke_time_memory_pde.py": "b8cca73f2eb6126f5b5432bb85f005c5f4000dfb34ecb80668b8ba9c00273bf3",
+      "smoke.py": "9ada89534a2341044ac9e6656b828b074efc9027bfe2cac22728134757ce4764"
+    }
+  },
+  "saved_parameter_forward_check": {
+    "kind": "fresh_public_solver_saved_parameter_forward_check",
+    "passed": true,
+    "scope": "Three BDF forward solves using archived fitted parameters; no calibration or fractional-order search was repeated.",
+    "evidence_boundary": "The 25 observations remain development data. Agreement verifies the code migration, not parameter identifiability or physical confirmation.",
+    "solver_settings": {
+      "method": "BDF",
+      "rtol": 3e-05,
+      "atol": 1e-07,
+      "max_step_day": 20.0,
+      "solve_times_day": [
+        0.0,
+        8.0,
+        28.0,
+        45.0,
+        58.0,
+        72.0,
+        90.0,
+        115.0,
+        145.0,
+        180.0,
+        225.0,
+        265.0,
+        325.0,
+        390.0,
+        510.0,
+        610.0,
+        690.0,
+        770.0,
+        860.0,
+        1040.0,
+        1100.0,
+        1210.0,
+        1260.0,
+        1310.0,
+        1500.0,
+        1550.0
+      ],
+      "initialization": "Uniform m0 in all four continua, solved in log state",
+      "agreement_absolute_tolerance": 1e-08,
+      "agreement_relative_tolerance": 1e-07
+    },
+    "models": {
+      "integer": {
+        "passed_prediction_agreement": true,
+        "finite_states": true,
+        "nonnegative_rates": true,
+        "elapsed_seconds": 18.95918530000199,
+        "prediction_max_absolute_error_1e5_m3_day": 0.0,
+        "prediction_difference_rmse_1e5_m3_day": 0.0,
+        "metrics": {
+          "training": {
+            "sample_count": 17,
+            "sse": 0.3108888764462302,
+            "rmse_1e5_m3_day": 0.13523158272912916,
+            "mae_1e5_m3_day": 0.11152783142100475,
+            "r_squared": 0.9478702623142364,
+            "fitted_parameter_count": 3,
+            "aic": -62.02606244792392,
+            "bic": -59.52642241575527,
+            "aicc": -60.17990860177007
+          },
+          "post_800_development": {
+            "sample_count": 8,
+            "sse": 0.3921422551329702,
+            "rmse_1e5_m3_day": 0.22139959776752366,
+            "mae_1e5_m3_day": 0.21241895731177252,
+            "r_squared": -10.811513708824405
+          },
+          "all_data_descriptive": {
+            "sample_count": 25,
+            "sse": 0.7030311315792005,
+            "rmse_1e5_m3_day": 0.16769390347644728,
+            "mae_1e5_m3_day": 0.14381299170605044,
+            "r_squared": 0.9164805721291734
+          }
+        },
+        "fresh_minus_archived_rmse_1e5_m3_day": {
+          "training_rmse": 0.0,
+          "post_800_rmse": 0.0,
+          "all_data_rmse": 0.0
+        },
+        "parameter_set_sha256": "785e01e958370757a24360c9da1f434d2004796c96a9d9735318042de043a24a"
+      },
+      "diffusion_nf_fractional": {
+        "passed_prediction_agreement": true,
+        "finite_states": true,
+        "nonnegative_rates": true,
+        "elapsed_seconds": 22.17085959999531,
+        "prediction_max_absolute_error_1e5_m3_day": 0.0,
+        "prediction_difference_rmse_1e5_m3_day": 0.0,
+        "metrics": {
+          "training": {
+            "sample_count": 17,
+            "sse": 0.3108355595644205,
+            "rmse_1e5_m3_day": 0.13521998624559917,
+            "mae_1e5_m3_day": 0.1115176421862831,
+            "r_squared": 0.947879202470265,
+            "fitted_parameter_count": 6,
+            "aic": -56.028978167302114,
+            "bic": -51.029698102964815,
+            "aicc": -47.628978167302115
+          },
+          "post_800_development": {
+            "sample_count": 8,
+            "sse": 0.3921380606344948,
+            "rmse_1e5_m3_day": 0.2213984136783998,
+            "mae_1e5_m3_day": 0.2124176896512684,
+            "r_squared": -10.811387368508882
+          },
+          "all_data_descriptive": {
+            "sample_count": 25,
+            "sse": 0.7029736201989152,
+            "rmse_1e5_m3_day": 0.16768704424598999,
+            "mae_1e5_m3_day": 0.1438056573750784,
+            "r_squared": 0.9164874044262962
+          }
+        },
+        "fresh_minus_archived_rmse_1e5_m3_day": {
+          "training_rmse": 0.0,
+          "post_800_rmse": 0.0,
+          "all_data_rmse": 0.0
+        },
+        "parameter_set_sha256": "118c7ee9efd1ef5105f5d96eb3ff6dfe70686b1312195144b9304c44bec68c53"
+      },
+      "full_fractional": {
+        "passed_prediction_agreement": true,
+        "finite_states": true,
+        "nonnegative_rates": true,
+        "elapsed_seconds": 28.33916339999996,
+        "prediction_max_absolute_error_1e5_m3_day": 0.0,
+        "prediction_difference_rmse_1e5_m3_day": 0.0,
+        "metrics": {
+          "training": {
+            "sample_count": 17,
+            "sse": 0.31085824342507345,
+            "rmse_1e5_m3_day": 0.13522492013310386,
+            "mae_1e5_m3_day": 0.1115194250840877,
+            "r_squared": 0.9478753988484724,
+            "fitted_parameter_count": 6,
+            "aic": -56.02773760280101,
+            "bic": -51.02845753846371,
+            "aicc": -47.62773760280101
+          },
+          "post_800_development": {
+            "sample_count": 8,
+            "sse": 0.3921431605455438,
+            "rmse_1e5_m3_day": 0.22139985336082085,
+            "mae_1e5_m3_day": 0.21241923069638866,
+            "r_squared": -10.811540980287466
+          },
+          "all_data_descriptive": {
+            "sample_count": 25,
+            "sse": 0.7030014039706172,
+            "rmse_1e5_m3_day": 0.16769035797810405,
+            "mae_1e5_m3_day": 0.14380736288002402,
+            "r_squared": 0.9164841037407185
+          }
+        },
+        "fresh_minus_archived_rmse_1e5_m3_day": {
+          "training_rmse": 0.0,
+          "post_800_rmse": 0.0,
+          "all_data_rmse": 0.0
+        },
+        "parameter_set_sha256": "06a8bee1d5580f179fcb9d6b8abce1e280bae2de514d28b19856f87ec54092a2"
+      }
+    },
+    "provenance": {
+      "created_utc": "2026-10-04T17:51:19.001430+00:00",
+      "elapsed_seconds": 69.47421290000057,
+      "python": "3.14.3",
+      "numpy": "2.4.4",
+      "scipy": "1.18.0",
+      "input_sha256": {
+        "archived_rerun_metrics.json": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+        "archived_predictions_at_observations.csv": "05876ea90fe5ad4e90632860266352262d9baf1e8b2dea15f8974378762af8e7",
+        "barnett_digitized.csv": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418"
+      },
+      "source_sha256": {
+        "baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+        "rerun_knudsen_fixed.py": "793b7eb76be3a9ce90fb62aa7e6854024708b130d68d06883944091f66a9d4d4",
+        "verify_saved_parameters.py": "782697522d299e81445082a493a9aa3a0bb7249d2cf771534ccd377fd0f67355"
+      }
+    }
+  },
+  "spatial_scale_stability": {
+    "fresh_elapsed_seconds": 33.15017839999928,
+    "decision": {
+      "synthetic_finite_horizon_grid_stability": "FAIL",
+      "nf_hf_local_refinement": "PASS",
+      "barnett_field_confirmation": "FAIL",
+      "overall": "DIRECTION_NOT_YET_STABLE_FIELD_NOT_CONFIRMED"
+    },
+    "decision_matches_archive": true,
+    "synthetic_gate_analysis": {
+      "strict_resolution_ids": [
+        "uniform_24x12",
+        "uniform_48x24",
+        "local_12x6_on_48x24"
+      ],
+      "modal_orders": [
+        1.5,
+        1.7,
+        1.7
+      ],
+      "modal_lengths_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "order_range": 0.19999999999999996,
+      "length_range_m": 0.0,
+      "local_dof_fraction_of_fine": 0.4262152777777778,
+      "local_holdout_error_fraction_of_fine": 1.1186142004690511,
+      "checks": {
+        "finite_family_selection_gate": true,
+        "global_negative_control_gate": true,
+        "order_accuracy_gate": false,
+        "length_accuracy_gate": true,
+        "order_cross_grid_stability_gate": true,
+        "length_cross_grid_stability_gate": true,
+        "holdout_vs_integer_gate": true,
+        "holdout_vs_global_gate": true,
+        "local_accuracy_gate": true,
+        "local_dof_gate": true
+      },
+      "all_synthetic_gates_pass": false
+    },
+    "synthetic_gate_analysis_matches_archive": true,
+    "scope": "Fresh synthetic study; Barnett component reanalyses historical grid runs."
+  },
+  "current_python_source_sha256": {
+    "src/ftim/baseline.py": "6aeb4f73c9e4581e4fa363128d71096bcc4bdae49112590e7ee0b36edddbb7da",
+    "src/ftim/fractional_reduced_model.py": "d6a67deef5e3f0dc4b6bb2ed9fa6dae36145de9afe38ab3ca786cd901a1b9de3",
+    "src/ftim/ke_time_memory_pde.py": "b8cca73f2eb6126f5b5432bb85f005c5f4000dfb34ecb80668b8ba9c00273bf3",
+    "src/ftim/paths.py": "939a3f9deac605c6e6718a3e29fa382a4438381711b70768233b4e86ce40972c",
+    "src/ftim/rerun_knudsen_fixed.py": "793b7eb76be3a9ce90fb62aa7e6854024708b130d68d06883944091f66a9d4d4",
+    "src/ftim/smoke.py": "9ada89534a2341044ac9e6656b828b074efc9027bfe2cac22728134757ce4764",
+    "src/ftim/spatial_multiscale_models.py": "647689f64940abb64080707f5486f1f283ddf6148fc8696ab95702738bf03478",
+    "src/ftim/validate_fractional_value.py": "e7537a0878cdd3267e8fcc6e697d616ef4107a57e7cb020ef28edd6e7d0ec758",
+    "src/ftim/validate_ke_time_memory_pde.py": "bb883409fbe50f100825427a8a9c679afd8cd45c5ecf5cd498c20bf813f93d02",
+    "src/ftim/validate_spatial_grid_direction.py": "ff059a3bf2b3fe1cf27b20ec4891c6240a9b09801a965a40c41a758c8760bc4f",
+    "src/ftim/validate_spatial_mechanism_directions.py": "57a4ae1903c185a022f4b7b3e76fd36de962208aaefd85efb88f50d09e7de726",
+    "src/ftim/validate_spatial_scale_stability.py": "d19364238019d2e97e5bfd44048200f6dffc253320644df8375e1186aad2a809",
+    "src/ftim/validate_time_fractional_staged.py": "9e8e6fbe84eb5ff820e009e97cf3771fdbdeb23c2820fbe19c102ebbb0762661",
+    "src/ftim/__init__.py": "61542148d98fd0fe57ea1aa240f956c21a4921587e4044b16a885d2cf0ed8e47",
+    "experiments/render_summary.py": "8a92d492fd1e535eaba5356448d64f25ef09e0de1548834e4e5c547d5eae5130",
+    "experiments/verify_saved_parameters.py": "782697522d299e81445082a493a9aa3a0bb7249d2cf771534ccd377fd0f67355",
+    "tests/historical_provenance.py": "32abadcbfaf84f3b747d7db161b9b122689f40b71391e6a366534ceacc32d664",
+    "tests/test_checkpoint_dependencies.py": "8a61fba81be4cd2dde50caae324298a5e678ab1f4fea315a6ca4a58bdd70c748",
+    "tests/test_fractional_reduced_model.py": "c480c1e926efbf66fc544efc910a270dcb229f3b249cfcdac7750dc72d08f020",
+    "tests/test_fractional_value_artifacts.py": "0e9e842f5cd14709b498fefcdef8eadffb9da8fa9682f5190db20dcd7d27ae5e",
+    "tests/test_ke_time_memory_pde.py": "2805f467a367a1d5526aebf9e6d2f2002c3f8037b8d07a014335add4483d2b50",
+    "tests/test_ke_time_memory_pde_artifacts.py": "3905f9d2fd8c8114df26a91cd2013788fd461360e63540cbdc42849e77f492e2",
+    "tests/test_knudsen_formula.py": "283fb9ddd4b7cde2fb53b7882038469f4f55a30879161e172930fb9dd5a81d8d",
+    "tests/test_public_paths.py": "d05cd3a77e0a08053c085c68068f35e15f54ddd9b0aa77e44f7a7f9ed47ecb2b",
+    "tests/test_spatial_grid_direction.py": "effcee22c42b79d5f396dba8499b64243aa11854791bac95cc1a18f76e5c3906",
+    "tests/test_spatial_mechanism_artifacts.py": "9208ed2f1785ec055ebf0495328165deb6b0a609b8c33deb88e92137366a5b09",
+    "tests/test_spatial_multiscale_models.py": "a377cbae5cb54f9f3b5323e4e9091f76c77f240271ab7971b4860c7c2188418c",
+    "tests/test_spatial_scale_stability.py": "dc2fd565b50d0b6bcba3005be35532c184df0ea23cde5bf7328e1b02f1e1a4e9",
+    "tests/test_spatial_scale_stability_artifacts.py": "032c695c550738810e944a1c8cd1a355f926ad0ede24cb5621be86fccfc580d4",
+    "tests/test_time_fractional_staged.py": "7a09132aff7e3eb356c5daf468589b3552a2aa8ccd38ea1ad8e229a1a3aa7b44",
+    "tests/test_time_fractional_staged_artifacts.py": "eb8f99e51845eb10540426a5accd48810a027e925be2817597ea9531637d95de"
+  },
+  "not_repeated": [
+    "Strict parameter optimization",
+    "Full other historical optimization and Monte Carlo suites",
+    "Independent field confirmation"
+  ],
+  "visual_check": {
+    "public_figures_opened": 24,
+    "fresh_scale_figures_opened": 3,
+    "scope": "Visual layout and labels; historical legends interpreted with current protocol boundaries."
+  },
+  "math_check_scope": "Static GitHub-specific syntax check only; no live GitHub front-end rendering verification."
+}

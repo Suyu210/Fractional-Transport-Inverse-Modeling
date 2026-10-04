@@ -1,0 +1,13 @@
+﻿median_best_to_second_sse_margin,noise_relative,replicates,role,selection_counts,truth_id,truth_selection_rate
+0.0002439543053284162,0.02,120,well_rate_only,"{'global': 0, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 50, 'truncated_tempered_40_7m': 70}",truncated_tempered_40_7m,0.5833333333333334
+0.045654826433284376,0.02,120,pressure_interference,"{'global': 0, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 120}",truncated_tempered_40_7m,1.0
+0.06757397833188188,0.02,120,pressure_plus_tracer,"{'global': 0, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 120}",truncated_tempered_40_7m,1.0
+0.0005576886610514755,0.05,120,well_rate_only,"{'global': 0, 'truncated_20_3m': 11, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 32, 'truncated_tempered_40_7m': 77}",truncated_tempered_40_7m,0.6416666666666667
+0.04357903733217738,0.05,120,pressure_interference,"{'global': 0, 'truncated_20_3m': 1, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 119}",truncated_tempered_40_7m,0.9916666666666667
+0.06467985547324148,0.05,120,pressure_plus_tracer,"{'global': 0, 'truncated_20_3m': 1, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 119}",truncated_tempered_40_7m,0.9916666666666667
+0.0004012303386510235,0.02,120,well_rate_only,"{'global': 79, 'truncated_20_3m': 0, 'truncated_40_7m': 8, 'truncated_81_3m': 33, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,0.6583333333333333
+0.2376318006339198,0.02,120,pressure_interference,"{'global': 120, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,1.0
+0.8490789550129274,0.02,120,pressure_plus_tracer,"{'global': 120, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,1.0
+0.0009436300585500624,0.05,120,well_rate_only,"{'global': 65, 'truncated_20_3m': 3, 'truncated_40_7m': 33, 'truncated_81_3m': 19, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,0.5416666666666666
+0.24030095805849505,0.05,120,pressure_interference,"{'global': 120, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,1.0
+0.8540548188560475,0.05,120,pressure_plus_tracer,"{'global': 120, 'truncated_20_3m': 0, 'truncated_40_7m': 0, 'truncated_81_3m': 0, 'tempered_40_7m': 0, 'truncated_tempered_40_7m': 0}",global,1.0

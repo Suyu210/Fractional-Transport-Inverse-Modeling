@@ -1,0 +1,11 @@
+finite,finite_holdout_improvement_over_global,finite_holdout_improvement_over_integer,global,integer,modal_finite_length_m,modal_finite_order,resolution,truth
+1.0,0.9999802847245699,0.9999456255138667,0.0,0.0,20.0,1.35,uniform_12x6,finite_truth
+1.0,0.9999990128990387,0.9997137098318758,0.0,0.0,20.0,1.5,uniform_24x12,finite_truth
+1.0,0.9999865180149422,0.9995303201959097,0.0,0.0,20.0,1.7,uniform_48x24,finite_truth
+1.0,0.99998432923167,0.9995093563014404,0.0,0.0,20.0,1.7,local_12x6_on_48x24,finite_truth
+1.0,1.0,1.0,0.0,0.0,40.0,1.35,uniform_64x32_self_check,finite_truth
+1.0,0.2783262848131002,0.37727267006196896,0.0,0.0,80.0,1.7,uniform_12x6,global_truth
+0.0,0.17343293250678227,0.4858654831126876,1.0,0.0,80.0,1.35,uniform_24x12,global_truth
+0.0,-1.4939043889574166,0.05458520925516519,1.0,0.0,80.0,1.5,uniform_48x24,global_truth
+0.0,-1.10285648450227,0.049160604620399284,1.0,0.0,80.0,1.5,local_12x6_on_48x24,global_truth
+0.0,-4.850466325030422e+299,0.14074890452824518,1.0,0.0,80.0,1.5,uniform_64x32_self_check,global_truth

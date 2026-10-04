@@ -1,0 +1,78 @@
+{
+  "protocol_version": "2026-08-17-spatial-scale-stability-v1",
+  "status": "frozen synthetic confirmation plus Barnett field-boundary audit",
+  "research_question": "Can a finite-horizon NF/HF transport model recover a physical interaction length and fractional order stably across grids, retain that inference under local refinement, and improve unseen spatial/late-time prediction?",
+  "physical_domain": {
+    "lx_m": 240.0,
+    "ly_m": 120.0,
+    "truth_grid": {"nx": 64, "ny": 32},
+    "uniform_inference_grids": [
+      {"id": "uniform_12x6", "nx": 12, "ny": 6},
+      {"id": "uniform_24x12", "nx": 24, "ny": 12},
+      {"id": "uniform_48x24", "nx": 48, "ny": 24}
+    ],
+    "local_refinement": {
+      "id": "local_12x6_on_48x24",
+      "fine_nx": 48,
+      "fine_ny": 24,
+      "block_nx": 4,
+      "block_ny": 4,
+      "fracture_threshold": 20.0,
+      "dilation_layers": 1,
+      "endpoint_radius_cells": 3
+    }
+  },
+  "finite_truth": {
+    "order": 1.35,
+    "interaction_length_m": 40.0,
+    "tempering_length_m": 40.0
+  },
+  "global_negative_truth": {
+    "order": 1.35,
+    "interaction_length_m": null,
+    "tempering_length_m": null
+  },
+  "candidate_orders": [1.2, 1.35, 1.5, 1.7],
+  "candidate_interaction_lengths_m": [20.0, 40.0, 60.0, 80.0],
+  "times": [0.0, 0.2, 0.5, 1.0, 2.0, 4.0, 8.0, 12.0, 20.0],
+  "dt": 0.05,
+  "sink_strength": 0.0,
+  "diffusion_scale": 1.0,
+  "pressure_pulse": {
+    "center_xy_fraction": [0.08, 0.50],
+    "sigma_m": 15.0
+  },
+  "producer_xy_fraction": [0.90, 0.50],
+  "sensor_xy_fractions": [
+    [0.78, 0.50],
+    [0.63, 0.32],
+    [0.55, 0.68],
+    [0.43, 0.50],
+    [0.28, 0.30],
+    [0.22, 0.75]
+  ],
+  "train_sensor_indices": [0, 1, 2, 3],
+  "holdout_sensor_indices": [4, 5],
+  "train_time_max": 4.0,
+  "noise_relative": 0.02,
+  "replicates": 100,
+  "random_seed": 20260817,
+  "gates": {
+    "finite_family_selection_rate_min": 0.80,
+    "global_truth_global_family_selection_rate_min": 0.80,
+    "medium_fine_local_order_absolute_error_max": 0.15,
+    "medium_fine_local_length_absolute_error_m_max": 20.0,
+    "medium_fine_local_order_range_max": 0.20,
+    "medium_fine_local_length_range_m_max": 20.0,
+    "finite_holdout_improvement_over_integer_min": 0.20,
+    "finite_holdout_improvement_over_global_min": 0.10,
+    "local_holdout_error_fraction_of_fine_max": 1.25,
+    "local_dof_fraction_of_fine_max": 0.65
+  },
+  "barnett_evidence_policy": {
+    "source": "existing corrected-formula frozen-parameter grid screen",
+    "train_days_max": 800.0,
+    "blind_days_min_exclusive": 800.0,
+    "interpretation": "field confirmation fails unless selected order and holdout gain remain stable across grids; no synthetic result upgrades this gate"
+  }
+}

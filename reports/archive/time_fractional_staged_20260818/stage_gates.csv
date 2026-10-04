@@ -1,0 +1,9 @@
+gate,value
+numerical_credibility_gate,True
+time_only_development_gate,False
+time_increment_on_fixed_nf_space_gate,False
+selected_alpha_cross_spatial_stability_gate,True
+selected_alpha_cross_spatial_difference,0.0
+spatial_condition_effect,"{'selected_integer_prediction_relative_l2': 6.2989012613081105e-09, 'selected_caputo_prediction_relative_l2': 1.828687679390793e-09}"
+inherited_desorption_algorithm_capability_gate,True
+physical_confirmation,NOT_ESTABLISHED_DATA_ABSENT

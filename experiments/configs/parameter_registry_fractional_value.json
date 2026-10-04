@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "principle": "Only effective parameters supported by the current output are fitted; numerical settings never enter history matching.",
+  "models": {
+    "pde_integer": {
+      "free_parameters": ["k_nf0", "phi_nf0", "well_index_multiplier"],
+      "structural_parameters": []
+    },
+    "pde_nf_only_fractional": {
+      "free_parameters": ["k_nf0", "phi_nf0", "well_index_multiplier", "s_nf"],
+      "structural_parameters": ["s_nf"],
+      "common_parameter_policy": "freeze at pde_integer calibration for mechanism attribution"
+    },
+    "reduced_single_exponential": {
+      "free_parameters": ["amplitude", "tau_day"],
+      "structural_parameters": []
+    },
+    "reduced_biexponential": {
+      "free_parameters": ["amplitude", "slow_fraction", "tau_fast_day", "tau_gap_day"],
+      "structural_parameters": []
+    },
+    "reduced_single_caputo": {
+      "free_parameters": ["amplitude", "tau_day", "alpha_ke"],
+      "structural_parameters": ["alpha_ke"],
+      "integer_limit": {"alpha_ke": 1.0}
+    }
+  },
+  "parameters": [
+    {"name": "k_nf0", "category": "upscaled_physical", "unit": "m^2", "transform": "log10", "bounds": [1e-21, 1e-12], "source": "Table 4.3 omission; conditional calibration", "count_in_ic": true, "numerical": false},
+    {"name": "phi_nf0", "category": "upscaled_physical", "unit": "1", "transform": "log10", "bounds": [1e-6, 0.1], "source": "Table 4.3 omission; conditional calibration", "count_in_ic": true, "numerical": false},
+    {"name": "well_index_multiplier", "category": "upscaled_connection", "unit": "1", "transform": "log10", "bounds": [1e-5, 100.0], "source": "finite-volume well connection", "count_in_ic": true, "numerical": false},
+    {"name": "s_nf", "category": "model_structure", "unit": "1", "transform": "identity", "bounds": [1.05, 2.0], "source": "NF-only spatial nonlocal hypothesis", "count_in_ic": true, "numerical": false},
+    {"name": "amplitude", "category": "effective_output", "unit": "1e5 m^3/day", "transform": "log", "bounds": [0.2, 20.0], "source": "reduced model calibration", "count_in_ic": true, "numerical": false},
+    {"name": "tau_day", "category": "effective_timescale", "unit": "day", "transform": "log", "bounds": [0.1, 10000.0], "source": "reduced model calibration", "count_in_ic": true, "numerical": false},
+    {"name": "slow_fraction", "category": "effective_mixture", "unit": "1", "transform": "logit", "bounds": [0.0067, 0.9933], "source": "integer distributed-timescale comparator", "count_in_ic": true, "numerical": false},
+    {"name": "tau_fast_day", "category": "effective_timescale", "unit": "day", "transform": "log", "bounds": [1.0, 1000.0], "source": "integer distributed-timescale comparator", "count_in_ic": true, "numerical": false},
+    {"name": "tau_gap_day", "category": "effective_timescale", "unit": "day", "transform": "log", "bounds": [5.0, 10000.0], "source": "enforces tau_slow > tau_fast", "count_in_ic": true, "numerical": false},
+    {"name": "alpha_ke", "category": "model_structure", "unit": "1", "transform": "bounded_logit", "bounds": [0.2, 1.0], "source": "Caputo slow-release memory hypothesis", "count_in_ic": true, "numerical": false},
+    {"name": "time_step_day", "category": "numerical", "unit": "day", "transform": "none", "bounds": null, "source": "L1 convergence verification", "count_in_ic": false, "numerical": true},
+    {"name": "pde_grid", "category": "numerical", "unit": "cells", "transform": "none", "bounds": null, "source": "numerical convergence protocol", "count_in_ic": false, "numerical": true}
+  ]
+}

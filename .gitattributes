@@ -1,0 +1,4 @@
+# Preserve exact bytes of evidence, frozen protocols, and hash-identified source.
+# Cross-platform newline conversion would invalidate the provenance records.
+* -text
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

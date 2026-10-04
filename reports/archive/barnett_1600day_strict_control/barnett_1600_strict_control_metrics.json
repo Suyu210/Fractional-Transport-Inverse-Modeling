@@ -1,0 +1,542 @@
+{
+  "case": "Barnett shale, Fig. 4.9(b), 1600 days",
+  "field_data_note": "Digitized approximately from Fig. 4.9(b)",
+  "standalone_solver": true,
+  "parameter_source": "[historical local path removed]/parameters_and_metrics.json",
+  "original_equation_conventions": {
+    "outer_boundary": "no transport",
+    "inorganic_matrix_final_equation": "Eq. 4.25, phi_ma + phi_ke",
+    "knudsen_diffusion": "explicit, not duplicated in pressure flow",
+    "ma_nf_and_nf_hf_transfer": "Vermeulen transient factors",
+    "hydraulic_fracture_stress_correction": true
+  },
+  "field_rate_scale_screen": {
+    "1.0": {
+      "rmse_1e5_m3_day": 0.6219386740879215
+    },
+    "4.0": {
+      "rmse_1e5_m3_day": 3.709150424557898
+    }
+  },
+  "selected_field_rate_scale": 1.0,
+  "fractional_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.053796202873356534,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.351334880876219e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 1.9999999983296421,
+    "s_ma": 1.9999517976280214,
+    "s_nf": 1.9999999998001996,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002853614866895365,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "full_fractional_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.053796202873356534,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.351334880876219e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 1.9549217948661008,
+    "s_ma": 1.9872726289283105,
+    "s_nf": 1.914974693287584,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002853614866895365,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "integer_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.053796202873356534,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.351334880876219e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 2.0,
+    "s_ma": 2.0,
+    "s_nf": 2.0,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002853614866895365,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "integer_calibration": {
+    "fitted_common_parameters": [
+      "k_nf0",
+      "phi_nf0",
+      "well_index_multiplier"
+    ],
+    "reason": "required by equations but not numerically specified in Table 4.3",
+    "best_start_index": 3,
+    "best_cost": 0.2268627472593477,
+    "runs": [
+      {
+        "success": true,
+        "nfev": 21,
+        "initial_log10": [
+          -18.3,
+          -2.5,
+          -0.4
+        ],
+        "fitted_log10": [
+          -18.49366834333255,
+          -2.454546452959635,
+          -0.12527866119757905
+        ],
+        "initial_cost": 1.785262167481622,
+        "cost": 1.6019284922610881,
+        "optimality": 2.647800450021991
+      },
+      {
+        "success": true,
+        "nfev": 15,
+        "initial_log10": [
+          -19.0,
+          -2.0,
+          0.0
+        ],
+        "fitted_log10": [
+          -18.799005719072518,
+          -2.0198498675617333,
+          0.0010795871311687134
+        ],
+        "initial_cost": 1.6328058586575327,
+        "cost": 1.4847311479061112,
+        "optimality": 1381.8520377416255
+      },
+      {
+        "success": true,
+        "nfev": 33,
+        "initial_log10": [
+          -17.0,
+          -3.0,
+          -1.0
+        ],
+        "fitted_log10": [
+          -18.19713498801948,
+          -1.2692483772954253,
+          -3.5446046410562313
+        ],
+        "initial_cost": 4.092159311702521,
+        "cost": 0.2268627472593477,
+        "optimality": 0.13393207965404696
+      }
+    ]
+  },
+  "fractional_order_calibration": {
+    "fitted_parameters": [
+      "s_ke",
+      "s_ma",
+      "s_nf"
+    ],
+    "all_common_parameters_frozen": true,
+    "fractional_pressure": false,
+    "best_start_index": 1,
+    "best_cost": 0.22686254787251448,
+    "runs": [
+      {
+        "success": true,
+        "nfev": 18,
+        "initial_orders": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "fitted_orders": [
+          1.9999999983296421,
+          1.9999517976280214,
+          1.9999999998001996
+        ],
+        "initial_cost": 0.2268627472593477,
+        "cost": 0.22686254787251448,
+        "optimality": 3.8021248312907396e-09
+      },
+      {
+        "success": true,
+        "nfev": 17,
+        "initial_orders": [
+          1.9,
+          1.9,
+          1.9
+        ],
+        "fitted_orders": [
+          1.9000303598554007,
+          1.900121666824972,
+          1.8997960293082272
+        ],
+        "initial_cost": 0.2269077212161895,
+        "cost": 0.22689228893043364,
+        "optimality": 0.003841599008897949
+      },
+      {
+        "success": true,
+        "nfev": 21,
+        "initial_orders": [
+          1.7,
+          1.8,
+          1.6
+        ],
+        "fitted_orders": [
+          1.9699063116266031,
+          1.8830342248695664,
+          1.9653381498857962
+        ],
+        "initial_cost": 0.2270272266369491,
+        "cost": 0.22689207241024376,
+        "optimality": 0.0009607239614535438
+      },
+      {
+        "success": true,
+        "nfev": 19,
+        "initial_orders": [
+          1.5,
+          1.6,
+          1.4
+        ],
+        "fitted_orders": [
+          1.7647231099338851,
+          1.9266913750896477,
+          1.9514855829663087
+        ],
+        "initial_cost": 0.22701672742852977,
+        "cost": 0.22687197061758388,
+        "optimality": 0.005843892534937803
+      },
+      {
+        "success": true,
+        "nfev": 16,
+        "initial_orders": [
+          1.2,
+          1.4,
+          1.3
+        ],
+        "fitted_orders": [
+          1.2,
+          1.4,
+          1.3
+        ],
+        "initial_cost": 0.22703316285687924,
+        "cost": 0.22703316285687924,
+        "optimality": 0.00207890394655041
+      }
+    ]
+  },
+  "full_fractional_order_calibration": {
+    "fitted_parameters": [
+      "s_ke",
+      "s_ma",
+      "s_nf"
+    ],
+    "all_common_parameters_frozen": true,
+    "fractional_pressure": true,
+    "best_start_index": 3,
+    "best_cost": 0.22683082423950524,
+    "runs": [
+      {
+        "success": true,
+        "nfev": 1,
+        "initial_orders": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "fitted_orders": [
+          1.9999999998,
+          1.9999999998,
+          1.9999999998
+        ],
+        "initial_cost": 0.2268627472593477,
+        "cost": 0.2268628982602285,
+        "optimality": 1.6978962762994282e-12
+      },
+      {
+        "success": true,
+        "nfev": 17,
+        "initial_orders": [
+          1.9,
+          1.9,
+          1.9
+        ],
+        "fitted_orders": [
+          1.1632651468495,
+          1.180369836825189,
+          1.9814947355753165
+        ],
+        "initial_cost": 0.2268950377595272,
+        "cost": 0.22688189627012204,
+        "optimality": 0.006774197393723452
+      },
+      {
+        "success": true,
+        "nfev": 21,
+        "initial_orders": [
+          1.7,
+          1.8,
+          1.6
+        ],
+        "fitted_orders": [
+          1.9549217948661008,
+          1.9872726289283105,
+          1.914974693287584
+        ],
+        "initial_cost": 0.2270408704101136,
+        "cost": 0.22683082423950524,
+        "optimality": 0.01779926226128813
+      },
+      {
+        "success": true,
+        "nfev": 19,
+        "initial_orders": [
+          1.5,
+          1.6,
+          1.4
+        ],
+        "fitted_orders": [
+          1.499979350964318,
+          1.5999978762009868,
+          1.399988806858061
+        ],
+        "initial_cost": 0.2270124401676818,
+        "cost": 0.22699721888073857,
+        "optimality": 0.003066796399122595
+      },
+      {
+        "success": true,
+        "nfev": 17,
+        "initial_orders": [
+          1.2,
+          1.4,
+          1.3
+        ],
+        "fitted_orders": [
+          1.0553057204652734,
+          1.0544524073809725,
+          1.0825441160395226
+        ],
+        "initial_cost": 0.22703390130049284,
+        "cost": 0.22702990346893318,
+        "optimality": 0.0002075728924075839
+      }
+    ]
+  },
+  "strict_control": true,
+  "common_parameter_source": "thesis Table 4.3 plus common calibration of Table 4.3 omissions",
+  "parameters_that_differ": [
+    "s_ke",
+    "s_ma",
+    "s_nf"
+  ],
+  "full_fractional_parameters_that_differ": [
+    "s_ke",
+    "s_ma",
+    "s_nf"
+  ],
+  "transport_structures": {
+    "integer": "ordinary pressure and ordinary diffusion",
+    "diffusion_fractional": "Riesz kerogen/IM diffusion and Riesz NF slip-pressure transport; other pressure terms ordinary",
+    "full_fractional": "Riesz kerogen/IM diffusion plus Riesz kerogen/IM/NF pressure transport; HF ordinary"
+  },
+  "train_validation_split_day": 1240.0,
+  "s2_nested_check": {
+    "max_absolute_rate_difference": 0.0,
+    "max_relative_rate_difference": 0.0,
+    "passed_1e_minus_10": true
+  },
+  "full_s2_nested_check": {
+    "max_absolute_rate_difference": 0.0,
+    "max_relative_rate_difference": 0.0,
+    "passed_1e_minus_10": true
+  },
+  "validation": {
+    "organic_equation_residual": 1.2941727652314335e-16,
+    "inorganic_equation_residual": 1.4748177036235205e-16,
+    "natural_fracture_equation_residual": 4.444887713935879e-17,
+    "hydraulic_fracture_equation_residual": 6.244051266127664e-17,
+    "closed_system_mass_residual": 1.0914366993080673e-17
+  },
+  "full_fractional_validation": {
+    "organic_equation_residual": 1.2020442313415658e-16,
+    "inorganic_equation_residual": 1.3930173057442356e-16,
+    "natural_fracture_equation_residual": 3.555640396393495e-17,
+    "hydraulic_fracture_equation_residual": 6.244051266127664e-17,
+    "closed_system_mass_residual": 5.68198224882902e-17
+  },
+  "integer_metrics": {
+    "training": {
+      "sample_count": 21,
+      "sse": 0.6834785025636587,
+      "rmse_1e5_m3_day": 0.18040674976334511,
+      "r_squared": 0.9074319362684172,
+      "aic": -65.92673277358593
+    },
+    "validation": {
+      "sample_count": 4,
+      "sse": 0.17243261707628954,
+      "rmse_1e5_m3_day": 0.2076250328574866,
+      "r_squared": -15.267228026065059,
+      "aic": -6.576172422357532
+    },
+    "all_data": {
+      "sample_count": 25,
+      "sse": 0.8559111196399484,
+      "rmse_1e5_m3_day": 0.18503092926750903,
+      "r_squared": 0.8983185753665962,
+      "aic": -78.36161413239634
+    }
+  },
+  "diffusion_fractional_metrics": {
+    "training": {
+      "sample_count": 21,
+      "sse": 0.6834725984208982,
+      "rmse_1e5_m3_day": 0.1804059705511959,
+      "r_squared": 0.9074327359059497,
+      "aic": -59.92691418021836
+    },
+    "validation": {
+      "sample_count": 4,
+      "sse": 0.17243717296595362,
+      "rmse_1e5_m3_day": 0.2076277756984561,
+      "r_squared": -15.267657826976766,
+      "aic": -0.5760667386520666
+    },
+    "all_data": {
+      "sample_count": 25,
+      "sse": 0.8559097713868519,
+      "rmse_1e5_m3_day": 0.1850307835347245,
+      "r_squared": 0.8983187355377781,
+      "aic": -72.36165351306705
+    }
+  },
+  "full_fractional_metrics": {
+    "training": {
+      "sample_count": 21,
+      "sse": 0.683432454239578,
+      "rmse_1e5_m3_day": 0.18040067234585638,
+      "r_squared": 0.9074381729008529,
+      "aic": -59.928147664294414
+    },
+    "validation": {
+      "sample_count": 4,
+      "sse": 0.17243752427977563,
+      "rmse_1e5_m3_day": 0.20762798720293926,
+      "r_squared": -15.267690969790163,
+      "aic": -0.5760585892847789
+    },
+    "all_data": {
+      "sample_count": 25,
+      "sse": 0.8558699785193536,
+      "rmse_1e5_m3_day": 0.18502648226882049,
+      "r_squared": 0.8983234628924819,
+      "aic": -72.36281583746968
+    }
+  }
+}

@@ -1,0 +1,443 @@
+[
+  {
+    "destination": "reports/archive/barnett_1600day_strict_control/barnett_1600_strict_control_metrics.json",
+    "source_sha256": "5623dba356810f46ec1a5c0dfd96e4f966deb4de683c5742b269c61ef922ad58",
+    "public_sha256": "aff35f870e86c1250da6b2ee7329c964176580c5138162ce79a050ed9863b3e2",
+    "private_path_fields_sanitized": true,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/barnett_knudsen_fixed_strict_20260815/predictions_at_observations.csv",
+    "source_sha256": "05876ea90fe5ad4e90632860266352262d9baf1e8b2dea15f8974378762af8e7",
+    "public_sha256": "05876ea90fe5ad4e90632860266352262d9baf1e8b2dea15f8974378762af8e7",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/barnett_knudsen_fixed_strict_20260815/production_curves.csv",
+    "source_sha256": "0195bf743f5111b131c4a6d136de90b276a8cf9e17a84ca75c91e62f58d37389",
+    "public_sha256": "0195bf743f5111b131c4a6d136de90b276a8cf9e17a84ca75c91e62f58d37389",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics.json",
+    "source_sha256": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+    "public_sha256": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/barnett_knudsen_fixed_strict_20260815/rerun_metrics_pass1.json",
+    "source_sha256": "005ef02b6daefcdcf70c121bf29a2c328e0bd6a24c2de8cb9b42b7efaa7c9bf8",
+    "public_sha256": "005ef02b6daefcdcf70c121bf29a2c328e0bd6a24c2de8cb9b42b7efaa7c9bf8",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/barnett_knudsen_fixed_strict_20260815/strict_comparison.png",
+    "source_sha256": "4986a9bb36cbca42ca840265b145dc319ecb6df456ee635f53bef85dd807e0e1",
+    "public_sha256": "4986a9bb36cbca42ca840265b145dc319ecb6df456ee635f53bef85dd807e0e1",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/alpha_profile.csv",
+    "source_sha256": "a634de24a536a6e473fe53e223afad8a155d56852f4a2d4dae2682557e8f9669",
+    "public_sha256": "a634de24a536a6e473fe53e223afad8a155d56852f4a2d4dae2682557e8f9669",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/alpha_profile.png",
+    "source_sha256": "2ed3e8d65baf8a70664c650f58c90ca4c43dffa5a2a9970109f6d8343bafee5a",
+    "public_sha256": "2ed3e8d65baf8a70664c650f58c90ca4c43dffa5a2a9970109f6d8343bafee5a",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/pde_common_sensitivity.csv",
+    "source_sha256": "dbe0db40035e66741c542224fdb0868115873cc605df3f4f350a7332bbfd6fbf",
+    "public_sha256": "dbe0db40035e66741c542224fdb0868115873cc605df3f4f350a7332bbfd6fbf",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/pde_nf_profile.csv",
+    "source_sha256": "7c3f99bdeaac9318ade8a38d60a878dff3ee8c0947609cf8a3ce6820d00a529f",
+    "public_sha256": "7c3f99bdeaac9318ade8a38d60a878dff3ee8c0947609cf8a3ce6820d00a529f",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/reduced_primary_comparison.png",
+    "source_sha256": "afe18f725b6f6d88201ce05d2574cef3593cd80b862d68d65f6cd80d630a5275",
+    "public_sha256": "afe18f725b6f6d88201ce05d2574cef3593cd80b862d68d65f6cd80d630a5275",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/rolling_predictions.csv",
+    "source_sha256": "9556606e13b4924d9d18c4164a733732e76079fad8039bd75cecc4c61ef6afb9",
+    "public_sha256": "9556606e13b4924d9d18c4164a733732e76079fad8039bd75cecc4c61ef6afb9",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/synthetic_alpha_recovery.png",
+    "source_sha256": "231bbbd6224081f42bf58cf5b7097c85780ed53fa532617f0b5d945f4a34ed24",
+    "public_sha256": "231bbbd6224081f42bf58cf5b7097c85780ed53fa532617f0b5d945f4a34ed24",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/fractional_value_validation_20260816/validation_results.json",
+    "source_sha256": "84d8febbd1b2cfce67dcac66dd1e17e4bdc0dab4e10327eb8be9226f304fe9ba",
+    "public_sha256": "84d8febbd1b2cfce67dcac66dd1e17e4bdc0dab4e10327eb8be9226f304fe9ba",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/barnett_complete_pde_memory.png",
+    "source_sha256": "6eb4b46516fc4cdf5ee382bd4244f6d73b744696cefe2f64af7dd550f13b3b16",
+    "public_sha256": "6eb4b46516fc4cdf5ee382bd4244f6d73b744696cefe2f64af7dd550f13b3b16",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/barnett_complete_pde_models.csv",
+    "source_sha256": "5d7dfa54f2fb8bcf61a89a65c86301c1f9ef287a3e692606802a7bf97d21f818",
+    "public_sha256": "5d7dfa54f2fb8bcf61a89a65c86301c1f9ef287a3e692606802a7bf97d21f818",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/barnett_complete_pde_predictions.csv",
+    "source_sha256": "1b1ef6594c047c75efe298cf2dd04748ae83fbf99bb06a942b99c4776723424d",
+    "public_sha256": "1b1ef6594c047c75efe298cf2dd04748ae83fbf99bb06a942b99c4776723424d",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/desorption_confirmation_controls.png",
+    "source_sha256": "ebc9f2b6b259f612a6f29654a82aa40586510a8d9e2f21bf1d758dd6e995da4e",
+    "public_sha256": "ebc9f2b6b259f612a6f29654a82aa40586510a8d9e2f21bf1d758dd6e995da4e",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/desorption_synthetic_controls.csv",
+    "source_sha256": "3b9c14f34279eef05fa5ac3c41eab264f531e28424c52c171b887a8075bc83dd",
+    "public_sha256": "3b9c14f34279eef05fa5ac3c41eab264f531e28424c52c171b887a8075bc83dd",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/independent_desorption_data_template.csv",
+    "source_sha256": "a3d8c9a475d5ff5cfc433e6c344277e49087af1929a547a44befff2fa8645373",
+    "public_sha256": "a3d8c9a475d5ff5cfc433e6c344277e49087af1929a547a44befff2fa8645373",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/ke_time_memory_pde_results.json",
+    "source_sha256": "99f331f58ebf0d5ccfbbd084f1a222611647937660a9ac5e9ba52d6944b6f939",
+    "public_sha256": "99f331f58ebf0d5ccfbbd084f1a222611647937660a9ac5e9ba52d6944b6f939",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/new_well_pressure_data_template.csv",
+    "source_sha256": "74acf9a247168eb9e3ba2359302b0010c32ac62eff8f9957279256034e185100",
+    "public_sha256": "74acf9a247168eb9e3ba2359302b0010c32ac62eff8f9957279256034e185100",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/new_well_pressure_selection.csv",
+    "source_sha256": "98e2732691dc8cf097c85f8195bef9e313d436c893f6f1f99846f90936b58006",
+    "public_sha256": "98e2732691dc8cf097c85f8195bef9e313d436c893f6f1f99846f90936b58006",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/new_well_pressure_selection.png",
+    "source_sha256": "e4e1bfac6ac6988e8c8779674ffc72f58c282a3b7b4d63d830a9d8c0c67ccd50",
+    "public_sha256": "e4e1bfac6ac6988e8c8779674ffc72f58c282a3b7b4d63d830a9d8c0c67ccd50",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/new_well_pressure_signatures.png",
+    "source_sha256": "6ca3bdc6e53df5f9748aa6395d62bb6806d2d25a4f8a125dafcd075cbc187373",
+    "public_sha256": "6ca3bdc6e53df5f9748aa6395d62bb6806d2d25a4f8a125dafcd075cbc187373",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/pde_alpha_tau_local_surface.csv",
+    "source_sha256": "a8c9c23288b22ff26e6b4efe7687f9cde8a5353e9b46eabcf18548b61aca2055",
+    "public_sha256": "a8c9c23288b22ff26e6b4efe7687f9cde8a5353e9b46eabcf18548b61aca2055",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/pde_alpha_tau_local_surface.png",
+    "source_sha256": "43661475e2ccbf6b964e1804dcf73608ed061d33b643ee1235b5f95355703b51",
+    "public_sha256": "43661475e2ccbf6b964e1804dcf73608ed061d33b643ee1235b5f95355703b51",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/pde_time_step_convergence.csv",
+    "source_sha256": "1394c3a0a6db09039bd7b4311c1e10264a2116e1751b7a1bd4c7d903faaa725b",
+    "public_sha256": "1394c3a0a6db09039bd7b4311c1e10264a2116e1751b7a1bd4c7d903faaa725b",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/ke_time_memory_pde_20260816/pde_time_step_convergence.png",
+    "source_sha256": "5ebc57dfb205232da0f088606e52fbe08d88dc2494a21327db3ee54625709dd6",
+    "public_sha256": "5ebc57dfb205232da0f088606e52fbe08d88dc2494a21327db3ee54625709dd6",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/grid_direction_results.json",
+    "source_sha256": "22d6faf3410cf1c9b3735d0c8a62c0756846e79cbd4e5e46e2293172704ee11c",
+    "public_sha256": "22d6faf3410cf1c9b3735d0c8a62c0756846e79cbd4e5e46e2293172704ee11c",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/grid_runtime_scaling.png",
+    "source_sha256": "b453eb42b0cbaf7d9e834b269b811693f40461f3380fa3d8d93073bfb6c1524d",
+    "public_sha256": "b453eb42b0cbaf7d9e834b269b811693f40461f3380fa3d8d93073bfb6c1524d",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/operator_grid_screen.csv",
+    "source_sha256": "e41e97366f807cecf5f77531b38b2474f5eac4e36a13b78b7079ae7ade6c7a25",
+    "public_sha256": "e41e97366f807cecf5f77531b38b2474f5eac4e36a13b78b7079ae7ade6c7a25",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/operator_grid_sensitivity.png",
+    "source_sha256": "24d580c9e48ed1b24f06b2607f5680de7d67bee2b1257453f9d83fdcbb86fc33",
+    "public_sha256": "24d580c9e48ed1b24f06b2607f5680de7d67bee2b1257453f9d83fdcbb86fc33",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/production_fractional_contrasts.csv",
+    "source_sha256": "fced2f57ce80b3d8a78477284dad19c499b013027d8b52cd4f6d852689850574",
+    "public_sha256": "fced2f57ce80b3d8a78477284dad19c499b013027d8b52cd4f6d852689850574",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/production_grid_comparison.png",
+    "source_sha256": "b80bef3cf951fa347a37c1e9a65303c9f96daa5765990750a8e75cfad2ce936d",
+    "public_sha256": "b80bef3cf951fa347a37c1e9a65303c9f96daa5765990750a8e75cfad2ce936d",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_grid_direction_20260816/production_grid_runs.csv",
+    "source_sha256": "ec39b61957a1268ecd4c671ab2cda72264d1a04d46e684d14efffcbda3cf31a4",
+    "public_sha256": "ec39b61957a1268ecd4c671ab2cda72264d1a04d46e684d14efffcbda3cf31a4",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/barnett_finite_horizon_runs.csv",
+    "source_sha256": "62092f8ca9d6fcda2c06aede2b5066052b38a761d1edf83522c04e808babeed7",
+    "public_sha256": "62092f8ca9d6fcda2c06aede2b5066052b38a761d1edf83522c04e808babeed7",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/barnett_finite_horizon_screen.png",
+    "source_sha256": "7cb7c60dcdcffb5bc78a8e51a57c891d7ff7b04e2a12175c7883cb6eb7cc57c5",
+    "public_sha256": "7cb7c60dcdcffb5bc78a8e51a57c891d7ff7b04e2a12175c7883cb6eb7cc57c5",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/multiscale_example_transients.png",
+    "source_sha256": "68f5419a34a838fde45fd2f8ce02727ee2cef764b638ccb6fcfe09230d8c74a0",
+    "public_sha256": "68f5419a34a838fde45fd2f8ce02727ee2cef764b638ccb6fcfe09230d8c74a0",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/multiscale_model_errors.png",
+    "source_sha256": "a8ee14dae4869046647d75f9dcd7561fda67867f058c5da3eab3bb63b6030e3d",
+    "public_sha256": "a8ee14dae4869046647d75f9dcd7561fda67867f058c5da3eab3bb63b6030e3d",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/multiscale_realizations.csv",
+    "source_sha256": "fb09189d3968532f1e4cac505bbee7058ebf7e790029b52f4bee9f7674c5d2b0",
+    "public_sha256": "fb09189d3968532f1e4cac505bbee7058ebf7e790029b52f4bee9f7674c5d2b0",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/spatial_data_selection_rates.png",
+    "source_sha256": "5591a7cd471411826d8f6d1e503df7e0fe33757db61cc11622f6f9747013141f",
+    "public_sha256": "5591a7cd471411826d8f6d1e503df7e0fe33757db61cc11622f6f9747013141f",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/spatial_mechanism_results.json",
+    "source_sha256": "7e67e4ceefafeaf987166b660e6b13fa4095da8a910f2e0dfb717428407cfa00",
+    "public_sha256": "7e67e4ceefafeaf987166b660e6b13fa4095da8a910f2e0dfb717428407cfa00",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_mechanism_direction_20260816/spatial_selection_experiments.csv",
+    "source_sha256": "0a53a09e7a52ecabd072ca29a9282326d49a8e5ea9c535ff87ac564649df7f76",
+    "public_sha256": "0a53a09e7a52ecabd072ca29a9282326d49a8e5ea9c535ff87ac564649df7f76",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/barnett_selected_order_by_grid.png",
+    "source_sha256": "6cc13f77f950e953e78dc0db0d448ec52b00887b43587daf25add88966e0b4ca",
+    "public_sha256": "6cc13f77f950e953e78dc0db0d448ec52b00887b43587daf25add88966e0b4ca",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/resolution_summary.csv",
+    "source_sha256": "78f6c354bb92247b02a4669d091ccea211f106519c013f61edb1ca01c623a8a1",
+    "public_sha256": "78f6c354bb92247b02a4669d091ccea211f106519c013f61edb1ca01c623a8a1",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/selection_replicates.csv",
+    "source_sha256": "68ee361410050de79cb9fe3e8d47ea686532ce94232426c086d1cb1b86ef00d7",
+    "public_sha256": "68ee361410050de79cb9fe3e8d47ea686532ce94232426c086d1cb1b86ef00d7",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/spatial_scale_stability_results.json",
+    "source_sha256": "a6556aa49da32f4078304a6274c4c96ec3e33fc9e81ed80478921dc60e8e757e",
+    "public_sha256": "a6556aa49da32f4078304a6274c4c96ec3e33fc9e81ed80478921dc60e8e757e",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/synthetic_holdout_by_resolution.png",
+    "source_sha256": "0144b5fcf66ff51143a865d3b51abd13e2591fa945736bb5a5ed6a55f17447d5",
+    "public_sha256": "0144b5fcf66ff51143a865d3b51abd13e2591fa945736bb5a5ed6a55f17447d5",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/spatial_scale_stability_20260817/synthetic_parameter_grid_stability.png",
+    "source_sha256": "1b68139971191d2403cbcd136e9ec3d52190c6735c6dd40961fd513cac4793b5",
+    "public_sha256": "1b68139971191d2403cbcd136e9ec3d52190c6735c6dd40961fd513cac4793b5",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/alpha_profiles_by_fixed_space.png",
+    "source_sha256": "a63761bf45f28a70576e33d3a42b7de14bee15512557ee05bd3be180ec3fbd62",
+    "public_sha256": "a63761bf45f28a70576e33d3a42b7de14bee15512557ee05bd3be180ec3fbd62",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/post800_time_increment_comparison.png",
+    "source_sha256": "060e116f803fa1d89538b449cc492ef7b6dfb0b7e64d4efc1074c9a05b33f209",
+    "public_sha256": "060e116f803fa1d89538b449cc492ef7b6dfb0b7e64d4efc1074c9a05b33f209",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/selected_model_predictions.csv",
+    "source_sha256": "4c1a96f174eff4f26d780e59d2b59a1c10b364a9a5292c3a698f12a9a6366a83",
+    "public_sha256": "4c1a96f174eff4f26d780e59d2b59a1c10b364a9a5292c3a698f12a9a6366a83",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/stage_gates.csv",
+    "source_sha256": "5fd68a2f82e314a5364ec5ce7d2ae82f21bb58637dff4d58a0cc989be554c82d",
+    "public_sha256": "5fd68a2f82e314a5364ec5ce7d2ae82f21bb58637dff4d58a0cc989be554c82d",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/staged_model_matrix_predictions.png",
+    "source_sha256": "dc1ec3f6460164f558b228e68bc59ee682fdda29913f22e320ead349c5c141fd",
+    "public_sha256": "dc1ec3f6460164f558b228e68bc59ee682fdda29913f22e320ead349c5c141fd",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/staged_model_scores.csv",
+    "source_sha256": "752a0f50243f83b07a869bb7735910c15c90dfd962510c6d03980c0f4a12b238",
+    "public_sha256": "752a0f50243f83b07a869bb7735910c15c90dfd962510c6d03980c0f4a12b238",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/time_fractional_staged_20260818/time_fractional_staged_results.json",
+    "source_sha256": "333fada8609308f3b902277f96e0132e9c3ada5b200abe043b399bab8a805f56",
+    "public_sha256": "744e3614ea76f18a3bee44615a8e50ae06b46220a1e82de8d38141cf83c543fc",
+    "private_path_fields_sanitized": true,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/well_index_control/fair_integer_control_results.json",
+    "source_sha256": "8fa365b02e85fa0fe13d9c96d9c77918718e546d1d72d931b9672b7f511d0ea7",
+    "public_sha256": "8950a07ffb6cb41f176cc0cc902f542fcdef4dbcc78c24faf709dd9e72e70c9a",
+    "private_path_fields_sanitized": true,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/historical_figure2/figure2_reproduction_metrics.json",
+    "source_sha256": "8fd451e512dd2b57492e87baf462db99f43d9a329a218069cc763a587a69a1fc",
+    "public_sha256": "2db79f7fb5c1d1ac578ed9e6a39b8a36f364d7ea401da464a2559f867b9ee062",
+    "private_path_fields_sanitized": true,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/historical_figure2/figure2_reproduced_curves.csv",
+    "source_sha256": "c26a7f99d273a31ee9bcee52916c3911a14bdd9cf823f1c0e5a3373c3a2e4d62",
+    "public_sha256": "c26a7f99d273a31ee9bcee52916c3911a14bdd9cf823f1c0e5a3373c3a2e4d62",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "reports/archive/historical_figure2/figure2_predictions_at_observations.csv",
+    "source_sha256": "9b7211497101e2574e5673d2a1fa0b4fac40c8bb0358c81f387682d190415416",
+    "public_sha256": "9b7211497101e2574e5673d2a1fa0b4fac40c8bb0358c81f387682d190415416",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "data/barnett_digitized.csv",
+    "source_sha256": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+    "public_sha256": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  },
+  {
+    "destination": "data/model_parameters.json",
+    "source_sha256": "980c2190419cca57c45ba314ea8aa843be16e2a6f9bcccde846d6a3f7884c962",
+    "public_sha256": "980c2190419cca57c45ba314ea8aa843be16e2a6f9bcccde846d6a3f7884c962",
+    "private_path_fields_sanitized": false,
+    "status": "historical; not rerun"
+  }
+]

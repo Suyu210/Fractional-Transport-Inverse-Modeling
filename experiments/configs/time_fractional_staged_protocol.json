@@ -1,0 +1,66 @@
+{
+  "protocol_version": "2026-08-18-time-fractional-staged-v1",
+  "status": "frozen_before_incremental_run",
+  "research_question": "With common four-continuum parameters, grid, well index, and spatial operators fixed, does a single kerogen Caputo order add reproducible out-of-time predictive value beyond strong integer-time closures, both without and conditional on a fixed NF spatial-fractional operator?",
+  "evidence_roles": {
+    "barnett_single_well": "development evidence only; 25 digitized observations from one well",
+    "synthetic_desorption": "inherited algorithm-capability evidence from the verified v1 delivery",
+    "real_independent_data": "absent; required for physical confirmation"
+  },
+  "data": {
+    "training_end_day": 800.0,
+    "expected_training_observations": 17,
+    "expected_post_800_observations": 8
+  },
+  "parameter_policy": {
+    "common_parameters": "locked to the corrected strict integer calibration",
+    "well_index": "locked identically in every staged model",
+    "s_ke": 2.0,
+    "s_ma": 2.0,
+    "tau_day": 83.08856036587697,
+    "time_optimization_dimension": 1,
+    "time_optimization_variable": "alpha_ke",
+    "statistical_count_note": "tau remains counted because it was previously estimated from the same development data"
+  },
+  "full_pde": {
+    "grid": {"nx": 4, "ny": 3},
+    "end_day": 1600.0,
+    "dt_day": 5.0,
+    "max_nfev": 400,
+    "scaled_residual_tolerance": 0.0001,
+    "well_cell": [2, 1],
+    "sensor_cells": [[0, 0, 0], [0, 3, 2], [1, 1, 1], [2, 2, 1]],
+    "spatial_profiles": [
+      {
+        "id": "S0_integer_space",
+        "label": "integer space",
+        "s_nf": 2.0,
+        "fractional_nf_pressure": false
+      },
+      {
+        "id": "S1_fixed_nf_space",
+        "label": "fixed NF space s=1.5",
+        "s_nf": 1.5,
+        "fractional_nf_pressure": true
+      }
+    ],
+    "alpha_grid": [0.55, 0.65, 0.75, 0.85, 0.95],
+    "integer_models": [
+      {"id": "instantaneous_equilibrium", "parameter_count": 1, "populations": []},
+      {"id": "single_integer_same_tau", "parameter_count": 2, "populations": [{"weight": 1.0, "alpha": 1.0, "tau_day": 83.08856036587697}]},
+      {"id": "single_integer_best_tau", "parameter_count": 2, "populations": [{"weight": 1.0, "alpha": 1.0, "tau_day": 422.9256692247135}]},
+      {"id": "biexponential_integer", "parameter_count": 4, "populations": [{"weight": 0.7018110113884989, "alpha": 1.0, "tau_day": 75.71223744714352}, {"weight": 0.29818898861150106, "alpha": 1.0, "tau_day": 938.5284484137287}]}
+    ]
+  },
+  "success_gates": {
+    "per_run_scaled_residual_max": 0.0001,
+    "per_run_mass_balance_relative_residual_max": 0.00001,
+    "post_800_log_rmse_relative_gain_min": 0.05,
+    "caputo_minus_training_selected_integer_aicc_max": 2.0,
+    "selected_alpha_max_for_noninteger_signal": 0.95,
+    "selected_alpha_cross_spatial_difference_max": 0.1,
+    "inherited_desorption_positive_selection_rate_min": 0.8,
+    "inherited_desorption_negative_false_positive_rate_max": 0.1,
+    "physical_confirmation": "requires real independent desorption, pressure-step, or new-well observations"
+  }
+}

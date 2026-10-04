@@ -1,0 +1,640 @@
+{
+  "verification_status": "VERIFIED_RERUN",
+  "formula_version": {
+    "knudsen_porosity_exponent": -0.3333333333333333,
+    "equation": "D_K=(16/3)*phi^(-1/3)*sqrt(k0*R*T/(pi*M))"
+  },
+  "protocol": {
+    "training_rule": "time_day <= 800",
+    "validation_rule": "time_day > 800; untouched during fitting",
+    "training_sample_count": 17,
+    "validation_sample_count": 8,
+    "grid": [
+      10,
+      6
+    ],
+    "common_parameters_fitted_once_with_integer_model": [
+      "k_nf0",
+      "phi_nf0",
+      "well_index_multiplier"
+    ],
+    "fractional_only_parameters": [
+      "s_ke",
+      "s_ma",
+      "s_nf"
+    ],
+    "all_transport_multipliers_fixed": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0,
+    "aic_note": "AIC/AICc/BIC are computed on training observations only"
+  },
+  "provenance": {
+    "created_local_time": "2026-08-15 23:08:47",
+    "solver_sha256": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
+    "rerun_script_sha256": "d91fa48f47db3d35260c7e8809bf2852efb52e79f9396795ff83649808e55496",
+    "field_data_sha256": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+    "source_parameters_sha256": "980c2190419cca57c45ba314ea8aa843be16e2a6f9bcccde846d6a3f7884c962",
+    "python": "3.14.3",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "elapsed_seconds": 580.4633313000013
+  },
+  "common_parameter_calibration": {
+    "method": "bounded-penalty adaptive Nelder-Mead on log10 parameters",
+    "parameters": [
+      "k_nf0",
+      "phi_nf0",
+      "well_index_multiplier"
+    ],
+    "start_log10": [
+      -18.19713498801948,
+      -1.2692483772954253,
+      -3.5446046410562313
+    ],
+    "best_log10": [
+      -18.17093212886797,
+      -1.31903541794644,
+      -3.6123100341693224
+    ],
+    "best_sse": 0.3391135610617202,
+    "optimizer_success": false,
+    "optimizer_message": "Maximum number of function evaluations has been exceeded.",
+    "optimizer_nfev": 36,
+    "evaluated_candidates": 37
+  },
+  "integer_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.04796943266089477,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.746334505393891e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 2.0,
+    "s_ma": 2.0,
+    "s_nf": 2.0,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002441686858820908,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "diffusion_fractional_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.04796943266089477,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.746334505393891e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 2.0,
+    "s_ma": 2.0,
+    "s_nf": 2.0,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002441686858820908,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "full_fractional_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.04796943266089477,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 6.746334505393891e-19,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "s_ke": 2.0,
+    "s_ma": 2.0,
+    "s_nf": 2.0,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 1600.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "well_index_multiplier": 0.0002441686858820908,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "fractional_order_search": {
+    "diffusion_nf_fractional": {
+      "method": "direct 10x6 multistart grid plus coordinate refinement",
+      "best_orders": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "best_sse": 0.3391135610617202,
+      "candidate_count": 14,
+      "near_best_definition": "training SSE <= 1.01 * minimum candidate SSE",
+      "near_best_count": 14,
+      "near_best_order_min": [
+        1.2,
+        1.4,
+        1.3
+      ],
+      "near_best_order_max": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "candidates": [
+        {
+          "orders": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "sse": 0.3391135610617202,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.9,
+            1.9,
+            1.9
+          ],
+          "sse": 0.3391809896787729,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.7,
+            1.8,
+            1.6
+          ],
+          "sse": 0.33920708963150936,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.5,
+            1.6,
+            1.4
+          ],
+          "sse": 0.3391204056483024,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.2,
+            1.4,
+            1.3
+          ],
+          "sse": 0.33912349096268146,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.5,
+            2.0,
+            2.0
+          ],
+          "sse": 0.3391155456814691,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            2.0,
+            1.5,
+            2.0
+          ],
+          "sse": 0.33914332062784025,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.5
+          ],
+          "sse": 0.3391920625592809,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.85,
+            2.0,
+            2.0
+          ],
+          "sse": 0.3391431898488606,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            2.0,
+            1.85,
+            2.0
+          ],
+          "sse": 0.33911405182462484,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.85
+          ],
+          "sse": 0.3391616486707475,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            1.95,
+            2.0,
+            2.0
+          ],
+          "sse": 0.33914217178818856,
+          "phase": "local_0.05"
+        },
+        {
+          "orders": [
+            2.0,
+            1.95,
+            2.0
+          ],
+          "sse": 0.3391442301072772,
+          "phase": "local_0.05"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.95
+          ],
+          "sse": 0.3391662054991322,
+          "phase": "local_0.05"
+        }
+      ]
+    },
+    "full_fractional": {
+      "method": "direct 10x6 multistart grid plus coordinate refinement",
+      "best_orders": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "best_sse": 0.3391135610617202,
+      "candidate_count": 14,
+      "near_best_definition": "training SSE <= 1.01 * minimum candidate SSE",
+      "near_best_count": 14,
+      "near_best_order_min": [
+        1.2,
+        1.4,
+        1.3
+      ],
+      "near_best_order_max": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "candidates": [
+        {
+          "orders": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "sse": 0.3391135610617202,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.9,
+            1.9,
+            1.9
+          ],
+          "sse": 0.33918319868164043,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.7,
+            1.8,
+            1.6
+          ],
+          "sse": 0.3392448146598376,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.5,
+            1.6,
+            1.4
+          ],
+          "sse": 0.3391252823399696,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.2,
+            1.4,
+            1.3
+          ],
+          "sse": 0.33911906981391066,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.5,
+            2.0,
+            2.0
+          ],
+          "sse": 0.33915649646873725,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            2.0,
+            1.5,
+            2.0
+          ],
+          "sse": 0.3391443042330534,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.5
+          ],
+          "sse": 0.3391920625592809,
+          "phase": "coarse"
+        },
+        {
+          "orders": [
+            1.85,
+            2.0,
+            2.0
+          ],
+          "sse": 0.3391427346572079,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            2.0,
+            1.85,
+            2.0
+          ],
+          "sse": 0.33914407635540944,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.85
+          ],
+          "sse": 0.3391616486707475,
+          "phase": "local_0.15"
+        },
+        {
+          "orders": [
+            1.95,
+            2.0,
+            2.0
+          ],
+          "sse": 0.339143055397609,
+          "phase": "local_0.05"
+        },
+        {
+          "orders": [
+            2.0,
+            1.95,
+            2.0
+          ],
+          "sse": 0.33914447784756957,
+          "phase": "local_0.05"
+        },
+        {
+          "orders": [
+            2.0,
+            2.0,
+            1.95
+          ],
+          "sse": 0.3391662054991322,
+          "phase": "local_0.05"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "integer": {
+      "training": {
+        "sample_count": 17,
+        "sse": 0.3391135613273461,
+        "rmse_1e5_m3_day": 0.14123688097896886,
+        "mae_1e5_m3_day": 0.11317054255085457,
+        "r_squared": 0.9431375570597582,
+        "fitted_parameter_count": 3,
+        "aic": -60.54877090399657,
+        "bic": -58.04913087182792,
+        "aicc": -58.70261705784272
+      },
+      "validation_blind": {
+        "sample_count": 8,
+        "sse": 0.3078109139955198,
+        "rmse_1e5_m3_day": 0.19615392998724235,
+        "mae_1e5_m3_day": 0.1855503013599087,
+        "r_squared": -8.271413072154212
+      },
+      "all_data_descriptive": {
+        "sample_count": 25,
+        "sse": 0.6469244753228659,
+        "rmse_1e5_m3_day": 0.16086323076736533,
+        "mae_1e5_m3_day": 0.13633206536975187,
+        "r_squared": 0.923145989377124
+      }
+    },
+    "diffusion_nf_fractional": {
+      "training": {
+        "sample_count": 17,
+        "sse": 0.3391135613273461,
+        "rmse_1e5_m3_day": 0.14123688097896886,
+        "mae_1e5_m3_day": 0.11317054255085457,
+        "r_squared": 0.9431375570597582,
+        "fitted_parameter_count": 6,
+        "aic": -54.54877090399657,
+        "bic": -49.54949083965927,
+        "aicc": -46.14877090399657
+      },
+      "validation_blind": {
+        "sample_count": 8,
+        "sse": 0.3078109139955198,
+        "rmse_1e5_m3_day": 0.19615392998724235,
+        "mae_1e5_m3_day": 0.1855503013599087,
+        "r_squared": -8.271413072154212
+      },
+      "all_data_descriptive": {
+        "sample_count": 25,
+        "sse": 0.6469244753228659,
+        "rmse_1e5_m3_day": 0.16086323076736533,
+        "mae_1e5_m3_day": 0.13633206536975187,
+        "r_squared": 0.923145989377124
+      }
+    },
+    "full_fractional": {
+      "training": {
+        "sample_count": 17,
+        "sse": 0.3391135613273461,
+        "rmse_1e5_m3_day": 0.14123688097896886,
+        "mae_1e5_m3_day": 0.11317054255085457,
+        "r_squared": 0.9431375570597582,
+        "fitted_parameter_count": 6,
+        "aic": -54.54877090399657,
+        "bic": -49.54949083965927,
+        "aicc": -46.14877090399657
+      },
+      "validation_blind": {
+        "sample_count": 8,
+        "sse": 0.3078109139955198,
+        "rmse_1e5_m3_day": 0.19615392998724235,
+        "mae_1e5_m3_day": 0.1855503013599087,
+        "r_squared": -8.271413072154212
+      },
+      "all_data_descriptive": {
+        "sample_count": 25,
+        "sse": 0.6469244753228659,
+        "rmse_1e5_m3_day": 0.16086323076736533,
+        "mae_1e5_m3_day": 0.13633206536975187,
+        "r_squared": 0.923145989377124
+      }
+    }
+  },
+  "value_assessment": {
+    "diffusion_nf_fractional": {
+      "predeclared_positive_value_gate": "validation RMSE improves >=5%, training AICc improves >=2, and fitted orders do not collapse to the integer limit",
+      "validation_rmse_relative_improvement": 0.0,
+      "integer_minus_fractional_training_aicc": -12.553846153846152,
+      "order_distance_from_integer_limit_l2": 0.0,
+      "passes_positive_value_gate": false,
+      "judgement": "no_robust_added_value_under_current_data_and_protocol"
+    },
+    "full_fractional": {
+      "predeclared_positive_value_gate": "validation RMSE improves >=5%, training AICc improves >=2, and fitted orders do not collapse to the integer limit",
+      "validation_rmse_relative_improvement": 0.0,
+      "integer_minus_fractional_training_aicc": -12.553846153846152,
+      "order_distance_from_integer_limit_l2": 0.0,
+      "passes_positive_value_gate": false,
+      "judgement": "no_robust_added_value_under_current_data_and_protocol"
+    }
+  },
+  "numerical_checks": {
+    "integer_equation_residuals": {
+      "organic_equation_residual": 1.4426076338027907e-16,
+      "inorganic_equation_residual": 1.1855317874213764e-16,
+      "natural_fracture_equation_residual": 3.306837411286401e-17,
+      "hydraulic_fracture_equation_residual": 7.342490009253535e-17,
+      "closed_system_mass_residual": 3.891717918641364e-17
+    },
+    "diffusion_fractional_equation_residuals": {
+      "organic_equation_residual": 1.4426076338027907e-16,
+      "inorganic_equation_residual": 1.1855317874213764e-16,
+      "natural_fracture_equation_residual": 3.306837411286401e-17,
+      "hydraulic_fracture_equation_residual": 7.342490009253535e-17,
+      "closed_system_mass_residual": 3.891717918641364e-17
+    },
+    "full_fractional_equation_residuals": {
+      "organic_equation_residual": 1.4426076338027907e-16,
+      "inorganic_equation_residual": 1.1855317874213764e-16,
+      "natural_fracture_equation_residual": 3.306837411286401e-17,
+      "hydraulic_fracture_equation_residual": 7.342490009253535e-17,
+      "closed_system_mass_residual": 3.891717918641364e-17
+    }
+  }
+}

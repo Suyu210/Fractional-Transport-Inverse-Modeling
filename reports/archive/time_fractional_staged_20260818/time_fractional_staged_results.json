@@ -1,0 +1,1046 @@
+{
+  "status": "complete_staged_fixed_spatial_time_fractional_validation",
+  "protocol": {
+    "protocol_version": "2026-08-18-time-fractional-staged-v1",
+    "status": "frozen_before_incremental_run",
+    "research_question": "With common four-continuum parameters, grid, well index, and spatial operators fixed, does a single kerogen Caputo order add reproducible out-of-time predictive value beyond strong integer-time closures, both without and conditional on a fixed NF spatial-fractional operator?",
+    "evidence_roles": {
+      "barnett_single_well": "development evidence only; 25 digitized observations from one well",
+      "synthetic_desorption": "inherited algorithm-capability evidence from the verified v1 delivery",
+      "real_independent_data": "absent; required for physical confirmation"
+    },
+    "data": {
+      "training_end_day": 800.0,
+      "expected_training_observations": 17,
+      "expected_post_800_observations": 8
+    },
+    "parameter_policy": {
+      "common_parameters": "locked to the corrected strict integer calibration",
+      "well_index": "locked identically in every staged model",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "tau_day": 83.08856036587697,
+      "time_optimization_dimension": 1,
+      "time_optimization_variable": "alpha_ke",
+      "statistical_count_note": "tau remains counted because it was previously estimated from the same development data"
+    },
+    "full_pde": {
+      "grid": {
+        "nx": 4,
+        "ny": 3
+      },
+      "end_day": 1600.0,
+      "dt_day": 5.0,
+      "max_nfev": 400,
+      "scaled_residual_tolerance": 0.0001,
+      "well_cell": [
+        2,
+        1
+      ],
+      "sensor_cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "spatial_profiles": [
+        {
+          "id": "S0_integer_space",
+          "label": "integer space",
+          "s_nf": 2.0,
+          "fractional_nf_pressure": false
+        },
+        {
+          "id": "S1_fixed_nf_space",
+          "label": "fixed NF space s=1.5",
+          "s_nf": 1.5,
+          "fractional_nf_pressure": true
+        }
+      ],
+      "alpha_grid": [
+        0.55,
+        0.65,
+        0.75,
+        0.85,
+        0.95
+      ],
+      "integer_models": [
+        {
+          "id": "instantaneous_equilibrium",
+          "parameter_count": 1,
+          "populations": []
+        },
+        {
+          "id": "single_integer_same_tau",
+          "parameter_count": 2,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 1.0,
+              "tau_day": 83.08856036587697
+            }
+          ]
+        },
+        {
+          "id": "single_integer_best_tau",
+          "parameter_count": 2,
+          "populations": [
+            {
+              "weight": 1.0,
+              "alpha": 1.0,
+              "tau_day": 422.9256692247135
+            }
+          ]
+        },
+        {
+          "id": "biexponential_integer",
+          "parameter_count": 4,
+          "populations": [
+            {
+              "weight": 0.7018110113884989,
+              "alpha": 1.0,
+              "tau_day": 75.71223744714352
+            },
+            {
+              "weight": 0.29818898861150106,
+              "alpha": 1.0,
+              "tau_day": 938.5284484137287
+            }
+          ]
+        }
+      ]
+    },
+    "success_gates": {
+      "per_run_scaled_residual_max": 0.0001,
+      "per_run_mass_balance_relative_residual_max": 1e-05,
+      "post_800_log_rmse_relative_gain_min": 0.05,
+      "caputo_minus_training_selected_integer_aicc_max": 2.0,
+      "selected_alpha_max_for_noninteger_signal": 0.95,
+      "selected_alpha_cross_spatial_difference_max": 0.1,
+      "inherited_desorption_positive_selection_rate_min": 0.8,
+      "inherited_desorption_negative_false_positive_rate_max": 0.1,
+      "physical_confirmation": "requires real independent desorption, pressure-step, or new-well observations"
+    }
+  },
+  "data_audit": {
+    "observation_count": 25,
+    "training_count": 17,
+    "post_800_development_count": 8,
+    "real_independent_records": 0
+  },
+  "spatial_profile_analyses": {
+    "S0_integer_space": {
+      "spatial_profile_id": "S0_integer_space",
+      "selected_caputo_id": "single_caputo_alpha_0p95",
+      "best_constrained_fractional_alpha": 0.95,
+      "overall_profile_selected_alpha_including_integer": 1.0,
+      "overall_profile_selected_id_including_integer": "single_integer_same_tau",
+      "training_selected_integer_id": "instantaneous_equilibrium",
+      "validation_oracle_integer_id": "single_integer_same_tau",
+      "same_tau_integer_id": "single_integer_same_tau",
+      "caputo_post_800_log_rmse": 0.8606647040813001,
+      "training_selected_integer_post_800_log_rmse": 0.8612466883496125,
+      "validation_oracle_integer_post_800_log_rmse": 0.8605613135673277,
+      "relative_gain_vs_training_selected_integer": 0.0006757463061223268,
+      "relative_gain_vs_validation_oracle_integer": -0.00012014311164398883,
+      "caputo_minus_training_selected_integer_aicc": 5.5638018902781425,
+      "caputo_minus_same_tau_integer_aicc": 2.99192170424471,
+      "constrained_fractional_training_log_sse_improves_same_tau": false,
+      "selected_alpha_is_interior_noninteger": false,
+      "paired_bootstrap_vs_training_selected_integer": {
+        "replicates": 10000,
+        "caputo_minus_integer_log_rmse_ci95": [
+          -0.0007160116399617444,
+          -0.00043365786730675815
+        ],
+        "caputo_beats_integer_probability": 1.0
+      },
+      "development_gate": false
+    },
+    "S1_fixed_nf_space": {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "selected_caputo_id": "single_caputo_alpha_0p95",
+      "best_constrained_fractional_alpha": 0.95,
+      "overall_profile_selected_alpha_including_integer": 1.0,
+      "overall_profile_selected_id_including_integer": "single_integer_same_tau",
+      "training_selected_integer_id": "instantaneous_equilibrium",
+      "validation_oracle_integer_id": "single_integer_same_tau",
+      "same_tau_integer_id": "single_integer_same_tau",
+      "caputo_post_800_log_rmse": 0.8606647038318207,
+      "training_selected_integer_post_800_log_rmse": 0.8612466862303241,
+      "validation_oracle_integer_post_800_log_rmse": 0.8605613123269734,
+      "relative_gain_vs_training_selected_integer": 0.0006757441367358785,
+      "relative_gain_vs_validation_oracle_integer": -0.00012014426324569172,
+      "caputo_minus_training_selected_integer_aicc": 5.56380178354204,
+      "caputo_minus_same_tau_integer_aicc": 2.991921578632308,
+      "constrained_fractional_training_log_sse_improves_same_tau": false,
+      "selected_alpha_is_interior_noninteger": false,
+      "paired_bootstrap_vs_training_selected_integer": {
+        "replicates": 10000,
+        "caputo_minus_integer_log_rmse_ci95": [
+          -0.0007160095784228493,
+          -0.0004336561646902659
+        ],
+        "caputo_beats_integer_probability": 1.0
+      },
+      "development_gate": false
+    }
+  },
+  "numerical_summary": {
+    "run_count": 18,
+    "max_scaled_residual": 1.0785159504979412e-06,
+    "max_mass_balance_relative_residual": 1.839025343527124e-09,
+    "candidate_elapsed_seconds_sum": 679.7973844999797
+  },
+  "model_scores": [
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "instantaneous_equilibrium",
+      "family": "integer",
+      "parameter_count": 1,
+      "populations": [],
+      "elapsed_seconds": 21.154356300015934,
+      "max_scaled_residual": 8.958753914164399e-07,
+      "max_global_mass_balance_relative_residual": 1.5590796412708092e-09,
+      "optimizer_success_fraction": 0.390625,
+      "mean_nfev_per_step": 122.9125,
+      "fitted_rate_scale": 1.1109524381339422,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3364606202385903,
+        "linear_rmse": 0.1406833365772411,
+        "mae": 0.10954927116732703,
+        "log_sse": 0.8025446699747594,
+        "log_rmse": 0.21727519416287552,
+        "fitted_parameter_count": 1,
+        "aic": -49.90407880307762,
+        "aicc": -49.63741213641095,
+        "bic": -49.0708654590214
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31535302454315994,
+        "linear_rmse": 0.19854250947314783,
+        "mae": 0.18805803543155689,
+        "log_sse": 5.933966865545396,
+        "log_rmse": 0.8612466883496125
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_integer_same_tau",
+      "family": "integer",
+      "parameter_count": 2,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 1.0,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 39.71277809998719,
+      "max_scaled_residual": 9.1888835152571e-07,
+      "max_global_mass_balance_relative_residual": 3.744723830273707e-10,
+      "optimizer_success_fraction": 0.296875,
+      "mean_nfev_per_step": 121.65,
+      "fitted_rate_scale": 1.1113543108874477,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3358197168256818,
+        "linear_rmse": 0.14054928313494164,
+        "mae": 0.10947521646946981,
+        "log_sse": 0.8016672602921804,
+        "log_rmse": 0.21715638987661842,
+        "fitted_parameter_count": 2,
+        "aic": -47.92267480752037,
+        "aicc": -47.06553195037752,
+        "bic": -46.25624811940794
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3150665709963856,
+        "linear_rmse": 0.19845231511511321,
+        "mae": 0.18796356286769633,
+        "log_sse": 5.924526195269796,
+        "log_rmse": 0.8605613135673277
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_integer_best_tau",
+      "family": "integer",
+      "parameter_count": 2,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 1.0,
+          "tau_day": 422.9256692247135
+        }
+      ],
+      "elapsed_seconds": 39.814294199983124,
+      "max_scaled_residual": 9.369303418384183e-07,
+      "max_global_mass_balance_relative_residual": 3.546501563903922e-10,
+      "optimizer_success_fraction": 0.315625,
+      "mean_nfev_per_step": 120.890625,
+      "fitted_rate_scale": 1.1116670263128445,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.335449795682407,
+        "linear_rmse": 0.14047185099689732,
+        "mae": 0.10962340723431407,
+        "log_sse": 0.8036788993475218,
+        "log_rmse": 0.21742867652033307,
+        "fitted_parameter_count": 2,
+        "aic": -47.88006981340749,
+        "aicc": -47.022926956264634,
+        "bic": -46.21364312529506
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3157912791374928,
+        "linear_rmse": 0.1986804215120015,
+        "mae": 0.18822043488166368,
+        "log_sse": 5.942523075411474,
+        "log_rmse": 0.861867382157159
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "biexponential_integer",
+      "family": "integer",
+      "parameter_count": 4,
+      "populations": [
+        {
+          "weight": 0.7018110113884989,
+          "alpha": 1.0,
+          "tau_day": 75.71223744714352
+        },
+        {
+          "weight": 0.29818898861150106,
+          "alpha": 1.0,
+          "tau_day": 938.5284484137287
+        }
+      ],
+      "elapsed_seconds": 40.87838579999516,
+      "max_scaled_residual": 9.953154289125025e-07,
+      "max_global_mass_balance_relative_residual": 8.915487706233853e-10,
+      "optimizer_success_fraction": 0.31875,
+      "mean_nfev_per_step": 121.096875,
+      "fitted_rate_scale": 1.1114622088338135,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3357654325721643,
+        "linear_rmse": 0.14053792299006915,
+        "mae": 0.1095587120822727,
+        "log_sse": 0.802859902385266,
+        "log_rmse": 0.21731786185559215,
+        "fitted_parameter_count": 4,
+        "aic": -43.89740266531178,
+        "aicc": -40.564069331978445,
+        "bic": -40.56454928908691
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3157636100080678,
+        "linear_rmse": 0.1986717172901278,
+        "mae": 0.18820130616635472,
+        "log_sse": 5.9449012343832575,
+        "log_rmse": 0.8620398217587788
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_caputo_alpha_0p55",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.55,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 34.25909570005024,
+      "max_scaled_residual": 8.60160080893207e-07,
+      "max_global_mass_balance_relative_residual": 2.2690789432349936e-10,
+      "optimizer_success_fraction": 0.31875,
+      "mean_nfev_per_step": 119.41875,
+      "fitted_rate_scale": 1.1113799647872107,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3359279452459234,
+        "linear_rmse": 0.14057192951442068,
+        "mae": 0.10958642513928664,
+        "log_sse": 0.8031835817830838,
+        "log_rmse": 0.21736166415921587,
+        "fitted_parameter_count": 3,
+        "aic": -45.890550360387735,
+        "aicc": -44.04439651423389,
+        "bic": -43.390910328219086
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31598213353628873,
+        "linear_rmse": 0.1987404505681621,
+        "mae": 0.1882727365261282,
+        "log_sse": 5.952383192225444,
+        "log_rmse": 0.8625821114700793
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_caputo_alpha_0p65",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.65,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 33.904781299992464,
+      "max_scaled_residual": 9.392046043694656e-07,
+      "max_global_mass_balance_relative_residual": 3.434645484405771e-10,
+      "optimizer_success_fraction": 0.321875,
+      "mean_nfev_per_step": 122.05625,
+      "fitted_rate_scale": 1.1113747233320321,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3359002644576865,
+        "linear_rmse": 0.14056613776349647,
+        "mae": 0.1095599261385256,
+        "log_sse": 0.8028014074939366,
+        "log_rmse": 0.21730994502214038,
+        "fitted_parameter_count": 3,
+        "aic": -45.89864129907212,
+        "aicc": -44.05248745291827,
+        "bic": -43.39900126690347
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3156886258285969,
+        "linear_rmse": 0.19864812666766987,
+        "mae": 0.1881745663620395,
+        "log_sse": 5.943147551933786,
+        "log_rmse": 0.8619126661047065
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_caputo_alpha_0p75",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.75,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 34.62905829999363,
+      "max_scaled_residual": 8.97544070899452e-07,
+      "max_global_mass_balance_relative_residual": 3.4775643938882903e-10,
+      "optimizer_success_fraction": 0.375,
+      "mean_nfev_per_step": 124.80625,
+      "fitted_rate_scale": 1.1113693103979525,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3358740164849707,
+        "linear_rmse": 0.14056064558528186,
+        "mae": 0.10953422218658426,
+        "log_sse": 0.8024410506070065,
+        "log_rmse": 0.2172611671274658,
+        "fitted_parameter_count": 3,
+        "aic": -45.90627387463701,
+        "aicc": -44.06012002848316,
+        "bic": -43.40663384246836
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31544632212816254,
+        "linear_rmse": 0.19857187682554725,
+        "mae": 0.18809306171691265,
+        "log_sse": 5.935674559693646,
+        "log_rmse": 0.8613706054664889
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_caputo_alpha_0p85",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.85,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 35.63033049996011,
+      "max_scaled_residual": 9.669953557141549e-07,
+      "max_global_mass_balance_relative_residual": 7.884291654100262e-10,
+      "optimizer_success_fraction": 0.325,
+      "mean_nfev_per_step": 122.70625,
+      "fitted_rate_scale": 1.1113636339418833,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3358498485031814,
+        "linear_rmse": 0.1405555884387512,
+        "mae": 0.10950955162541903,
+        "log_sse": 0.8021069588311223,
+        "log_rmse": 0.21721593469214837,
+        "fitted_parameter_count": 3,
+        "aic": -45.91335320194751,
+        "aicc": -44.06719935579366,
+        "bic": -43.41371316977886
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31525639536644895,
+        "linear_rmse": 0.19851208885306235,
+        "mae": 0.18802870726903237,
+        "log_sse": 5.929968647824138,
+        "log_rmse": 0.8609564919193172
+      }
+    },
+    {
+      "spatial_profile_id": "S0_integer_space",
+      "spatial_label": "integer space",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 2.0,
+      "fractional_nf_pressure": false,
+      "time_model_id": "single_caputo_alpha_0p95",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.95,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 37.20939090003958,
+      "max_scaled_residual": 8.182223099846077e-07,
+      "max_global_mass_balance_relative_residual": 3.2379643900421917e-10,
+      "optimizer_success_fraction": 0.309375,
+      "mean_nfev_per_step": 122.121875,
+      "fitted_rate_scale": 1.1113575582308597,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33582871379911083,
+        "linear_rmse": 0.1405511658559868,
+        "mae": 0.10948623426675012,
+        "log_sse": 0.8018045323440116,
+        "log_rmse": 0.21717498127276127,
+        "fitted_parameter_count": 3,
+        "aic": -45.919764092286655,
+        "aicc": -44.07361024613281,
+        "bic": -43.420124060118006
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3151176982933227,
+        "linear_rmse": 0.198468416345436,
+        "mae": 0.18798124477514,
+        "log_sse": 5.925949862810815,
+        "log_rmse": 0.8606647040813001
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "instantaneous_equilibrium",
+      "family": "integer",
+      "parameter_count": 1,
+      "populations": [],
+      "elapsed_seconds": 33.31432299996959,
+      "max_scaled_residual": 1.069132997927497e-06,
+      "max_global_mass_balance_relative_residual": 2.4130027989608775e-10,
+      "optimizer_success_fraction": 0.3625,
+      "mean_nfev_per_step": 121.178125,
+      "fitted_rate_scale": 1.1109524424767985,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33646062273825234,
+        "linear_rmse": 0.14068333709982947,
+        "mae": 0.10954927028202062,
+        "log_sse": 0.8025446735236424,
+        "log_rmse": 0.2172751946432751,
+        "fitted_parameter_count": 1,
+        "aic": -49.90407872790297,
+        "aicc": -49.637412061236304,
+        "bic": -49.07086538384675
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3153530235819085,
+        "linear_rmse": 0.19854250917055158,
+        "mae": 0.18805803510702518,
+        "log_sse": 5.933966836341714,
+        "log_rmse": 0.8612466862303241
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_integer_same_tau",
+      "family": "integer",
+      "parameter_count": 2,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 1.0,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 43.03630790003808,
+      "max_scaled_residual": 1.0785159504979412e-06,
+      "max_global_mass_balance_relative_residual": 1.4837538502254472e-09,
+      "optimizer_success_fraction": 0.3375,
+      "mean_nfev_per_step": 125.49375,
+      "fitted_rate_scale": 1.1113543110898998,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33581972504605384,
+        "linear_rmse": 0.14054928485516135,
+        "mae": 0.10947521767604913,
+        "log_sse": 0.8016672647273313,
+        "log_rmse": 0.21715639047731738,
+        "fitted_parameter_count": 2,
+        "aic": -47.922674713469426,
+        "aicc": -47.06553185632657,
+        "bic": -46.256248025356996
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3150665703899266,
+        "linear_rmse": 0.19845231492411677,
+        "mae": 0.18796356265822337,
+        "log_sse": 5.924526178191382,
+        "log_rmse": 0.8605613123269734
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_integer_best_tau",
+      "family": "integer",
+      "parameter_count": 2,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 1.0,
+          "tau_day": 422.9256692247135
+        }
+      ],
+      "elapsed_seconds": 39.86541699996451,
+      "max_scaled_residual": 9.439520220038652e-07,
+      "max_global_mass_balance_relative_residual": 1.839025343527124e-09,
+      "optimizer_success_fraction": 0.296875,
+      "mean_nfev_per_step": 121.03125,
+      "fitted_rate_scale": 1.1116670256542416,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33544980210850966,
+        "linear_rmse": 0.14047185234238413,
+        "mae": 0.1096234081131225,
+        "log_sse": 0.8036789042418256,
+        "log_rmse": 0.21742867718238978,
+        "fitted_parameter_count": 2,
+        "aic": -47.88006970987961,
+        "aicc": -47.02292685273676,
+        "bic": -46.21364302176718
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3157912787461545,
+        "linear_rmse": 0.19868042138889605,
+        "mae": 0.18822043474406214,
+        "log_sse": 5.942523064828489,
+        "log_rmse": 0.8618673813897131
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "biexponential_integer",
+      "family": "integer",
+      "parameter_count": 4,
+      "populations": [
+        {
+          "weight": 0.7018110113884989,
+          "alpha": 1.0,
+          "tau_day": 75.71223744714352
+        },
+        {
+          "weight": 0.29818898861150106,
+          "alpha": 1.0,
+          "tau_day": 938.5284484137287
+        }
+      ],
+      "elapsed_seconds": 44.32754159998149,
+      "max_scaled_residual": 8.491940133099138e-07,
+      "max_global_mass_balance_relative_residual": 1.8310365395137555e-09,
+      "optimizer_success_fraction": 0.3,
+      "mean_nfev_per_step": 120.51875,
+      "fitted_rate_scale": 1.1114622078206402,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33576542930542186,
+        "linear_rmse": 0.14053792230640555,
+        "mae": 0.10955871139409815,
+        "log_sse": 0.8028599020701845,
+        "log_rmse": 0.21731786181294907,
+        "fitted_parameter_count": 4,
+        "aic": -43.897402671983414,
+        "aicc": -40.56406933865008,
+        "bic": -40.56454929575855
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31576361005833803,
+        "linear_rmse": 0.1986717173059423,
+        "mae": 0.18820130618139014,
+        "log_sse": 5.944901236636014,
+        "log_rmse": 0.8620398219221092
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_caputo_alpha_0p55",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.55,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 40.31462089996785,
+      "max_scaled_residual": 9.358213921029471e-07,
+      "max_global_mass_balance_relative_residual": 9.412062112975976e-10,
+      "optimizer_success_fraction": 0.33125,
+      "mean_nfev_per_step": 119.596875,
+      "fitted_rate_scale": 1.1113799637039332,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3359279474917602,
+        "linear_rmse": 0.1405719299843155,
+        "mae": 0.10958642577360186,
+        "log_sse": 0.8031835837927506,
+        "log_rmse": 0.21736166443114904,
+        "fitted_parameter_count": 3,
+        "aic": -45.890550317851584,
+        "aicc": -44.04439647169774,
+        "bic": -43.390910285682935
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.3159821336717043,
+        "linear_rmse": 0.19874045061074766,
+        "mae": 0.18827273657158508,
+        "log_sse": 5.952383196438714,
+        "log_rmse": 0.8625821117753598
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_caputo_alpha_0p65",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.65,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 43.23828460002551,
+      "max_scaled_residual": 8.90942154859382e-07,
+      "max_global_mass_balance_relative_residual": 3.188931848310095e-10,
+      "optimizer_success_fraction": 0.3125,
+      "mean_nfev_per_step": 121.43125,
+      "fitted_rate_scale": 1.1113747226624087,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3359002646881033,
+        "linear_rmse": 0.1405661378117084,
+        "mae": 0.10955992660089553,
+        "log_sse": 0.8028014076760266,
+        "log_rmse": 0.21730994504678533,
+        "fitted_parameter_count": 3,
+        "aic": -45.8986412952162,
+        "aicc": -44.052487449062355,
+        "bic": -43.39900126304755
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31568862607066356,
+        "linear_rmse": 0.1986481267438305,
+        "mae": 0.18817456644552158,
+        "log_sse": 5.943147558675199,
+        "log_rmse": 0.8619126665935476
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_caputo_alpha_0p75",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.75,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 45.02925929997582,
+      "max_scaled_residual": 8.233112218545718e-07,
+      "max_global_mass_balance_relative_residual": 6.525449320040325e-10,
+      "optimizer_success_fraction": 0.325,
+      "mean_nfev_per_step": 123.946875,
+      "fitted_rate_scale": 1.1113693094940222,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.33587401719679266,
+        "linear_rmse": 0.14056064573422783,
+        "mae": 0.10953422260119128,
+        "log_sse": 0.8024410509541396,
+        "log_rmse": 0.21726116717445898,
+        "fitted_parameter_count": 3,
+        "aic": -45.90627386728288,
+        "aicc": -44.06012002112903,
+        "bic": -43.40663383511423
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31544632233673525,
+        "linear_rmse": 0.19857187689119501,
+        "mae": 0.18809306178807633,
+        "log_sse": 5.935674565665207,
+        "log_rmse": 0.8613706058997781
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_caputo_alpha_0p85",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.85,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 36.605375200044364,
+      "max_scaled_residual": 8.153019365807793e-07,
+      "max_global_mass_balance_relative_residual": 3.3283141147264753e-10,
+      "optimizer_success_fraction": 0.30625,
+      "mean_nfev_per_step": 122.196875,
+      "fitted_rate_scale": 1.1113636342461357,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3358498484766362,
+        "linear_rmse": 0.14055558843319652,
+        "mae": 0.10950955171460289,
+        "log_sse": 0.8021069591961656,
+        "log_rmse": 0.21721593474157647,
+        "fitted_parameter_count": 3,
+        "aic": -45.91335319421072,
+        "aicc": -44.067199348056874,
+        "bic": -43.41371316204207
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.31525639548041784,
+        "linear_rmse": 0.19851208888894456,
+        "mae": 0.1880287073085088,
+        "log_sse": 5.929968651003454,
+        "log_rmse": 0.8609564921501155
+      }
+    },
+    {
+      "spatial_profile_id": "S1_fixed_nf_space",
+      "spatial_label": "fixed NF space s=1.5",
+      "s_ke": 2.0,
+      "s_ma": 2.0,
+      "s_nf": 1.5,
+      "fractional_nf_pressure": true,
+      "time_model_id": "single_caputo_alpha_0p95",
+      "family": "caputo",
+      "parameter_count": 3,
+      "populations": [
+        {
+          "weight": 1.0,
+          "alpha": 0.95,
+          "tau_day": 83.08856036587697
+        }
+      ],
+      "elapsed_seconds": 36.87378389999503,
+      "max_scaled_residual": 8.971565265542225e-07,
+      "max_global_mass_balance_relative_residual": 8.161865281291864e-10,
+      "optimizer_success_fraction": 0.28125,
+      "mean_nfev_per_step": 121.7875,
+      "fitted_rate_scale": 1.1113575576814179,
+      "training": {
+        "sample_count": 17,
+        "linear_sse": 0.3358287091987348,
+        "linear_rmse": 0.1405511648933112,
+        "mae": 0.1094862332876434,
+        "log_sse": 0.8018045308554166,
+        "log_rmse": 0.2171749810711625,
+        "fitted_parameter_count": 3,
+        "aic": -45.91976412384811,
+        "aicc": -44.073610277694264,
+        "bic": -43.42012409167946
+      },
+      "post_800": {
+        "sample_count": 8,
+        "linear_sse": 0.315117698166986,
+        "linear_rmse": 0.19846841630565112,
+        "mae": 0.18798124473088157,
+        "log_sse": 5.925949859375326,
+        "log_rmse": 0.8606647038318207
+      }
+    }
+  ],
+  "inherited_verified_evidence": {
+    "source": "[historical local path removed]/ke_time_memory_pde_results.json",
+    "source_sha256": "99f331f58ebf0d5ccfbbd084f1a222611647937660a9ac5e9ba52d6944b6f939",
+    "numerical_credibility_gate": true,
+    "desorption_confirmation_capability_gate": true,
+    "desorption_analysis": {
+      "positive_caputo_selection_rate": 0.95,
+      "positive_median_alpha_absolute_error": 0.01576345447839106,
+      "negative_caputo_false_positive_rate": 0.041666666666666664
+    },
+    "physical_confirmation": "NOT_ESTABLISHED_DATA_ABSENT",
+    "claim_boundary": "Complete-PDE implementation and synthetic desorption confirmation capability are verified. The current synthetic new-well/pressure design failed its discrimination gate, and no real independent confirmation data exist in the workspace."
+  },
+  "decision": {
+    "numerical_credibility_gate": true,
+    "time_only_development_gate": false,
+    "time_increment_on_fixed_nf_space_gate": false,
+    "selected_alpha_cross_spatial_stability_gate": true,
+    "selected_alpha_cross_spatial_difference": 0.0,
+    "spatial_condition_effect": {
+      "selected_integer_prediction_relative_l2": 6.2989012613081105e-09,
+      "selected_caputo_prediction_relative_l2": 1.828687679390793e-09
+    },
+    "inherited_desorption_algorithm_capability_gate": true,
+    "physical_confirmation": "NOT_ESTABLISHED_DATA_ABSENT",
+    "direction": "HOLD_FIELD_CLAIM_RETAIN_CONTROLLED_TIME_MEMORY_RESEARCH",
+    "claim_boundary": "The run isolates one time-order selection under two fixed spatial profiles. Barnett remains development data, inherited synthetic controls establish algorithm capability only, and no real independent physical confirmation data are present."
+  },
+  "provenance": {
+    "created_local": "2026-08-18 18:44:15",
+    "cache_aware_orchestration_elapsed_seconds": 0.2747975999955088,
+    "python": "3.14.3",
+    "files_sha256": {
+      "barnett_800 -0815.py": "619c7438df10441ba596936e703af600a0c5a50dd4330dbdab3ef7086fcb55dd",
+      "ke_time_memory_pde.py": "680d4baa25ce08f012e21d8213f45e6ec55742dcc1cf5aa49a2ee091a894d32b",
+      "fractional_reduced_model.py": "db998888da1f56c6948c50ba5b720dd1418ac151c673f9982af1ae9b7821dbba",
+      "field_data_barnett_fig4_9b.csv": "d2b034839949aeda39972c890bc74a950ce99e4df70c61e671a0f75188efe418",
+      "rerun_metrics.json": "bd8dfb695f587c33a6236bfaa4ad70a970b15982dd06e4710c80503deaa1b559",
+      "time_fractional_staged_protocol.json": "c46a33126e50d2b10126722df4dc0e6879e4a7a8a1bee1698aa755867346a4b0",
+      "ke_time_memory_pde_results.json": "99f331f58ebf0d5ccfbbd084f1a222611647937660a9ac5e9ba52d6944b6f939",
+      "validate_time_fractional_staged.py": "b634135cea677bf88158ffc18c6fc20de5c77dc65e47f6041a9b44a01d7cc76a"
+    }
+  }
+}

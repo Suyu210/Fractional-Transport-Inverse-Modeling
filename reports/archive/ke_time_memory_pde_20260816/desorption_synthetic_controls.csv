@@ -1,0 +1,5 @@
+truth_id,noise_sigma_log,replicates,successful_replicates,failure_count,single_integer_selected,biexponential_integer_selected,single_caputo_selected,caputo_selection_rate,alpha_hat_median,alpha_absolute_error_median
+positive_caputo,0.03,120,120,0,0,0,120,1.0,0.6496588962979781,0.004736465650722721
+positive_caputo,0.08,120,120,0,0,6,114,0.95,0.6534051770720521,0.01576345447839106
+negative_integer,0.03,120,120,0,111,4,5,0.041666666666666664,0.9999994871281177,5.128718823521616e-07
+negative_integer,0.08,120,120,0,115,0,5,0.041666666666666664,0.9999999999999998,1.6653345369377348e-16
