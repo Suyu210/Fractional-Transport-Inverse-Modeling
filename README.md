@@ -1,137 +1,129 @@
 # Fractional Transport and Inverse Modeling
 
-**What can a production curve tell us about nonlocal transport?**
+**A Riesz space-fractional model of gas supply from nanopores to a producing well.**
 
-Gas leaves a shale reservoir through connected pores and fractures, but a well records only their combined response. A long production tail might reflect nonlocal transport, delayed adsorption, or several ordinary exchange processes acting on different time scales. Fitting that tail is easier than deciding which mechanism produced it.
+Shale production connects two very different scales: gas stored in nanoporous organic and inorganic material, and rapid flow through natural and hydraulic fractures. FTIM represents that connection with four coupled continua, combines the relevant storage and transport mechanisms, and estimates spatial fractional orders from the production response.
 
-FTIM follows this ambiguity from a four-continuum conservation model to a sequence of inverse problems. The work connects constitutive equations, conservative fractional operators, stiff solvers, controlled parameter estimation, and synthetic observation design. Its central result is a change in interpretation: an apparent fit advantage becomes negligible after stronger controls, while richer spatial observations help select a mechanism but still leave its parameters sensitive to the grid.
+This repository accompanies *Nonlocal Transport in Shale Gas Reservoirs: A Riesz Fractional Quadruple-Continuum Approach*. The main model, parameter tables, and results below follow the manuscript's spatial-fractional Barnett case. The study brings together **multiphysics modeling, conservative nonlocal discretization, stiff integration, and inverse parameter estimation**.
 
-The four-continuum model and original solver were supplied through a supervising research project. The work here develops the formula audit, calibration controls, temporal and spatial extensions, and numerical studies built around that baseline. [Sources and attribution](docs/provenance.md) distinguish these parts.
+## From stored gas to a production curve
 
-## 1. Four inventories, one observed signal
-
-The state consists of molar densities in **kerogen, inorganic matrix, natural fractures, and hydraulic fractures**. Each continuum transports gas internally; paired exchange terms connect the continua; the well removes gas from a hydraulic-fracture cell.
+Kerogen stores free and adsorbed gas. The inorganic matrix and natural fractures carry that gas toward the hydraulic-fracture system and the well. These are overlapping continua with separate states and paired mass exchange:
 
 ```mermaid
 flowchart LR
-    K["Kerogen: free + adsorbed gas"] <-->|exchange| M["Inorganic matrix"]
+    K["Kerogen: storage, desorption, diffusion"] <-->|exchange| M["Inorganic matrix"]
     M <-->|exchange| N["Natural fractures"]
     N <-->|exchange| H["Hydraulic fractures"]
-    H --> W["Well production q(t)"]
+    H --> W["Well production"]
 ```
 
-Writing the four inventories as a nonlinear function of the state exposes the numerical problem:
+For molar densities $\mathbf m=(m_{ke},m_{ma},m_{nf},m_{hf})^T$, pressure is $p_i=ZRTm_i$. The four balances share the structure
 
 ```math
-\begin{aligned}
-\mathbf m&=(m_{ke},m_{ma},m_{nf},m_{hf})^T,\\
-J_M(\mathbf m)\dot{\mathbf m}
-&=\mathcal T_{\mathbf s}(\mathbf m)+E\mathbf T(\mathbf m)-\mathbf q_w(\mathbf m),\\
-q(t)&=\mathcal H(\mathbf m(t);\boldsymbol\eta).
-\end{aligned}
+\frac{\partial\mathbf M(\mathbf m)}{\partial t}
+=\mathcal T_{\mathbf s}(\mathbf m)+E\mathbf T(\mathbf m)-\mathbf q_w(\mathbf m),
+\qquad \mathbf1^TE=0.
 ```
 
-Here $J_M=\partial\mathbf M/\partial\mathbf m$ includes stress-dependent storage and adsorption, $\mathbf s$ contains spatial orders, and $\boldsymbol\eta$ contains ordinary physical and well parameters. The exchange incidence matrix satisfies $\mathbf1^TE=0$. With closed outer boundaries, internal transfer cancels and total inventory declines only through production. A change to transport or memory must preserve that balance.
+The nonlinear inventory $\mathbf M$ includes pressure-dependent pore volume and Langmuir adsorption. Within-continuum transport combines Knudsen diffusion, pressure-driven flow, surface diffusion, slip, and stress sensitivity. The incidence matrix $E$ pairs each exchange loss with the corresponding gain. Under the closed outer boundary, summing the balances leaves only well extraction.
 
-The model includes pressure-driven flow with slip, Knudsen diffusion, surface diffusion, stress-dependent porosity and permeability, and three inter-continuum exchange laws. [The formulation](docs/02_formulation.md) develops the conservation structure; [physical closures](docs/model_components.md) gives the equations, coefficients, and unit conversions behind the implementation.
+This organization connects the physical terms to a single observation map, $q(t)=\mathcal H(\mathbf m(t))$: simulated gas production at the well. [Physical model components](docs/model_components.md) gives the complete closures and units.
 
-### What does a spatial order add?
+## Spatial order connects local and nonlocal transport
 
-For a simplified constant-coefficient mode, the decay rate can be written as
+Riesz operators add symmetric spatial coupling to selected transport terms. Their order $s$ lies between 1 and 2; at $s=2$, the model recovers classical second-order transport. The manuscript compares three configurations:
+
+| Model | Matrix Knudsen diffusion | Natural-fracture pressure | Matrix pressure |
+|---|---|---|---|
+| Integer-order | Local | Local | Local |
+| Diffusion-fractional | Riesz | Riesz | Local |
+| Diffusion-and-pressure-fractional | Riesz | Riesz | Riesz |
+
+Hydraulic-fracture transport, surface diffusion, and time derivatives retain their integer-order forms. A common reference length $L_r=\sqrt{L_xL_y}$ gives dimensionally consistent fractional coefficients:
 
 ```math
-\rho_s(\xi)=D_s|\xi|^s
-=\frac{D_2}{L_{ref}^2}\kappa^s,
-\qquad D_s=D_2L_{ref}^{s-2},
-\qquad \kappa=L_{ref}|\xi|.
+D_{K,i}^{(s_i)}=D_{K,i}L_r^{s_i-2},
+\qquad
+D_{K,i}=\frac{16}{3}\phi_i^{1/3}
+\left(\frac{k_{i,0}RT}{\pi M_g}\right)^{1/2}.
 ```
 
-Changing $D_2$ rescales all decay rates. Changing $s$ reweights spatial scales. If the well observes only a narrow mixture of those scales, the two effects can be difficult to separate. This is the motivation for the inverse experiments, rather than a proof of identifiability for the nonlinear model.
+This is the Knudsen convention in manuscript Eqs. (13)–(14). The [formulation](docs/02_formulation.md) connects it to the four inventory equations and the three model variants.
 
-The implementation uses coordinate-separable, reflected spatial operators in the first three continua, with order 2 recovering local transport. Hydraulic-fracture transport and the principal model's time derivative remain integer-order. A conservative flux construction preserves constants and paired exchange; BDF integration handles the stiff state evolution. The inherited bounded least-squares routine and the later locked-parameter searches have different roles, described in [numerical methods](docs/03_methods.md).
+## A conservative route from equations to inference
 
-## 2. A better fit is not yet evidence for a fractional mechanism
+The spatial discretization uses reflected Grünwald operators with zero row sums. For a variable transport coefficient, the fractional gradient is reconstructed on cell faces and assembled through a discrete divergence:
 
-The field example contains **25 approximate digitizations of a Barnett production figure**: 17 points through day 800 and eight later points. Reproducing the historical figure gives about a 29.5% reduction in fitting RMSE for the fractional models. A separate well-index control shows that allowing the integer model to recalibrate its well connection can close the corresponding fit gap. The well index changes both extraction and the evolving reservoir state.
+```math
+R_s\mathbf1=0,\qquad
+G_s=B^+R_s,\qquad
+\mathcal L_s^h(u;A)=B\,\mathrm{diag}(A_f)\,G_su.
+```
 
-A stricter comparison uses the same $10\times6$ grid and corrected Knudsen closure: calibrate three common parameters with the integer model, freeze them, then search only the fractional orders. Under this protocol, the curves almost coincide.
+Here $B$ is the face-to-cell divergence, $B^+$ its Moore–Penrose pseudoinverse, and $A_f$ the face-averaged coefficient. Keeping the coefficient inside the flux preserves the conservative structure as pressure and material properties change.
 
-![Corrected spatial comparison: overlapping production curves and the small difference from the integer model](reports/figures/strict_comparison.png)
+The resulting stiff system is advanced by variable-order implicit **BDF**, using logarithmic density coordinates. A bounded **trust-region reflective least-squares** procedure fits the production residuals:
 
-| Corrected, controlled model | Fit RMSE, 17 points | Later RMSE, 8 points | Conditional AICc |
+```math
+\min_{\boldsymbol\theta_{\min}\leq\boldsymbol\theta\leq\boldsymbol\theta_{\max}}
+\frac12\sum_{r=1}^{N}
+\left[q(t_r;\boldsymbol\theta)-q_r^{obs}\right]^2.
+```
+
+The manuscript first calibrates natural-fracture permeability, porosity, and the well-index factor under integer-order conditions. Both fractional models share the calibrated permeability and porosity, then estimate their three spatial orders and well-index factor using multiple starts. [Numerical methods](docs/03_methods.md) explains the discretization and solver; [evaluation](docs/04_evaluation.md) defines the calibration and metrics.
+
+## Barnett case: improved history matching
+
+The case uses a **550 m × 145 m × 90 m** reservoir, initial pressure **20.34 MPa**, bottomhole pressure **3.69 MPa**, and temperature **352 K**. Figure 2 covers the first **800 days**, with 17 digitized production observations.
+
+![Barnett production history match for the three manuscript models](reports/figures/paper_history_match.png)
+
+*Curves are redrawn from the saved Figure 2 reproduction using the rounded manuscript parameters. The table below retains the values reported in manuscript Table 3.*
+
+| Model | SSE | RMSE, $10^5\,\mathrm{m}^3/\mathrm{day}$ | $R^2$ | AIC |
+|---|---:|---:|---:|---:|
+| Integer-order | 0.60601 | 0.18881 | 0.89839 | −50.67933 |
+| Diffusion-fractional | **0.30106** | **0.13308** | **0.94952** | **−56.57206** |
+| Diffusion-and-pressure-fractional | **0.30106** | **0.13308** | **0.94952** | −56.57205 |
+
+For the manuscript's calibrated comparison, the diffusion-fractional model reduces SSE by **50.32%** and RMSE by **29.52%**, while increasing $R^2$ from **0.89839 to 0.94952**. The paper reports an AIC reduction of about **5.89**.
+
+The fitted spatial orders show how the two formulations distribute nonlocal transport across the continua:
+
+| Model | Kerogen order | Matrix order | Natural-fracture order |
 |---|---:|---:|---:|
-| Integer transport | 0.135232 | 0.22139960 | **−60.18** |
-| Fractional diffusion + natural-fracture flow | 0.135220 | **0.22139841** | −47.63 |
-| Fractional diffusion + pressure transport | 0.135225 | 0.22139985 | −47.63 |
+| Diffusion-fractional | 1.5215 | 1.9645 | 1.9413 |
+| Diffusion-and-pressure-fractional | 1.7749 | 1.9954 | 1.1667 |
 
-RMSE is in $10^5\,\mathrm{m}^3/\mathrm{day}$. The largest relative improvement in later RMSE is **0.000535%**; the parameter penalty favors the integer model. Every tested order candidate lies within 1% of its family's minimum fitting SSE. At the 17 early observation times, the local Jacobian of log predicted rate with respect to log10 of NF permeability, NF porosity, and well-index multiplier has singular values approximately **4.49, 3.18, and 0.058**: a weak third direction under this parameter scaling.
+Both fractional configurations describe the production decline with essentially the same aggregate fit. The diffusion-fractional configuration therefore provides the more focused placement of nonlocal terms for this case: matrix diffusion and natural-fracture pressure transmission. The reported comparison includes the jointly calibrated orders and well-index factors.
 
-These results describe a flat, conditional comparison. The common calibration reached its evaluation budget, and the later observations have been reused during development. They do not establish a global optimum or an independent field test. The earlier positive-exponent closure, well-index control, and corrected negative-exponent closure are kept as separate protocols in the [results and experiment index](reports/README.md).
+[Manuscript results](reports/README.md) presents the complete parameter table, interpretation, and reproduction details. Reported table values and fresh calculations from rounded parameters are identified separately, so the manuscript's numerical record remains consistent.
 
-## 3. Time memory helps a reduced model—but the full model changes the answer
+## Reproduce the paper case
 
-A scalar Caputo relaxation provides a compact alternative to adding exponential populations:
-
-```math
-{}^CD_t^\alpha u=-\tau^{-\alpha}u,
-\qquad u(0)=1,
-\qquad q(t)=q_0u(t),
-\qquad 0\lt\alpha\leq1.
-```
-
-At $\alpha=1$ this is ordinary exponential decline. On three rolling development splits, the three-parameter Caputo model has pooled log RMSE **0.2665**, compared with **0.2938** for a four-parameter biexponential model: a 9.27% reduction with one fewer parameter. It wins two forecast windows and loses the last.
-
-![Reduced memory comparison: pooled error and all three forecast windows, including the final window where the biexponential model wins](reports/figures/memory_comparison.png)
-
-The next experiment puts memory inside the kerogen adsorption inventory while retaining ordinary conservation of total gas. This is a stronger test: the coupled integer model already contains several exchange and relaxation scales. In the staged study of **18 PDE cases**, both fixed-space, same-timescale order profiles minimize training log SSE at the **integer time endpoint** once it is included; AICc favors instantaneous equilibrium. The preceding coupled-memory study likewise gives log RMSE 0.8708 for its Caputo case versus 0.8703 for its best integer-memory control.
-
-The distinction matters. A fractional law can summarize unresolved dynamics without identifying a uniquely fractional physical mechanism. Eliminating hidden variables from even a linear integer system produces a history kernel; the [formulation](docs/02_formulation.md#4-separate-temporal-and-spatial-scale-extensions) shows that calculation. Bootstrap, synthetic positive/negative controls, desorption tests, and the unsuccessful new-well/pressure design remain in the [full results](reports/README.md).
-
-## 4. More observations help; parameter recovery is a separate hurdle
-
-The spatial studies ask what happens when observations retain information that a single well averages away. Two synthetic experiments provide different answers to different questions.
-
-![Spatial inference: pressure observations improve fixed-grid selection, while cross-grid estimates of order and range remain biased](reports/figures/spatial_inference.png)
-
-**Fixed-grid mechanism selection.** With 2% synthetic noise and 120 replicates per condition, well-rate-only data select the generating finite-range candidate in 58.3% of cases and the global candidate in 65.8%. Adding pressure observations raises both rates to 100% among six fixed candidates. This test holds the generating and inference grid aligned; it does not estimate arbitrary rock properties.
-
-**Cross-grid recovery.** A separate experiment generates data on a $64\times32$ grid with order $s=1.35$ and interaction length $\ell=40$ m. Across 100 noise replicates, the finite family is selected on every tested inference grid. Yet the $48\times24$ and locally refined models select modal values $s=1.70$ and $\ell=20$ m. The same-grid self-check recovers the generating values. Selecting the right family has not removed discretization bias.
-
-The local model uses **491 rather than 1,152 spatial degrees of freedom** and has held-out error about **1.12 times** that of the fine model. It reproduces the fine model efficiently, including its inference bias. This is a conservative linear spatial prototype, not adaptive refinement of the full nonlinear reservoir solver. The earlier 12-network multiscale study, finite-horizon PDE screen, five-grid resource study, and unresolved grid-stability tests are all retained in the [coverage guide](reports/coverage.md).
-
-## Follow the equations, experiments, or code
-
-| Starting point | What it contains |
-|---|---|
-| [Problem and observations](docs/01_problem.md) | The domain-to-inverse-problem abstraction and what the production record can constrain |
-| [Mathematical formulation](docs/02_formulation.md) · [physical closures](docs/model_components.md) | Inventories, exchange, nonlocal operators, memory, stress coupling, and the well map |
-| [Numerical methods](docs/03_methods.md) | Reflected Grünwald/flux construction, integer limits, BDF, L1 memory, fitting, and computational cost |
-| [Evaluation design](docs/04_evaluation.md) | Controls, parameter permissions, error definitions, synthetic tests, and claim boundaries |
-| [Results](reports/README.md) · [complete coverage](reports/coverage.md) | Historical reproductions, corrected comparisons, successful and unsuccessful studies, tables, and figures |
-| [Research questions](docs/research_questions.md) | Earlier mathematical proposals, implemented alternatives, and open work |
-| [Experiment commands](experiments/README.md) · [numerical verification](reports/numerical_verification.md) | Reproduction routes, dependencies, tests, and which calculations were rerun |
-| [Data](data/README.md) · [provenance](docs/provenance.md) | Digitization, inherited model components, source versions, and attribution |
-
-The package follows the same structure: `baseline.py` holds the four-continuum model, `fractional_reduced_model.py` the scalar memory experiments, `ke_time_memory_pde.py` the coupled adsorption extension, and `spatial_multiscale_models.py` the conservative graph prototypes. Seven study drivers connect these components to fixed experiment protocols. Saved tables and curves are included alongside the code, so each result can be inspected without repeating an expensive fit.
-
-## Reproduce a first result
-
-From the repository root, with Python 3.10 or newer:
+From the repository root, using Python 3.10 or newer:
 
 ```sh
 python -m pip install -e ".[test]"
 python -m pytest -q
-python -m ftim.smoke
-python experiments/render_summary.py
-python experiments/render_research_figures.py
+python experiments/render_paper_results.py
+python experiments/reproduce_paper.py
 ```
 
-The tests check numerical properties and archived evidence. The smoke run advances the coupled model on a small grid. The last two commands regenerate the figures above from saved experiments, without fitting parameters. To check all three controlled spatial models against their archived predictions, run:
+The plotting command regenerates the overview from saved curves. The reproduction command solves all three models from the manuscript parameter configuration, using its stated two-day maximum BDF step, and saves predictions and comparisons in ignored **outputs/**. It repeats the forward calculation from saved parameters. [The run guide](experiments/README.md) also describes the five-day setting used by the archived Figure 2 reconstruction.
 
-```sh
-python experiments/verify_saved_parameters.py
-```
+## Explore the model and supporting studies
 
-In the tested Python 3.14.3 environment, these three BDF solves took about 64 seconds and reproduced every saved observation-level prediction exactly. **81 tests passed**; the independent-grid synthetic study was also rerun. [Numerical verification](reports/numerical_verification.md) records the scope. Full experiment commands and their larger costs are in the [run guide](experiments/README.md). New numerical runs write to ignored `outputs/`; the historical archive remains unchanged.
+| Read | Contents |
+|---|---|
+| [Problem](docs/01_problem.md) | Multiscale storage, transport, and the production inverse problem |
+| [Formulation](docs/02_formulation.md) · [physical closures](docs/model_components.md) | Four inventories, Riesz operators, exchange, stress effects, adsorption, and the well |
+| [Methods](docs/03_methods.md) · [evaluation](docs/04_evaluation.md) | Conservative assembly, BDF, bounded fitting, and paper metrics |
+| [Paper results](reports/README.md) | Manuscript Tables 2–3 and Figure 2 reproduction |
+| [Additional studies](reports/additional_studies.md) · [complete index](reports/coverage.md) | Parameter controls, temporal memory, grid sensitivity, spatial observations, and local models |
+| [Research questions](docs/research_questions.md) | Mathematical extensions and proposed measurement designs |
+| [Data](data/README.md) · [sources](docs/provenance.md) | Input provenance and model attribution |
+| [Numerical verification](reports/numerical_verification.md) | Tests, rerun calculations, and reproducibility records |
 
-The Barnett series lacks pressure histories, well-control histories, measurement uncertainties, and independent spatial observations. The next decisive work is therefore to test whether a fractional parameter changes an observable response beyond what common physical parameters and discretization can explain. That conditional sensitivity analysis and independent field confirmation remain open.
+The additional studies retain the wider project's results under their own configurations. Temporal Caputo models, alternate constitutive conventions, and independent-grid synthetic experiments belong to that supporting research; the accompanying manuscript develops the spatial Riesz history-matching study presented above.

@@ -1,8 +1,8 @@
-# What the four continua actually contain
+# Physical components of the four-continuum model
 
-A production tail can come from gas stored in the matrix, adsorption, slow exchange, stress-dependent conductivity, or the well connection. The spatial order is only one part of this model. This page records the physical terms already implemented in [the four-continuum solver](../src/ftim/baseline.py), including the terms that remain unchanged when a fractional operator is introduced.
+The paper connects gas storage in nanopores to fracture-fed well production through adsorption, diffusion, pressure-driven transport, and exchange. This page records those shared physical components. The [paper model](../src/ftim/paper_model.py) uses Eq. (13)'s positive one-third porosity power in the Knudsen coefficient; the storage, exchange, well coupling, and numerical routines are shared with [the four-continuum solver](../src/ftim/baseline.py). The three paper configurations differ in their spatial operators and calibrated orders and well index.
 
-The [conservation formulation](02_formulation.md) defines the four molar densities `m_ke`, `m_ma`, `m_nf`, and `m_hf`, their inventories, and the selected spatial operators. Below, `c = ZRT`, pressure is `p_i = c m_i`, viscosity is `mu`, and the initial density is `m_0 = p_0/c`. Parameters and closures are inherited modeling choices; listing them does not establish that each was independently measured for this well.
+The [conservation formulation](02_formulation.md) defines the four molar densities `m_ke`, `m_ma`, `m_nf`, and `m_hf`, their inventories, and the selected spatial operators. Below, `c = ZRT`, pressure is `p_i = c m_i`, viscosity is `mu`, and the initial density is `m_0 = p_0/c`. The scenario combines inherited constitutive assumptions with effective parameters calibrated from production. These roles define how each parameter enters the model and how its value is interpreted.
 
 ## Storage and conductivity respond differently to depletion
 
@@ -28,7 +28,7 @@ k_{i,transfer}
 \end{aligned}
 ```
 
-The extra Knudsen contribution therefore enters the transfer closure as well as the separately represented density-diffusion term. Substituting `k_i,transfer` for `k_i,flow` everywhere would change the model and count that contribution twice in the within-continuum pressure/diffusion decomposition. The corrected and historical Knudsen formulas are distinguished in [the formulation](02_formulation.md#3-constitutive-conventions-and-the-well-observation).
+The extra Knudsen contribution therefore enters the transfer closure as well as the separately represented density-diffusion term. Keeping `k_i,transfer` distinct from `k_i,flow` preserves the paper's separation of pressure and diffusion contributions. The paper's positive-exponent closure and the supplemental negative-exponent branch are distinguished in [the formulation](02_formulation.md#3-constitutive-conventions-and-the-well-observation).
 
 NF and HF instead use a pressure-dependent slip permeability:
 
@@ -42,7 +42,7 @@ d_i=\frac{4k_{i,0}}{2.8284\sqrt{k_{i,0}/\phi_i}}
 \end{aligned}
 ```
 
-Here `M_g` is gas molar mass and `lambda_i` is a permeability multiplier. The formula reproduces the numerical constant and convention in `constitutive_state`; for HF it uses fixed porosity. It is the inherited slip closure, not the corrected kerogen/matrix Knudsen coefficient. The strict comparison fixes both fracture permeability multipliers at 1.
+Here `M_g` is gas molar mass and `lambda_i` is a permeability multiplier. The formula reproduces the numerical constant and convention in `constitutive_state`; for HF it uses fixed porosity. This fracture-slip closure is distinct from the kerogen/matrix Knudsen coefficient. The [paper configuration](../data/paper_parameters.json) sets both fracture permeability multipliers to 1, as does the supplemental strict comparison.
 
 ## Adsorption contributes to storage and to a local surface flux
 
@@ -54,7 +54,7 @@ a_{eq}(p_{ke})=a_{max}\frac{p_{ke}}{p_L+p_{ke}},\qquad
 =a_{max}\frac{p_Lc}{(p_L+p_{ke})^2}.
 ```
 
-The solid fraction is `phi_s = 1 - phi_ke - phi_ma - phi_nf`. The kerogen equation contains ordinary surface diffusion of this adsorbed density, with coefficient `epsilon_sd phi_s D_surface`. This term remains local in all three historical spatial configurations. Equilibrium adsorption changes instantaneous storage and surface transport; it does not itself introduce an explicit time-history kernel. The [dynamic-sorption extension](02_formulation.md#4-separate-temporal-and-spatial-scale-extensions) adds that separate state history.
+The solid fraction is `phi_s = 1 - phi_ke - phi_ma - phi_nf`. The kerogen equation contains ordinary surface diffusion of this adsorbed density, with coefficient `epsilon_sd phi_s D_surface`. This term remains local in all three paper configurations. Equilibrium adsorption changes instantaneous storage and surface transport. The separate [dynamic-sorption extension](02_formulation.md#5-additional-studies-temporal-memory-and-spatial-interaction-length) adds explicit temporal history in a supplemental study.
 
 For reference, the within-continuum terms are:
 
@@ -86,9 +86,9 @@ V(u,v)&=\max\left(0,\frac{2m_0-u-v}{2(m_0-u)}\right).
 \end{aligned}
 ```
 
-The last two links use the inherited Vermeulen-type transient factor. Near `2(m_0-u)=0`, specifically within `1e-10 m_0`, the implementation substitutes 1 for the ratio before clipping negative values. That is an explicit numerical convention at the initial state, not a unique limit along every possible approach. Each computed transfer is subtracted from one inventory equation and added to the other. Its sign can reverse if the density ordering reverses; the dominant exchange chain does not impose a one-way mathematical valve.
+The last two links use the inherited Vermeulen-type transient factor. Near `2(m_0-u)=0`, specifically within `1e-10 m_0`, the implementation substitutes 1 for the ratio before clipping negative values. This substitution specifies the numerical convention at the initial state; the general limiting ratio depends on the path of approach. Each computed transfer is subtracted from one inventory equation and added to the other. Exchange is bidirectional: its sign reverses when the density ordering reverses.
 
-The strict spatial comparison fixes all exchange multipliers at 1. Older broad fits allowed them to vary. Those permissions matter because changing an exchange timescale can also change the production tail.
+The paper configuration and the supplemental strict comparison fix all exchange multipliers at 1. Earlier broad exploratory fits allowed them to vary. Those permissions matter because changing an exchange timescale also changes the production tail.
 
 ## The well is part of the dynamics
 
@@ -105,7 +105,7 @@ q_{w,cell}&=
 \end{aligned}
 ```
 
-The sink is zero in the other cells. `theta_w` is the well-angle factor and `lambda_w` the fitted well-index multiplier. This connection requires a meaningful positive logarithmic radius ratio. The model starts all four continua at the same initial pressure, imposes a constant well pressure, and integrates depletion. It does not ingest measured well-control changes.
+The sink is zero in the other cells. `theta_w` is the well-angle factor and `lambda_w` the fitted well-index multiplier. The manuscript defines this multiplier after Eq. (25) and estimates it in Section 3.4 and Table 2; the equation above makes its role in the implemented well sink explicit. This connection requires a meaningful positive logarithmic radius ratio. The model starts all four continua at the same initial pressure, imposes a constant well pressure, and integrates depletion.
 
 The plotted production rate, in units of `100,000 cubic metres/day`, is
 
@@ -114,9 +114,9 @@ q_{plot}=c_q\frac{86400\,V_{std}}{10^5}
 \sum_{cells}q_{w,cell}\,\Delta x\Delta y H.
 ```
 
-`V_std` is the standard molar volume, `H` the thickness, and `c_q` the scenario rate multiplier. The corrected strict study fixes `c_q = 1`; older searches tested rate scales. In contrast to `c_q`, the well-index multiplier changes both the output and the extraction in the state equations. Also, refining the grid changes `r_e`. This is why the [well-index control](../reports/archive/well_index_control/fair_integer_control_results.json) is a substantive model comparison.
+`V_std` is the standard molar volume, `H` the thickness, and `c_q` the scenario rate multiplier. The paper reproduction and supplemental strict study use `c_q = 1`; earlier exploratory searches tested rate scales. The well-index multiplier changes the extraction in the state equations as well as the observed rate. Refining the grid also changes `r_e`. The supplemental [well-index control](../reports/archive/well_index_control/fair_integer_control_results.json) studies this coupling under its own calibration protocol.
 
-An optional external-matrix boundary supply is implemented as `h (m_0 - m_ma)/dx` on vertical boundary faces and the analogous expression with `dy` on horizontal faces. Corner cells receive both face contributions. This supply is disabled by `h = 0` in the controlled closed-domain comparisons. It is an explicit external source when enabled and must be included in a mass balance.
+An optional external-matrix boundary supply is implemented as `h (m_0 - m_ma)/dx` on vertical boundary faces and the analogous expression with `dy` on horizontal faces. Corner cells receive both face contributions. The paper scenario and the controlled closed-domain comparisons use `h = 0`. When enabled for other scenarios, it is an external source included in the mass balance.
 
 ## The storage Jacobian has physical cross terms
 
@@ -141,10 +141,10 @@ J_{01}=\epsilon_{ke}m_{ke}\phi_{ma}'
 J_{02}=-\epsilon_{sd}a_{eq}\phi_{nf}'.
 ```
 
-The first cross term includes changing free pore volume and changing adsorbing solid volume; the second comes from the latter. The code first solves the NF and HF scalar blocks, then the kerogen/matrix `2 × 2` block. Its determinant must stay nonzero. Existing algebraic reconstruction checks verify the implemented block solve; they do not establish a uniform conditioning bound over every admissible parameter combination.
+The first cross term includes changing free pore volume and changing adsorbing solid volume; the second comes from the latter. The code first solves the NF and HF scalar blocks, then the kerogen/matrix `2 × 2` block. Its determinant must stay nonzero. Existing algebraic reconstruction checks verify the implemented block solve. Uniform conditioning over the full admissible parameter set remains an analytical question.
 
 ## Assumptions that set the scope
 
-The implemented scenario is two-dimensional with prescribed thickness, single gas phase, isothermal, constant `Z` and viscosity, a single HF well cell, and no mechanical displacement equation. Stress sensitivity is a constitutive pressure correction; it is not a coupled poroelasticity solver. Water displacement, thermal transport, evolving fracture geometry, composition changes, and measured operations are outside the present simulator. These simplifications belong in any interpretation of the fitted effective parameters.
+The implemented scenario is two-dimensional with prescribed thickness, single gas phase, isothermal, constant `Z` and viscosity, a single HF well cell, and no mechanical displacement equation. Stress sensitivity enters through a constitutive pressure correction. Water displacement, thermal transport, evolving fracture geometry, composition changes, and measured operations are outside the present simulator. These simplifications belong in any interpretation of the fitted effective parameters.
 
 The corresponding code locations are `porosity_stress`, `adsorbed_density`, `constitutive_state`, `transfer_terms`, `organic_equation_rhs`, `usrd_boundary_source`, `well_sink`, `storage_jacobian`, and `solve` in [baseline.py](../src/ftim/baseline.py). [Evaluation](04_evaluation.md) distinguishes the checks completed for these equations from the remaining numerical and physical questions.

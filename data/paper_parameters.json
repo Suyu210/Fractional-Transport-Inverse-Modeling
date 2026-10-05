@@ -1,0 +1,163 @@
+{
+  "description": "Delivered-paper Figure 2: common physical parameters and rounded Table 2 estimates.",
+  "constitutive_convention": {
+    "knudsen_porosity_exponent": 0.3333333333333333,
+    "implementation": "np.cbrt(phi)"
+  },
+  "common_parameters": {
+    "lx": 550.0,
+    "ly": 145.0,
+    "thickness": 90.0,
+    "pi": 20340000.0,
+    "pwell": 3690000.0,
+    "temperature": 352.0,
+    "gas_constant": 8.314,
+    "molar_mass": 0.016,
+    "z_factor": 1.0,
+    "viscosity": 1.1e-05,
+    "rock_density": 2580.0,
+    "kerogen_density": 1280.0,
+    "standard_molar_volume": 0.022414,
+    "langmuir_volume": 0.00272,
+    "langmuir_pressure": 4480000.0,
+    "eps_ke": 0.1,
+    "eps_kesd": 0.1,
+    "phi_ke0": 0.01,
+    "phi_ma0": 0.03,
+    "phi_nf0": 0.041742,
+    "phi_hf": 4.492288401253919e-05,
+    "k_ke0": 5e-21,
+    "k_ma0": 2e-19,
+    "k_nf0": 8.3872e-18,
+    "k_hf0": 5e-13,
+    "d_surface": 1e-08,
+    "spacing_ke": 0.0001,
+    "spacing_nf": 30.5,
+    "stress_coefficient": 0.01,
+    "pore_compressibility": 0.003,
+    "well_radius": 0.1,
+    "well_angle": 6.283185307179586,
+    "nx": 10,
+    "ny": 6,
+    "end_day": 800.0,
+    "field_rate_scale": 1.0,
+    "d_ke_fractional_multiplier": 1.0,
+    "d_ma_fractional_multiplier": 1.0,
+    "k_nf_multiplier": 1.0,
+    "k_hf_multiplier": 1.0,
+    "t_ke_ma_multiplier": 1.0,
+    "t_ma_nf_multiplier": 1.0,
+    "t_nf_hf_multiplier": 1.0,
+    "usrd_boundary_transfer_m_s": 0.0
+  },
+  "models": {
+    "integer": {
+      "label": "Integer-order model",
+      "parameter_count": 3,
+      "parameters": {
+        "s_ke": 2.0,
+        "s_ma": 2.0,
+        "s_nf": 2.0,
+        "well_index_multiplier": 0.00023265
+      },
+      "operators": {
+        "fractional_pressure": false,
+        "fractional_diffusion": false,
+        "fractional_nf_pressure": false
+      }
+    },
+    "diffusion_fractional": {
+      "label": "Fractional diffusion model",
+      "parameter_count": 6,
+      "parameters": {
+        "s_ke": 1.5215,
+        "s_ma": 1.9645,
+        "s_nf": 1.9413,
+        "well_index_multiplier": 0.00019526
+      },
+      "operators": {
+        "fractional_pressure": false,
+        "fractional_diffusion": true,
+        "fractional_nf_pressure": true
+      }
+    },
+    "full_fractional": {
+      "label": "Fractional diffusion + pressure model",
+      "parameter_count": 6,
+      "parameters": {
+        "s_ke": 1.7749,
+        "s_ma": 1.9954,
+        "s_nf": 1.1667,
+        "well_index_multiplier": 0.00019528
+      },
+      "operators": {
+        "fractional_pressure": true,
+        "fractional_diffusion": true,
+        "fractional_nf_pressure": true
+      }
+    }
+  },
+  "solver": {
+    "method": "BDF",
+    "rtol": 3e-05,
+    "atol": 1e-07,
+    "paper_max_step_day": 2.0,
+    "archived_figure_max_step_day": 5.0,
+    "end_day": 800.0,
+    "output_time_count": 401,
+    "observation_interpolation": "Linear interpolation of the 2-day output grid onto the 17 digitized times through day 800",
+    "initial_state": "Uniform initial molar density in all four continua; integration in log state"
+  },
+  "paper_table3_metrics": {
+    "integer": {
+      "sse": 0.60601,
+      "rmse": 0.18881,
+      "r_squared": 0.89839,
+      "aic": -50.67933
+    },
+    "diffusion_fractional": {
+      "sse": 0.30106,
+      "rmse": 0.13308,
+      "r_squared": 0.94952,
+      "aic": -56.57206
+    },
+    "full_fractional": {
+      "sse": 0.30106,
+      "rmse": 0.13308,
+      "r_squared": 0.94952,
+      "aic": -56.57205
+    }
+  },
+  "archived_rounded_parameter_metrics": {
+    "integer": {
+      "sample_count": 17,
+      "sse": 0.6061844019640432,
+      "rmse": 0.18883301087967883,
+      "r_squared": 0.8983552122391474,
+      "aic": -50.6743346229778
+    },
+    "diffusion_fractional": {
+      "sample_count": 17,
+      "sse": 0.3010716578498631,
+      "rmse": 0.1330792903519559,
+      "r_squared": 0.9495164100827975,
+      "aic": -56.57154545149692
+    },
+    "full_fractional": {
+      "sample_count": 17,
+      "sse": 0.30106593018364547,
+      "rmse": 0.13307802447826603,
+      "r_squared": 0.9495173704958586,
+      "aic": -56.57186886703394
+    }
+  },
+  "provenance": {
+    "paper": "Nonlocal Transport in Shale Gas Reservoirs, delivered v15 manuscript",
+    "rounded_model_estimates": "Paper Table 2, preserved in reports/archive/historical_figure2/figure2_reproduction_metrics.json",
+    "physical_parameter_record": "Parameters used by the original paper figure-generation workflow; reported constants correspond to the paper physical setup. Numerical settings and unit-conversion constants are included explicitly.",
+    "original_solver": "barnett_800day_optimized.py",
+    "original_solver_sha256": "986bf7641b1c0c97855e59d1a019c53ff4c270d8408f1f516c6caee2cc0a120b",
+    "original_parameter_record_sha256": "980c2190419cca57c45ba314ea8aa843be16e2a6f9bcccde846d6a3f7884c962",
+    "original_figure_reproduction_script_sha256": "54bb5530d633d000f7f42f430425971e0d5e8793523bc07dc7b896dfed4fe006"
+  }
+}

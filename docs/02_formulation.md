@@ -1,6 +1,6 @@
 # From four-continuum conservation to inverse modeling
 
-Four coupled inventories are the starting point. Spatial transport redistributes their contents, exchange moves gas between continua, and the well turns the resulting state into a single production signal. This formulation follows that chain, then introduces temporal memory and finite interaction lengths as separate extensions. The four-continuum framework and original spatial solver come from the supervising research project.
+The paper combines four coupled inventories with Riesz spatial transport, paired exchange, and a well-production map. Sections 1–3 describe that model, including the Knudsen convention used in the delivered manuscript. Section 4 records a separate constitutive audit; Section 5 contains the temporal-memory and finite-range extensions investigated outside the paper. The four-continuum framework and original solver come from the supervising research project.
 
 ```mermaid
 flowchart TD
@@ -10,9 +10,7 @@ flowchart TD
     D --> E["Time evolution of density and pressure"]
     E --> F["Well connection and observed production"]
     F --> G["Parameter estimation and identifiability"]
-    G --> H["Controlled comparisons and informative observations"]
-    B --> I["Separate extension: dynamic sorption memory"]
-    C --> J["Separate extension: physical interaction length"]
+    G --> H["Three-model Barnett history matching"]
 ```
 
 ## 1. State, inventory, and conservation
@@ -68,7 +66,7 @@ A one-dimensional whole-space, constant-coefficient model explains the meaning o
 \qquad 1\lt s\leq2.
 ```
 
-For a noninteger order, the whole-space operator can be expressed using a principal-value integral. The formula is explanatory; it does not define the repository's finite-domain boundary treatment by itself.
+For a noninteger order, the whole-space operator can be expressed using a principal-value integral. This whole-space representation describes the nonlocal kernel; the finite-domain boundary treatment is specified by the discrete construction in the numerical methods.
 
 ```math
 (-\partial_{xx})^{s/2}u(x)
@@ -101,39 +99,30 @@ For a nonzero, fixed Fourier mode, define the dimensionless wave number `kappa`.
 \approx\frac{\delta D_2}{D_2}+\log(\kappa)\,\delta s.
 ```
 
-Changing `D_2` rescales the decay spectrum; changing `s` changes relative decay across scales. A narrow range of observable scales can make those effects difficult to separate. This is a calculation for a simplified linear model, not a completed identifiability proof for the nonlinear reservoir system.
+Changing `D_2` rescales the decay spectrum; changing `s` changes relative decay across scales. A narrow range of observable scales can make those effects difficult to separate. This simplified linear calculation isolates the spectral effect of spatial order. Identifiability in the nonlinear reservoir system remains a separate research question.
 
 The implemented two-dimensional operator sums one-dimensional operators along the coordinate axes. On the whole space its constant-coefficient transport generator has symbol `-(|xi_x|^s + |xi_y|^s)`, which generally differs from the rotationally invariant generator symbol `-(xi_x^2 + xi_y^2)^(s/2)`. Finite-domain fractional operators also require explicit boundary definitions; [Lischke et al., *What Is the Fractional Laplacian?*](https://arxiv.org/abs/1801.09767) discuss why different definitions have different boundary behavior.
 
-The three spatial configurations compared in the historical and corrected studies are:
+The paper compares the following three spatial configurations; the supplemental constitutive audit uses the same operator choices with its own closure and calibration:
 
 | Configuration | Kerogen/matrix Knudsen terms | Kerogen/matrix pressure terms | Natural-fracture pressure term | Other terms |
 |---|---|---|---|---|
 | Integer | Order 2 | Order 2 | Order 2 | Integer |
-| Fractional diffusion plus NF | Respective spatial orders | Order 2 | NF spatial order | Integer |
-| Fractional diffusion and pressure | Respective spatial orders | Same order as the corresponding continuum | NF spatial order | Integer |
+| Diffusion-fractional | Respective spatial orders | Order 2 | NF spatial order | Integer |
+| Diffusion-and-pressure-fractional | Respective spatial orders | Same order as the corresponding continuum | NF spatial order | Integer |
 
 Hydraulic-fracture transport and surface diffusion remain local; the base model has an ordinary first time derivative. All spatial orders set to 2 recover the local structure.
 
 ## 3. Constitutive conventions and the well observation
 
-The corrected spatial model uses this Knudsen closure:
+The delivered paper uses the following Knudsen closure in Eq. (13):
 
 ```math
-D_K=\frac{16}{3}\phi^{-1/3}
+D_K^{paper}=\frac{16}{3}\phi^{1/3}
 \sqrt{\frac{k_0RT}{\pi M_g}},
 ```
 
-where `M_g` is molar mass. It follows internally from a pore Knudsen coefficient, a capillary permeability relation, and the assumed tortuosity closure:
-
-```math
-D_{K,pore}=\frac{2r}{3}\sqrt{\frac{8RT}{\pi M_g}},
-\qquad k_0=\frac{\phi r^2}{8\tau},
-\qquad D_K=D_{K,pore}/\tau,
-\qquad \tau=\phi^{-1/3}.
-```
-
-The manuscript-reproduction branch uses the earlier positive porosity exponent. These are different constitutive versions, with coefficient ratio `phi^(-2/3)`. The derivation above and the regression tests establish the corrected exponent under this closure. Its correspondence to the original published constitutive definitions remains unresolved. A change of tortuosity or effective-diffusivity convention must also change the associated flux convention explicitly.
+where `M_g` is gas molar mass, `phi` is the continuum porosity, and `k_0` is its initial permeability. The [paper solver](../src/ftim/paper_model.py) retains this positive exponent for reproduction of Table 2 and Figure 2. Its dimensional reference-length scaling is the one described above. A separate negative-exponent audit is documented in Section 4; it defines a different experimental branch.
 
 The output is a nonlinear observation of the state:
 
@@ -143,9 +132,29 @@ q(t;\theta)=\mathcal H(\mathbf m(t;\theta),\theta).
 
 The well sink acts at one hydraulic-fracture cell. Its implementation includes the well-index multiplier, cell-dependent equivalent radius, permeability, density, and the density difference from the prescribed well state. Cell volume, standard molar volume, time units, and a scenario rate scale convert the sink to production units. Changing the well index changes extraction and therefore the subsequent state trajectory; it is not only a rescaling of the plotted output.
 
-## 4. Separate temporal and spatial-scale extensions
+## 4. Additional study: a different Knudsen convention
 
-The reduced time-memory model is scalar Caputo relaxation. The full-PDE extension instead introduces dynamic adsorbed populations in the kerogen inventory:
+The supplementary constitutive audit considers
+
+```math
+D_K^{audit}=\frac{16}{3}\phi^{-1/3}
+\sqrt{\frac{k_0RT}{\pi M_g}}.
+```
+
+Its internal derivation assumes a pore Knudsen coefficient, capillary permeability, and tortuosity convention:
+
+```math
+D_{K,pore}=\frac{2r}{3}\sqrt{\frac{8RT}{\pi M_g}},
+\qquad k_0=\frac{\phi r^2}{8\tau},
+\qquad D_K=D_{K,pore}/\tau,
+\qquad \tau=\phi^{-1/3}.
+```
+
+Under these assumptions the negative exponent follows algebraically, with audited/paper diffusivity ratio `phi^(-2/3)`. The corresponding [supplementary solver](../src/ftim/baseline.py) and fixed-common-parameter studies retain that convention. The exact correspondence between these tortuosity and effective-diffusivity definitions and the original constitutive sources remains unresolved. The two formula versions therefore have separate parameter sets, curves, and result tables.
+
+## 5. Additional studies: temporal memory and spatial interaction length
+
+The paper retains an ordinary first time derivative. The separate reduced time-memory model is scalar Caputo relaxation. The full-PDE extension instead introduces dynamic adsorbed populations in the kerogen inventory:
 
 ```math
 \tau_j^{\alpha_j}\,{}^CD_t^{\alpha_j}a_j
@@ -155,7 +164,7 @@ The reduced time-memory model is scalar Caputo relaxation. The full-PDE extensio
 \qquad w_j\gt0,\quad\sum_jw_j=1.
 ```
 
-Total inventory still obeys ordinary mass conservation. An order of 1 gives integer sorption kinetics; multiple integer populations provide a stronger baseline than a single relaxation time. The temporal order and spatial order act on different variables and must not be interpreted interchangeably.
+Total inventory still obeys ordinary mass conservation. An order of 1 gives integer sorption kinetics; multiple integer populations provide a stronger baseline than a single relaxation time. The temporal order controls adsorption relaxation, while the spatial orders control within-continuum transport.
 
 Hidden integer dynamics can also create memory. For a linearized system with retained state `x` and hidden state `z`, eliminating `z` yields:
 
@@ -167,7 +176,7 @@ Hidden integer dynamics can also create memory. For a linearized system with ret
 \end{aligned}
 ```
 
-This exact linear calculation helps explain how an integer four-continuum system can generate long tails. It does not establish that the nonlinear model reduces to an exact Caputo law.
+This exact linear calculation explains one way an integer four-continuum system can generate long tails. Deriving a Caputo approximation for the nonlinear model remains an analytical question.
 
 The spatial prototype modifies discrete off-diagonal weights using physical distance:
 
@@ -176,6 +185,6 @@ w_{ij}^{finite}=w_{ij}^{Riesz}
 \mathbf1_{d_{ij}\leq\ell}\exp(-d_{ij}/\ell_t).
 ```
 
-Here `ell` is a cutoff length and `ell_t` a tempering length, both distinct from grid spacing and `L_ref`. This is a modification of the project's coordinate-separable discrete operator. It is not an established discretization of a rotationally invariant continuous kernel. Exponential tempering has a separate mathematical literature, including [Zhang, Deng, and Karniadakis (2018)](https://doi.org/10.1137/17M1151791); that theory does not automatically validate this implementation.
+Here `ell` is a cutoff length and `ell_t` a tempering length, both distinct from grid spacing and `L_ref`. The construction modifies the project's coordinate-separable discrete operator. Its relation to a rotationally invariant continuous kernel remains an open discretization question. Exponential tempering has a separate mathematical literature, including [Zhang, Deng, and Karniadakis (2018)](https://doi.org/10.1137/17M1151791); connecting that continuous theory to this discrete scheme requires further analysis.
 
 The [model-component reference](model_components.md) expands the constitutive closures, exchange terms, and well coupling. See [methods](03_methods.md) for the discrete construction and [evaluation](04_evaluation.md) for what is actually tested.

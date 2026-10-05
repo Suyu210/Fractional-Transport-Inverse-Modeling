@@ -1,0 +1,4 @@
+model,sse,rmse_1e5_m3_day,r_squared,aic
+integer,0.60601,0.18881,0.89839,-50.67933
+diffusion_fractional,0.30106,0.13308,0.94952,-56.57206
+full_fractional,0.30106,0.13308,0.94952,-56.57205

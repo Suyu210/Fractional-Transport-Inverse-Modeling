@@ -1,8 +1,8 @@
 # Numerical methods: conserving the model, solving the inverse problem
 
-The base computation follows a nested sequence: construct a spatial transport operator, evaluate nonlinear storage and fluxes, integrate the state, map the state to production, and fit a selected parameter subset. **Riesz specifies a spatial model; Grünwald weights discretize it; BDF integrates the resulting stiff ordinary system; TRF is one of the parameter-estimation methods used in the project.** The corrected strict comparison uses a different outer search, described below.
+The paper follows a nested sequence: construct the spatial operator, evaluate nonlinear storage and fluxes, integrate the state, map it to well production, and fit parameters. **Riesz defines spatial coupling; Grünwald weights discretize it; BDF integrates the stiff state equations; trust-region reflective least squares fits the paper models.** The integer endpoint links all three spatial configurations to the same local transport structure.
 
-The [baseline solver](../src/ftim/baseline.py) contains the spatial and BDF methods; [strict calibration](../src/ftim/rerun_knudsen_fixed.py), [reduced memory](../src/ftim/fractional_reduced_model.py), [coupled memory](../src/ftim/ke_time_memory_pde.py), and [spatial prototypes](../src/ftim/spatial_multiscale_models.py) retain their separate roles. The [experiment guide](../experiments/README.md) connects these algorithms to the protocols and commands that use them.
+The [paper model](../src/ftim/paper_model.py) uses the manuscript's Knudsen convention with the shared spatial, storage, and BDF routines in [baseline.py](../src/ftim/baseline.py). Section 3 describes paper calibration. Sections 4–7 cover the additional controlled fits, [reduced memory](../src/ftim/fractional_reduced_model.py), [coupled memory](../src/ftim/ke_time_memory_pde.py), and [spatial prototypes](../src/ftim/spatial_multiscale_models.py). The [experiment guide](../experiments/README.md) provides the corresponding commands.
 
 ## 1. Conservative Grünwald spatial construction
 
@@ -27,7 +27,7 @@ For symmetric nonnegative off-diagonal weights, its quadratic form also satisfie
 u^TR_su=-\frac12\sum_{i\ne j}(R_s)_{ij}(u_i-u_j)^2\leq0.
 ```
 
-This is a property of that constant-coefficient matrix. It does not by itself prove positivity, stability, or convergence of every nonlinear variable-coefficient extension. The historical function name contains `reflecting`; the implemented diagonal correction defines the discrete closed boundary. A correspondence to a particular continuous reflected process requires further analysis.
+This gives energy dissipation for the constant-coefficient matrix. Positivity, stability, and convergence for the nonlinear variable-coefficient system remain open analytical questions. The function named `reflecting` implements a discrete closed boundary by diagonal correction; relating it to a continuous reflected process is a further modeling step.
 
 ### Variable coefficients inside a flux
 
@@ -47,7 +47,7 @@ The two-dimensional implementation applies this construction along each row and 
 O(n_x^2n_y+n_xn_y^2),
 ```
 
-per transported field, with factor storage of order `n_x^2 + n_y^2`. This describes the current dense directional construction, not an FFT-accelerated implementation. Energy dissipation with spatially varying coefficients needs its own proof; the pseudoinverse factorization guarantees the conservation identities above without establishing every stronger property.
+per transported field, with factor storage of order `n_x^2 + n_y^2`. The current implementation uses dense directional products. The pseudoinverse factorization preserves constants and conserves the closed-domain sum; energy dissipation for spatially varying coefficients remains to be analyzed.
 
 ## 2. Nonlinear storage and BDF integration
 
@@ -58,7 +58,7 @@ J_M(\mathbf m)\dot{\mathbf m}=F(\mathbf m;\theta),
 \qquad J_M=\frac{\partial\mathbf M}{\partial\mathbf m}.
 ```
 
-The implementation evaluates the small storage blocks at each cell and solves for density derivatives explicitly before calling the time integrator. It therefore uses an ODE interface, rather than a general-purpose differential-algebraic solver. Singular or ill-conditioned storage blocks would be a separate failure mode.
+The implementation evaluates the small storage blocks at each cell and solves for density derivatives before passing them to an ODE time integrator. This reduction depends on invertible, sufficiently well-conditioned local storage blocks.
 
 Log densities make the working state positive:
 
@@ -67,13 +67,13 @@ y=\log\mathbf m,\qquad
 \dot y=\mathrm{diag}(\mathbf m)^{-1}J_M(\mathbf m)^{-1}F(\mathbf m;\theta).
 ```
 
-The code includes finite-range clipping when evaluating trial states and converts seconds to days in the right-hand side. That numerical protection is not a proof that the continuous system preserves positivity under all admissible parameters.
+The code clips trial log states to a finite numerical range, reconstructs positive densities by exponentiation, and converts seconds to days in the right-hand side. Continuous-system positivity over the full parameter domain remains a separate analytical question.
 
-Fast fracture transport and slow storage/exchange create stiffness. The base solver uses SciPy's implicit BDF integrator with relative tolerance `3e-5` and absolute tolerance `1e-7`; the maximum time step depends on the experiment. BDF adapts its numerical order between 1 and 5. Those are integration orders, not time-fractional derivatives. [SciPy BDF documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.BDF.html).
+Fast fracture transport and slow storage/exchange create stiffness. The paper specifies SciPy's implicit BDF integrator with relative tolerance `3e-5`, absolute tolerance `1e-7`, and maximum step **2 days**. The saved Figure 2 reconstruction used a **5-day** maximum; the reproduction command exposes both settings, with 2 days as its default. The supplementary strict archived predictions used a **20-day** maximum. These execution settings are recorded separately. BDF adapts its numerical order between 1 and 5. Those are integration orders, not time-fractional derivatives. [SciPy BDF documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.BDF.html).
 
-The baseline call supplies no sparse Jacobian structure. A dense Jacobian has quadratic storage and its direct factorization has cubic worst-case cost in the number of states. Actual run time also depends on time steps, nonlinear iterations, and repeated evaluations. Sparse derivatives, matrix-free methods, and fast nonlocal products are directions for reducing these costs.
+The current BDF call uses a dense Jacobian approximation, with quadratic storage and cubic worst-case direct-factorization cost in the number of states. Actual run time also depends on time steps, nonlinear iterations, and repeated evaluations. Sparse derivatives, matrix-free methods, and fast nonlocal products are directions for reducing these costs.
 
-## 3. Parameter estimation and comparison protocols
+## 3. Paper calibration: common fracture properties and fitted orders
 
 For a selected parameter vector, the production residual is minimized subject to bounds:
 
@@ -83,20 +83,28 @@ For a selected parameter vector, the production residual is minimized subject to
 \bigl(q(t_r;\theta)-q_r^{obs}\bigr)^2.
 ```
 
-Positive parameters such as NF permeability, NF porosity, and the well-index multiplier are often fitted in base-10 logarithms. Reduced relaxation fits instead use log-rate residuals. The residual definition is part of the experiment and changes the meaning of the objective and information criteria.
+The paper fits the 17 production observations through day 800 with a linear-rate residual. NF permeability, NF porosity, and the well-index multiplier use base-10 logarithmic coordinates to enforce positivity over their bounds. Preliminary parameter screening uses a 4 × 3 grid; the reported history curves use 10 × 6.
+
+The integer model first calibrates NF permeability, NF porosity, and well index. Its permeability and porosity are shared by both fractional models. Each fractional model then estimates three spatial orders and its own well-index multiplier, initialized from the integer value. The manuscript specifies five order starting points and SciPy's bounded trust-region reflective (`trf`) least-squares method. The two fractional models therefore retain the same base fracture properties while allowing different orders and well connections.
+
+Table 2 records the resulting parameter sets. [Paper reproduction](../experiments/reproduce_paper.py) evaluates the path from those parameters to Figure 2. The reported calibration is a bounded multistart search over local least-squares solutions. Its parameter estimates are archived; reproduction in this checkout covers their forward solutions. [SciPy least_squares documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html).
+
+## 4. Additional studies: controlled parameter searches
+
+The following protocols answer questions beyond the paper history match. Positive physical parameters continue to use log coordinates where stated. Reduced relaxation fits instead use log-rate residuals, changing the objective and associated information criteria.
 
 | Computation | Implemented strategy | Interpretation |
 |---|---|---|
-| Historical optimized spatial solver | Bounded nonlinear least squares; common parameters fitted on a coarse grid, followed by fine-grid multistart order fitting with optional well-index refitting | Conditional local optima; coarse/fine and well-index permissions must be stated |
-| Corrected-formula strict comparison | Adaptive Nelder–Mead with a bounds penalty for common parameters, followed by a discrete/refined search over spatial orders | Budget-limited conditional search; not a TRF result or a global optimum |
+| Well-index control using the supplied spatial solver | Bounded least squares with integer well-index refitting on the fine grid | Measures the contribution of well calibration within that control |
+| Corrected-formula strict comparison | Adaptive Nelder–Mead with a bounds penalty for common parameters, followed by a discrete/refined search over spatial orders | Best evaluated candidate within the recorded budget and conditional search space |
 | Reduced time-memory models | Bounded multistart least squares on log-rate residuals | Comparison of low-dimensional relaxation families |
 | NF profiles and staged time study | Frozen common parameters and enumerated order candidates | Mechanism increments conditional on the fixed baseline |
 
-The least-squares branches use SciPy's trust-region reflective (`trf`) method. It seeks a local bounded least-squares solution; several starts do not establish global optimality. [SciPy least_squares documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html).
+The supplemental least-squares branches use SciPy's trust-region reflective (`trf`) method. Multiple starting points explore distinct local solutions within the specified bounds.
 
-The strict common-parameter runs exhausted their stated evaluation budgets. Reports therefore retain the best evaluated candidate and the termination status. A fitted value can also be weakly identified even when the optimizer terminates successfully. Improving the optimizer cannot create observation directions that the data do not contain.
+The strict common-parameter runs reached their evaluation budgets; the records retain the best candidate and termination status. Parameter identifiability depends on the sensitivity of the observed response to distinct parameter changes. Nearly aligned response directions allow multiple parameter combinations to fit similarly, even with successful optimization.
 
-## 4. Caputo memory and L1 time stepping
+## 5. Additional studies: Caputo memory and L1 time stepping
 
 The scalar memory branch solves:
 
@@ -116,13 +124,13 @@ b_j=(j+1)^{1-\alpha}-j^{1-\alpha},
 \sum_{j=0}^{n-1}b_j(a_{n-j}-a_{n-j-1}).
 ```
 
-At order 1, the implementation takes the backward-Euler integer limit explicitly. Initial weak singularities can affect observed convergence, so numerical step comparisons accompany the nested-limit tests. The L1 construction belongs to established fractional time discretization; see [Lin and Xu (2007)](https://doi.org/10.1016/j.jcp.2007.02.001). Their analysis of a specified diffusion problem does not provide a theorem for this nonlinear reservoir system.
+At order 1, the implementation takes the backward-Euler integer limit explicitly. Initial weak singularities can affect observed convergence, so numerical step comparisons accompany the nested-limit tests. The L1 construction follows established fractional time discretization; [Lin and Xu (2007)](https://doi.org/10.1016/j.jcp.2007.02.001) analyze it for a specified diffusion problem. The nonlinear reservoir extension is assessed here through numerical step comparisons and conservation checks.
 
 For full-PDE dynamic sorption, each trial pressure determines the new adsorbed state algebraically from the L1 history. This eliminates adsorption populations from the nonlinear unknown vector at the current step, leaving four density fields. The total-inventory balance uses ordinary time increments. A nonlinear implicit solve is performed at every fixed step, with mass and scaled-residual checks. This memory solver is a separate time-stepping path from the base BDF solver.
 
 Direct history summation costs `O(N_t^2)` operations and `O(N_t)` storage per scalar history. For memory in every spatial cell, these costs also scale with the number of cells and populations. Sum-of-exponentials or other fast-history methods are future implementation options.
 
-## 5. Finite interaction lengths and local refinement
+## 6. Additional studies: finite interaction lengths and local refinement
 
 The finite-range prototype truncates and exponentially tempers the existing off-diagonal directional weights, then rebuilds the diagonal. Symmetry, constant preservation, and closed-domain conservation are retained for that discrete construction. The NF-only wrapper can insert it into the four-continuum forward solver.
 
@@ -132,9 +140,9 @@ A separate **linear graph-transport prototype** studies spatial observations and
 A_c=P^TA_fP,\qquad M_c=P^TM_fP.
 ```
 
-Cells near fracture channels, sensors, and source/sink locations can retain their fine resolution, while others are aggregated. The projected linear system uses implicit Euler and sparse factorization. It is not an adaptive unstructured-grid implementation of the complete nonlinear four-continuum PDE. A global piecewise-constant projection can conserve mass yet fail to represent channel gradients; the experiments retain that unfavorable result.
+Cells near fracture channels, sensors, and source/sink locations retain their fine resolution, while others are aggregated. The projected linear system uses implicit Euler and sparse factorization. The global piecewise-constant projection conserves mass but represents channel gradients poorly in the experiments; local retention improves those responses. Extending this linear prototype to adaptive unstructured grids for the full nonlinear four-continuum PDE remains future work.
 
-## 6. Existing and proposed identifiability diagnostics
+## 7. Additional studies: identifiability diagnostics
 
 Existing code computes central-difference sensitivities of training log production to the three log common parameters and examines their singular values. Profiles, reduced-model block bootstrap, and synthetic positive/negative controls provide additional conditional diagnostics.
 
@@ -152,4 +160,4 @@ Under a local linear model with whitened errors, unconstrained nuisance perturba
 \mathcal I_{s\mid\eta}=J_s^T(I-P_\eta)J_s.
 ```
 
-Computing this conditional-order projection is an open experiment. It would measure the part of the order response that the common parameters cannot reproduce. Active bounds, nonlinear effects, and prior information require modified analysis; neither this local formula nor the existing SVD proves global identifiability.
+Computing this conditional-order projection is an open experiment. It would measure the order-response component orthogonal to common-parameter sensitivities. Both the proposed projection and the existing SVD describe local information. Global identifiability, active bounds, nonlinear effects, and prior information require further analysis.
