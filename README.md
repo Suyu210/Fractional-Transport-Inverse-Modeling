@@ -81,7 +81,7 @@ The case uses a **550 m × 145 m × 90 m** reservoir, initial pressure **20.34 M
 
 *Curves are redrawn from the saved Figure 2 reproduction using the rounded manuscript parameters. The table below retains the values reported in manuscript Table 3.*
 
-| Model | SSE | RMSE, $10^5\,\mathrm{m}^3/\mathrm{day}$ | $R^2$ | AIC |
+| Model | SSE | RMSE, $10^5~\mathrm{m}^3/\mathrm{day}$ | $R^2$ | AIC |
 |---|---:|---:|---:|---:|
 | Integer-order | 0.60601 | 0.18881 | 0.89839 | −50.67933 |
 | Diffusion-fractional | **0.30106** | **0.13308** | **0.94952** | **−56.57206** |
