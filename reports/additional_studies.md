@@ -14,7 +14,7 @@ This control uses the earlier positive-exponent Knudsen closure. Its absolute er
 
 ## 2. Spatial-order response under a fixed-parameter protocol
 
-This additional experiment uses a common 10 × 6 grid and a negative porosity exponent in the Knudsen closure, distinct from the manuscript Eq. (13). It fits three shared parameters in the integer model, freezes them, and searches three spatial orders in each fractional candidate. Seventeen observations through day 800 determine the fit; eight later observations are excluded from that run's fitting and order selection. Production RMSE is in units of 10⁵ m³/day.
+This additional experiment uses a common 10 × 6 grid and a negative porosity exponent in the Knudsen closure, distinct from the manuscript Eq. (13). It fits three shared parameters in the integer model, freezes them, and searches three spatial orders in each fractional candidate. Seventeen observations through day 800 determine the fit; eight later observations are excluded from that run's fitting and order selection. Production RMSE is in units of $10^5~\mathrm{m}^3/\mathrm{day}$.
 
 | Model | Counted parameters | Training RMSE | Training AICc | Later-period RMSE |
 |---|---:|---:|---:|---:|
@@ -48,7 +48,7 @@ The [reduced-model record](archive/fractional_value_validation_20260816/validati
 
 The complete model already contains several coupled storage and exchange processes. Adding Caputo kinetics to kerogen adsorption consequently asks a harder question: does memory help after those processes are explicitly represented? Ordinary total mass conservation is retained while the adsorption populations carry the memory.
 
-The [full-PDE comparison](archive/ke_time_memory_pde_20260816/ke_time_memory_pde_results.json) identifies integer kinetic controls with slightly smaller prediction errors than the tested Caputo case. A later [staged experiment](archive/time_fractional_staged_20260818/time_fractional_staged_results.json) fixes the spatial operators, shared parameters, and well index, then profiles one temporal order under two spatial conditions. **Both same-timescale profiles minimize training log SSE at α = 1** once the integer endpoint is included; AICc favors instantaneous equilibrium. A useful compressed description of decline is thus compatible with integer dynamics in a more explicit model.
+The [full-PDE comparison](archive/ke_time_memory_pde_20260816/ke_time_memory_pde_results.json) identifies integer kinetic controls with slightly smaller prediction errors than the tested Caputo case. A later [staged experiment](archive/time_fractional_staged_20260818/time_fractional_staged_results.json) fixes the spatial operators, shared parameters, and well index, then profiles one temporal order under two spatial conditions. **Both same-timescale profiles minimize training log SSE at $\alpha=1$** once the integer endpoint is included; AICc favors instantaneous equilibrium. A useful compressed description of decline is thus compatible with integer dynamics in a more explicit model.
 
 The measurement question remains useful. In synthetic pressure-step desorption, the main Caputo-truth selection rate is **95%**, with **4.17%** false selection under integer truth. The synthetic new-well/pressure design fails its discrimination criterion. Those outcomes suggest a specific measurement design to investigate, while showing that adding pressure observations alone does not guarantee useful separation.
 

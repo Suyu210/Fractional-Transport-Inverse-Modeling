@@ -18,15 +18,15 @@ All configurations use ordinary first-order time derivatives. Their common mathe
 
 The first stage estimates natural-fracture permeability, porosity, and the well-index factor under integer-order conditions. The fractional configurations inherit the fitted permeability and porosity, then estimate three spatial orders and their own well-index factor. The manuscript uses bounded trust-region reflective least squares with five order starting points.
 
-| Model | NF permeability, m² | NF porosity | Kerogen order | Matrix order | NF order | Well-index factor |
+| Model | NF permeability, $\mathrm{m}^2$ | NF porosity | Kerogen order | Matrix order | NF order | Well-index factor |
 |---|---:|---:|---:|---:|---:|---:|
-| Integer-order | 8.3872 × 10⁻¹⁸ | 0.041742 | 2.0000 | 2.0000 | 2.0000 | 2.3265 × 10⁻⁴ |
-| Diffusion-fractional | 8.3872 × 10⁻¹⁸ | 0.041742 | 1.5215 | 1.9645 | 1.9413 | 1.9526 × 10⁻⁴ |
-| Diffusion-and-pressure-fractional | 8.3872 × 10⁻¹⁸ | 0.041742 | 1.7749 | 1.9954 | 1.1667 | 1.9528 × 10⁻⁴ |
+| Integer-order | $8.3872\times10^{-18}$ | 0.041742 | 2.0000 | 2.0000 | 2.0000 | $2.3265\times10^{-4}$ |
+| Diffusion-fractional | $8.3872\times10^{-18}$ | 0.041742 | 1.5215 | 1.9645 | 1.9413 | $1.9526\times10^{-4}$ |
+| Diffusion-and-pressure-fractional | $8.3872\times10^{-18}$ | 0.041742 | 1.7749 | 1.9954 | 1.1667 | $1.9528\times10^{-4}$ |
 
 The shared NF properties anchor the matrix–fracture model. The two fractional configurations use different allocations of spatial order, while their fitted well-index factors are close. The reported fitting improvement therefore belongs to each calibrated configuration, including its spatial orders and well connection.
 
-The executable [paper configuration](../data/paper_parameters.json) retains these Table 2 estimates and the Figure 2 scenario constants. Table 1 rounds HF porosity to 4.492 × 10⁻⁵; the saved figure calculation retains 4.492288401253919 × 10⁻⁵.
+The executable [paper configuration](../data/paper_parameters.json) retains these Table 2 estimates and the Figure 2 scenario constants. Table 1 rounds HF porosity to $4.492\times10^{-5}$; the saved figure calculation retains $4.492288401253919\times10^{-5}$.
 
 ## 3. Production response — manuscript Figure 2 and Table 3
 
@@ -36,7 +36,7 @@ The paper evaluates the first 800 days of the Barnett production history. The co
 
 The left panel redraws the saved Figure 2 forward calculation from rounded Table 2 parameters. The right panel and table below use the manuscript's reported Table 3 values.
 
-| Model | SSE | RMSE, 10⁵ m³/day | R² | AIC |
+| Model | SSE | RMSE, $10^5~\mathrm{m}^3/\mathrm{day}$ | $R^2$ | AIC |
 |---|---:|---:|---:|---:|
 | Integer-order | 0.60601 | 0.18881 | 0.89839 | −50.67933 |
 | Diffusion-fractional | **0.30106** | **0.13308** | **0.94952** | **−56.57206** |
@@ -44,7 +44,7 @@ The left panel redraws the saved Figure 2 forward calculation from rounded Table
 
 Source: manuscript Table 3; [machine-readable values](tables/paper_metrics.csv). The paper computes AIC as $N\log(\mathrm{SSE}/N)+2K$, with $K=3$ for the integer model and $K=6$ for each fractional model.
 
-The diffusion-fractional result lowers reported SSE by **50.32%** and RMSE by **29.52%**. R² increases from **0.89839 to 0.94952**, and AIC decreases by approximately **5.89**. These are improvements in the manuscript's calibrated production-history comparison.
+The diffusion-fractional result lowers reported SSE by **50.32%** and RMSE by **29.52%**. $R^2$ increases from **0.89839 to 0.94952**, and AIC decreases by approximately **5.89**. These are improvements in the manuscript's calibrated production-history comparison.
 
 The two fractional configurations achieve essentially identical aggregate metrics. The study therefore obtains the observed fitting performance with nonlocal matrix diffusion and natural-fracture pressure transport; additionally fractionalizing matrix pressure transport brings no visible further improvement in this case. This comparison gives a focused choice of where to place the spatially nonlocal terms.
 
@@ -59,7 +59,7 @@ Two numerical records serve different purposes:
 
 The saved [curves](archive/historical_figure2/figure2_reproduced_curves.csv), [predictions](archive/historical_figure2/figure2_predictions_at_observations.csv), and [calculation record](archive/historical_figure2/figure2_reproduction_metrics.json) retain the source of the overview figure. The archive directory keeps its historical name.
 
-The manuscript states a maximum BDF step of **2 days**; the stored Figure 2 reconstruction used **5 days**, with the same relative and absolute tolerances of 3 × 10⁻⁵ and 1 × 10⁻⁷. The reproduction command supports both settings explicitly:
+The manuscript states a maximum BDF step of **2 days**; the stored Figure 2 reconstruction used **5 days**, with the same relative and absolute tolerances of $3\times10^{-5}$ and $1\times10^{-7}$. The reproduction command supports both settings explicitly:
 
 ```sh
 python experiments/render_paper_results.py

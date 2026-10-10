@@ -24,7 +24,7 @@ The forward reproduction uses saved, rounded parameters. It does not repeat the 
 | Diffusion-fractional | 0.13308 | 0.133079290352 | 0.133075715177 |
 | Diffusion-and-pressure-fractional | 0.13308 | 0.133078024478 | 0.133073838501 |
 
-All rates and RMSE values use 10⁵ m³/day. The difference between the two fresh runs measures the change in the maximum BDF step. The paper's 29.52% history-match improvement continues to refer to its reported comparison, as shown in [manuscript results](README.md).
+All rates and RMSE values use $10^5~\mathrm{m}^3/\mathrm{day}$. The difference between the two fresh runs measures the change in the maximum BDF step. The paper's 29.52% history-match improvement continues to refer to its reported comparison, as shown in [manuscript results](README.md).
 
 ```sh
 python -m pytest -q
@@ -46,9 +46,9 @@ These checks refer to the separate configurations in [additional studies](additi
 | Spatial-scale stability study | **Decisions reproduced** | New synthetic inversions and controls, about 33.15 seconds. Its Barnett section reads the earlier grid table. |
 | Strict metric reconstruction | Passed | RMSE, MAE, and SSE reconstructed from saved predictions; [table](tables/strict_metrics_recomputed.csv). |
 | Figures | 27 repository images and three scale-study rerun images inspected across the checks | Includes the paper overview, spatial differences, rolling memory windows, and synthetic parameter recovery. |
-| Documentation | Relative file links, chapter links, and static mathematical syntax checked | Live GitHub rendering has not been tested. |
+| Documentation | Relative file links, chapter links, and static mathematical syntax checked | Checks performed on the local Markdown files at the recorded verification date. |
 
-The coupled smoke solve has maximum scaled residual 5.35 × 10⁻⁷ and relative mass-balance residual 4.15 × 10⁻¹⁴. The scale study reproduces the measured parameter-recovery limits alongside the local-refinement resource result. These checks test the stated trajectories and algorithms.
+The coupled smoke solve has maximum scaled residual $5.35\times10^{-7}$ and relative mass-balance residual $4.15\times10^{-14}$. The scale study reproduces the measured parameter-recovery limits alongside the local-refinement resource result. These checks test the stated trajectories and algorithms.
 
 ```sh
 python -m ftim.smoke

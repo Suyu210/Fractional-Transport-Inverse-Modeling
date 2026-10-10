@@ -12,9 +12,9 @@ The CSV preserves the existing digitization byte for byte. Its SHA-256 is `d2b03
 
 ## Model parameters
 
-[paper_parameters.json](paper_parameters.json) is the paper reproduction input. It contains the physical scenario, the positive one-third Knudsen porosity exponent from Eq. (13), the three rounded Table 2 parameter sets, the Table 3 metrics, and the archived Figure 2 reproduction metrics. NF permeability is **8.3872 × 10⁻¹⁸ m²** and NF porosity is **0.041742** in all three paper models; their spatial orders and well-index multipliers differ. The complete paper metric table appears in [the paper report](../reports/README.md).
+[paper_parameters.json](paper_parameters.json) is the paper reproduction input. It contains the physical scenario, the positive one-third Knudsen porosity exponent from Eq. (13), the three rounded Table 2 parameter sets, the Table 3 metrics, and the archived Figure 2 reproduction metrics. NF permeability is **$8.3872\times10^{-18}~\mathrm{m}^2$** and NF porosity is **0.041742** in all three paper models; their spatial orders and well-index multipliers differ. The complete paper metric table appears in [the paper report](../reports/README.md).
 
-The physical inputs retain the precision used by the figure-generation calculation. For example, HF porosity is stored as `4.492288401253919e-5`, displayed as `4.492e-5` in the manuscript's physical-parameter table. All scenario inputs are explicit rather than inferred from the solver's default parameter object.
+The physical inputs retain the precision used by the figure-generation calculation. For example, HF porosity is stored as $4.492288401253919\times10^{-5}$, displayed as $4.492\times10^{-5}$ in the manuscript's physical-parameter table. All scenario inputs are explicit rather than inferred from the solver's default parameter object.
 
 The solver settings distinguish the manuscript's **2-day** maximum BDF step from the archived Figure 2 reconstruction's **5-day** maximum. [reproduce_paper.py](../experiments/reproduce_paper.py) defaults to the former and can replay the latter. The paper's Table 3 values retain their reported precision; metrics computed from rounded Table 2 parameters are recorded separately.
 

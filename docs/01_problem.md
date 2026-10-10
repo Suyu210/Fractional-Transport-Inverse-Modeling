@@ -6,7 +6,7 @@ The paper *Nonlocal Transport in Shale Gas Reservoirs: A Riesz Fractional Quadru
 
 ## Four coupled inventories
 
-The four continua represent kerogen (`ke`), inorganic matrix (`ma`), natural fractures (`nf`), and hydraulic fractures (`hf`). They are coupled state fields that may coexist at one computational location. The dominant supply path is `ke → ma → nf → hf → well`.
+The four continua represent kerogen ($\mathrm{ke}$), inorganic matrix ($\mathrm{ma}$), natural fractures ($\mathrm{nf}$), and hydraulic fractures ($\mathrm{hf}$). They are coupled state fields that may coexist at one computational location. The dominant supply path is $\mathrm{ke}\to\mathrm{ma}\to\mathrm{nf}\to\mathrm{hf}\to\mathrm{well}$.
 
 Kerogen stores both free and adsorbed gas. Kerogen and inorganic matrix support density diffusion and pressure-driven flow; natural and hydraulic fractures provide faster pressure communication and the well connection. Exchange terms appear with opposite signs in the two connected inventory equations. This makes total conservation an organizing principle for the model and its discretization.
 
@@ -24,7 +24,7 @@ HF transport, surface diffusion, and the time derivative remain integer-order in
 
 The Barnett case uses a 550 m × 145 m domain with 90 m thickness, a closed outer boundary, and a central HF well at constant pressure. A 10 × 6 grid carries 240 density states. The model integrates this state and maps well extraction to a production rate.
 
-The paper compares the three configurations with **17 approximately digitized production observations through day 800**. Its Table 3 reports RMSE values of **0.18881**, **0.13308**, and **0.13308** in units of 10⁵ m³/day. The diffusion-fractional fit reduces RMSE by **29.52%** relative to the paper's integer fit. Extending fractional transport to matrix pressure gives almost the same curve and metrics in this case.
+The paper compares the three configurations with **17 approximately digitized production observations through day 800**. Its Table 3 reports RMSE values of **0.18881**, **0.13308**, and **0.13308** in units of $10^5~\mathrm{m}^3/\mathrm{day}$. The diffusion-fractional fit reduces RMSE by **29.52%** relative to the paper's integer fit. Extending fractional transport to matrix pressure gives almost the same curve and metrics in this case.
 
 These are historical-fit results under the paper's calibration: NF permeability and porosity are shared, while each fractional model re-estimates its spatial orders and well index. A fitted order summarizes the response within that model; identifying it as a physical material property requires additional observations. The [paper results](../reports/README.md) and [evaluation design](04_evaluation.md) give the parameter permissions and metric definitions.
 

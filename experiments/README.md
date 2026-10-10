@@ -25,7 +25,7 @@ To replay the archived Figure 2 reconstruction with its recorded **5-day** maxim
 python experiments/reproduce_paper.py --max-step 5
 ```
 
-This writes to `outputs/paper_reproduction/max_step_5d/` and checks the full curves against [the archived Figure 2 curves](../reports/archive/historical_figure2/figure2_reproduced_curves.csv), with absolute tolerance `1e-8` and relative tolerance `1e-7`. These tolerances measure numerical replay agreement. The default 2-day calculation records its difference from that archive as a time-integration comparison. The `archive_replay_passed` result applies to the 5-day run.
+This writes to `outputs/paper_reproduction/max_step_5d/` and checks the full curves against [the archived Figure 2 curves](../reports/archive/historical_figure2/figure2_reproduced_curves.csv), with absolute tolerance $10^{-8}$ and relative tolerance $10^{-7}$. These tolerances measure numerical replay agreement. The default 2-day calculation records its difference from that archive as a time-integration comparison. The `archive_replay_passed` result applies to the 5-day run.
 
 The [paper results](../reports/README.md) give the Table 3 history-match metrics and describe the manuscript's bounded TRF multistart calibration. The commands above reproduce the parameter-to-curve calculation; they do not rerun that full optimization.
 

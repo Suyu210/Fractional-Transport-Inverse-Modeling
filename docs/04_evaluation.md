@@ -6,7 +6,7 @@ The paper evaluates three spatial transport configurations through one Barnett p
 
 The paper uses the 17 approximately digitized production observations through day 800, a 10 × 6 grid, closed outer boundaries, and constant well pressure. Its Eq. (13) uses the positive one-third porosity power in the Knudsen coefficient. Bounded trust-region reflective least squares first estimates NF permeability, NF porosity, and well index in the integer model. Each fractional model retains the NF permeability and porosity, and estimates three spatial orders together with its own well index, using five order starting points.
 
-| Paper model | SSE | RMSE (10⁵ m³/day) | R² | AIC |
+| Paper model | SSE | RMSE ($10^5~\mathrm{m}^3/\mathrm{day}$) | $R^2$ | AIC |
 |---|---:|---:|---:|---:|
 | Integer-order | 0.60601 | 0.18881 | 0.89839 | −50.67933 |
 | Diffusion-fractional | 0.30106 | 0.13308 | 0.94952 | −56.57206 |
@@ -35,7 +35,7 @@ The first measures a mechanism's increment conditional on the fixed baseline and
 
 ## 3. Metrics and parameter accounting
 
-For observation residuals `e_r`, use:
+For observation residuals $e_r$, use:
 
 ```math
 \mathrm{SSE}=\sum_{r=1}^{N}e_r^2,
@@ -43,9 +43,9 @@ For observation residuals `e_r`, use:
 \mathrm{RMSE}=\sqrt{\mathrm{SSE}/N}.
 ```
 
-Linear production RMSE is reported in units of `10^5 m^3/day`. Log-rate RMSE is dimensionless and emphasizes relative differences. Log residuals use positive rates or a stated numerical floor. Each result retains the residual scale used in its fitting objective.
+Linear production RMSE is reported in units of $10^5~\mathrm{m}^3/\mathrm{day}$. Log-rate RMSE is dimensionless and emphasizes relative differences. Log residuals use positive rates or a stated numerical floor. Each result retains the residual scale used in its fitting objective.
 
-The paper reports SSE, RMSE, R², and AIC. R² uses the observed mean as its reference. Table 3 follows the manuscript's AIC counting convention, `K=3` for the integer model and `K=6` for each fractional model:
+The paper reports SSE, RMSE, $R^2$, and AIC. $R^2$ uses the observed mean as its reference. Table 3 follows the manuscript's AIC counting convention, $K=3$ for the integer model and $K=6$ for each fractional model:
 
 ```math
 R^2=1-\frac{\mathrm{SSE}}{\sum_{r=1}^N(q_r^{obs}-\bar q^{obs})^2},
@@ -66,7 +66,7 @@ Additional studies also report AICc and BIC using their own stated parameter cou
 
 These criteria use the stated residual/likelihood convention and count the selected model parameters; the stored convention excludes a separate estimated noise-variance parameter. Serial dependence and digitization uncertainty qualify the independent Gaussian-error assumption. Comparisons use a common residual scale, since linear SSE and log SSE define different likelihood calculations.
 
-For 17 observations, the AICc correction is approximately 1.85 at `K=3` and 8.40 at `K=6`. These corrections apply to the supplemental comparisons; the paper's Table 3 reports AIC. Parameters inherited from an earlier fit still carry information estimated from the data, so the records distinguish active search dimensions from data-determined parameters. The dynamic-memory studies condition on common physical parameters and retain the inherited time scale in the memory-family count.
+For 17 observations, the AICc correction is approximately 1.85 at $K=3$ and 8.40 at $K=6$. These corrections apply to the supplemental comparisons; the paper's Table 3 reports AIC. Parameters inherited from an earlier fit still carry information estimated from the data, so the records distinguish active search dimensions from data-determined parameters. The dynamic-memory studies condition on common physical parameters and retain the inherited time scale in the memory-family count.
 
 Additional diagnostics include curve differences, cumulative mass error, scaled nonlinear residuals, parameter profiles, singular values, selection frequency, false-positive frequency, and computational cost. Bootstrap sign consistency is assessed alongside effect size and numerical error, since a consistent difference can still be very small.
 
@@ -107,7 +107,7 @@ The synthetic joint new-well/pressure design did not reliably distinguish Caputo
 
 ## 6. Additional sensitivity and uncertainty studies
 
-Existing common-parameter sensitivity uses central differences of training log production with respect to the base-10 logarithms of NF permeability, NF porosity, and well index. The archived singular values are approximately `4.4891`, `3.1847`, and `0.05773`, with condition number `77.76`. The matrix has full algebraic rank and a comparatively weak third direction. It describes local parameter sensitivity at the fitted point; noise-scaled recovery and global identifiability remain further questions.
+Existing common-parameter sensitivity uses central differences of training log production with respect to the base-10 logarithms of NF permeability, NF porosity, and well index. The archived singular values are approximately 4.4891, 3.1847, and 0.05773, with condition number 77.76. The matrix has full algebraic rank and a comparatively weak third direction. It describes local parameter sensitivity at the fitted point; noise-scaled recovery and global identifiability remain further questions.
 
 Reduced-memory uncertainty includes fixed-order profiles and a circular time-block bootstrap. Staged full-PDE evaluation also includes paired resampling of the eight late residuals. These schemes describe uncertainty within one development sequence under their respective resampling assumptions. Reservoir-to-reservoir variation and confirmation on independent measurements require additional data.
 

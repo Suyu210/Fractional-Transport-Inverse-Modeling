@@ -22,7 +22,7 @@ Let the reservoir region be a rectangle with a prescribed thickness. At each pos
 \qquad p_i=ZRTm_i.
 ```
 
-Here `Z` is the gas compressibility factor, `R` the gas constant, and `T` temperature. Let the inventory per bulk volume in continuum `i` be denoted by `M_i`. It need not depend only on that continuum's density. The implementation uses the following structure, with pressure-dependent porosities, kerogen fractions `epsilon_ke` and `epsilon_sd`, and equilibrium adsorbed molar density `a_eq`:
+Here $Z$ is the gas compressibility factor, $R$ the gas constant, and $T$ temperature. Let the inventory per bulk volume in continuum $i$ be denoted by $M_i$. It need not depend only on that continuum's density. The implementation uses the following structure, with pressure-dependent porosities, kerogen fractions $\epsilon_{ke}$ and $\epsilon_{sd}$, and equilibrium adsorbed molar density $a_{eq}$:
 
 ```math
 \begin{aligned}
@@ -35,9 +35,9 @@ M_{nf}&=\phi_{nf}m_{nf},\qquad M_{hf}=\phi_{hf}m_{hf}.
 \end{aligned}
 ```
 
-`p_L` and `a_max` are the Langmuir pressure and maximum adsorbed density. The cross-dependence of the porosities produces off-diagonal entries in the storage Jacobian.
+$p_L$ and $a_{max}$ are the Langmuir pressure and maximum adsorbed density. The cross-dependence of the porosities produces off-diagonal entries in the storage Jacobian.
 
-Write within-continuum transport as `T_i`, exchange from one continuum to another as `T_i,j`, a possible matrix-boundary supply as `b_ma`, and the distributed well sink as `q_w`:
+Write within-continuum transport as $\mathcal T_i$, exchange from one continuum to another as $T_{i,j}$, a possible matrix-boundary supply as $b_{ma}$, and the distributed well sink as $q_w$:
 
 ```math
 \begin{aligned}
@@ -48,7 +48,7 @@ Write within-continuum transport as `T_i`, exchange from one continuum to anothe
 \end{aligned}
 ```
 
-Every internal exchange occurs once with each sign. Equivalently, exchange has the form `E T`, where `E` is the incidence matrix of the continuum connection graph and its columns sum to zero. With closed outer boundaries and boundary supply disabled:
+Every internal exchange occurs once with each sign. Equivalently, exchange has the form $E T$, where $E$ is the incidence matrix of the continuum connection graph and its columns sum to zero. With closed outer boundaries and boundary supply disabled:
 
 ```math
 \frac{d}{dt}\int_\Omega\sum_i M_i\,dV
@@ -75,7 +75,7 @@ For a noninteger order, the whole-space operator can be expressed using a princi
 \qquad 1\lt s\lt2.
 ```
 
-`C_s` is the normalization corresponding to Fourier symbol `|xi|^s`. In Fourier space, the decay rate is:
+$C_s$ is the normalization corresponding to Fourier symbol $\lvert\xi\rvert^s$. In Fourier space, the decay rate is:
 
 ```math
 \partial_t\widehat u(\xi,t)=-\rho_s(\xi)\widehat u(\xi,t),
@@ -89,7 +89,7 @@ L_{ref}=\sqrt{L_xL_y},\qquad D_s=D_2L_{ref}^{s-2},
 \qquad [D_s]=\mathrm{length}^{s}/\mathrm{time}.
 ```
 
-For a nonzero, fixed Fourier mode, define the dimensionless wave number `kappa`. Then a local perturbation gives:
+For a nonzero, fixed Fourier mode, define the dimensionless wave number $\kappa$. Then a local perturbation gives:
 
 ```math
 \kappa=L_{ref}|\xi|,
@@ -99,9 +99,21 @@ For a nonzero, fixed Fourier mode, define the dimensionless wave number `kappa`.
 \approx\frac{\delta D_2}{D_2}+\log(\kappa)\,\delta s.
 ```
 
-Changing `D_2` rescales the decay spectrum; changing `s` changes relative decay across scales. A narrow range of observable scales can make those effects difficult to separate. This simplified linear calculation isolates the spectral effect of spatial order. Identifiability in the nonlinear reservoir system remains a separate research question.
+Changing $D_2$ rescales the decay spectrum; changing $s$ changes relative decay across scales. A narrow range of observable scales can make those effects difficult to separate. This simplified linear calculation isolates the spectral effect of spatial order. Identifiability in the nonlinear reservoir system remains a separate research question.
 
-The implemented two-dimensional operator sums one-dimensional operators along the coordinate axes. On the whole space its constant-coefficient transport generator has symbol `-(|xi_x|^s + |xi_y|^s)`, which generally differs from the rotationally invariant generator symbol `-(xi_x^2 + xi_y^2)^(s/2)`. Finite-domain fractional operators also require explicit boundary definitions; [Lischke et al., *What Is the Fractional Laplacian?*](https://arxiv.org/abs/1801.09767) discuss why different definitions have different boundary behavior.
+The implemented two-dimensional operator sums one-dimensional operators along the coordinate axes. On the whole space its constant-coefficient transport generator has symbol
+
+```math
+-\bigl(\lvert\xi_x\rvert^s+\lvert\xi_y\rvert^s\bigr).
+```
+
+This generally differs from the rotationally invariant generator symbol
+
+```math
+-\bigl(\xi_x^2+\xi_y^2\bigr)^{s/2}.
+```
+
+Finite-domain fractional operators also require explicit boundary definitions; [Lischke et al., *What Is the Fractional Laplacian?*](https://arxiv.org/abs/1801.09767) discuss why different definitions have different boundary behavior.
 
 The paper compares the following three spatial configurations; the supplemental constitutive audit uses the same operator choices with its own closure and calibration:
 
@@ -122,7 +134,7 @@ D_K^{paper}=\frac{16}{3}\phi^{1/3}
 \sqrt{\frac{k_0RT}{\pi M_g}},
 ```
 
-where `M_g` is gas molar mass, `phi` is the continuum porosity, and `k_0` is its initial permeability. The [paper solver](../src/ftim/paper_model.py) retains this positive exponent for reproduction of Table 2 and Figure 2. Its dimensional reference-length scaling is the one described above. A separate negative-exponent audit is documented in Section 4; it defines a different experimental branch.
+where $M_g$ is gas molar mass, $\phi$ is the continuum porosity, and $k_0$ is its initial permeability. The [paper solver](../src/ftim/paper_model.py) retains this positive exponent for reproduction of Table 2 and Figure 2. Its dimensional reference-length scaling is the one described above. A separate negative-exponent audit is documented in Section 4; it defines a different experimental branch.
 
 The output is a nonlinear observation of the state:
 
@@ -150,7 +162,7 @@ D_{K,pore}=\frac{2r}{3}\sqrt{\frac{8RT}{\pi M_g}},
 \qquad \tau=\phi^{-1/3}.
 ```
 
-Under these assumptions the negative exponent follows algebraically, with audited/paper diffusivity ratio `phi^(-2/3)`. The corresponding [supplementary solver](../src/ftim/baseline.py) and fixed-common-parameter studies retain that convention. The exact correspondence between these tortuosity and effective-diffusivity definitions and the original constitutive sources remains unresolved. The two formula versions therefore have separate parameter sets, curves, and result tables.
+Under these assumptions the negative exponent follows algebraically, with audited/paper diffusivity ratio $\phi^{-2/3}$. The corresponding [supplementary solver](../src/ftim/baseline.py) and fixed-common-parameter studies retain that convention. The exact correspondence between these tortuosity and effective-diffusivity definitions and the original constitutive sources remains unresolved. The two formula versions therefore have separate parameter sets, curves, and result tables.
 
 ## 5. Additional studies: temporal memory and spatial interaction length
 
@@ -166,7 +178,7 @@ The paper retains an ordinary first time derivative. The separate reduced time-m
 
 Total inventory still obeys ordinary mass conservation. An order of 1 gives integer sorption kinetics; multiple integer populations provide a stronger baseline than a single relaxation time. The temporal order controls adsorption relaxation, while the spatial orders control within-continuum transport.
 
-Hidden integer dynamics can also create memory. For a linearized system with retained state `x` and hidden state `z`, eliminating `z` yields:
+Hidden integer dynamics can also create memory. For a linearized system with retained state $x$ and hidden state $z$, eliminating $z$ yields:
 
 ```math
 \begin{aligned}
@@ -185,6 +197,6 @@ w_{ij}^{finite}=w_{ij}^{Riesz}
 \mathbf1_{d_{ij}\leq\ell}\exp(-d_{ij}/\ell_t).
 ```
 
-Here `ell` is a cutoff length and `ell_t` a tempering length, both distinct from grid spacing and `L_ref`. The construction modifies the project's coordinate-separable discrete operator. Its relation to a rotationally invariant continuous kernel remains an open discretization question. Exponential tempering has a separate mathematical literature, including [Zhang, Deng, and Karniadakis (2018)](https://doi.org/10.1137/17M1151791); connecting that continuous theory to this discrete scheme requires further analysis.
+Here $\ell$ is a cutoff length and $\ell_t$ a tempering length, both distinct from grid spacing and $L_{ref}$. The construction modifies the project's coordinate-separable discrete operator. Its relation to a rotationally invariant continuous kernel remains an open discretization question. Exponential tempering has a separate mathematical literature, including [Zhang, Deng, and Karniadakis (2018)](https://doi.org/10.1137/17M1151791); connecting that continuous theory to this discrete scheme requires further analysis.
 
 The [model-component reference](model_components.md) expands the constitutive closures, exchange terms, and well coupling. See [methods](03_methods.md) for the discrete construction and [evaluation](04_evaluation.md) for what is actually tested.
