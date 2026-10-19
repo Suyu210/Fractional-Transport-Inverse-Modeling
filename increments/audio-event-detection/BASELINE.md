@@ -1,6 +1,6 @@
-# Audio baseline 0.1.0
+# Audio baseline 0.1.1
 
-Research baseline dated 19 October 2026; experiment completed on 12 October 2026. Release tag: `audio-memory-v0.1.0`.
+Research baseline dated 19 October 2026; experiment completed on 12 October 2026. Release tag: `audio-memory-v0.1.1`.
 
 ## Contract
 

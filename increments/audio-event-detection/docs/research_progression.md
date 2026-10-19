@@ -58,7 +58,7 @@ The research opportunity lies in finite-sample learning: a structured family may
 
 The next experiment will hold the frontend, readout, state precision, persistent-state bytes, and data splits fixed. Fractional, free, uniform, and single-scale memories will be compared with a generic smooth-spectrum prior. Varying the number of training recordings will test when the constraint is most valuable. Controlled sequences with known event boundaries will measure the balance between persistence and delayed turn-off.
 
-**Current boundary:** version 0.1.0 implements and preserves the history-availability experiment and its diagnostics. Fixed-capacity fractional-memory models, measured CPU latency, and exact event-boundary experiments belong to the next increment.
+**Current boundary:** version 0.1.1 implements and preserves the history-availability experiment and its diagnostics. Fixed-capacity fractional-memory models, measured CPU latency, and exact event-boundary experiments belong to the next increment.
 
 ## Evidence carried forward
 

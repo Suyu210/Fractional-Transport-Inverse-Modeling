@@ -2,7 +2,7 @@
 
 **Thirty seconds of acoustic history reduces recording-averaged prediction error by 10.24% relative to the current second alone, and by 2.83% relative to five seconds of history.** This first experiment identifies useful long-context information in real environmental audio. It gives the next algorithmic question a concrete target: retain that information with a fixed number of recurrent states.
 
-This is the independently versioned **audio event detection increment** of [Fractional Transport Inverse Modeling](../../README.md). Version **0.1.0** establishes the causal audio pipeline, the history-availability baseline, and its mechanism analysis. The fractional-kernel comparison is the next experiment. The transport model, its inverse problem, and its numerical results remain the repository's original baseline.
+This is the independently versioned **audio event detection increment** of [Fractional Transport Inverse Modeling](../../README.md). Version **0.1.1** establishes the causal audio pipeline, the history-availability baseline, and its mechanism analysis. The fractional-kernel comparison is the next experiment. The transport model, its inverse problem, and its numerical results remain the repository's original baseline.
 
 [Results and interpretation](reports/first_pilot.md) · [Research progression](docs/research_progression.md) · [Mathematical analysis](docs/mathematical_scope.md) · [Baseline contract](BASELINE.md)
 
