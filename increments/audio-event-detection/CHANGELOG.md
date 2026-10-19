@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.1 — Mathematical typesetting
+## 0.1.1 — English documentation and mathematical typesetting
+
+- Revised all research documentation in English while preserving its structure, mathematical arguments and experimental results.
 
 - Separated inline mathematics from adjacent Chinese punctuation so GitHub renders every intended formula.
 - Preserved the model, data, metrics and numerical results of 0.1.0.

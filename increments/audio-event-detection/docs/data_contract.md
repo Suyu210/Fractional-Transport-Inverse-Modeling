@@ -1,31 +1,31 @@
-# 数据与因果性约定
+# Data and causality contract
 
-## 来源与使用
+## Sources and use
 
-数据：MAESTRO Real 开发集，Zenodo 记录 [7244360](https://zenodo.org/records/7244360)。这是环境声音事件数据。许可为原作者的实验与非商业许可；原文保存在本地数据目录。下载文件必须通过官方 MD5，ZIP 必须通过 CRC 检查；特征另记录每个 WAV 的 SHA256。
+The study uses the MAESTRO Real development set of environmental sound recordings, available as Zenodo record [7244360](https://zenodo.org/records/7244360). The provider permits experimental and non-commercial use; the original license notice is retained in the data directory. Downloads must pass the official MD5 checks, and ZIP archives must pass CRC checks. Feature metadata also record the SHA256 of each source WAV.
 
-原始音频、标注、下载分片和缓存只保存在本地，不纳入本仓库。本增量保留脚本、协议、聚合指标、逐录音统计和具有来源说明的图表；官方来源、校验值与完整数据许可见 [data/README.md](../data/README.md)。
+Raw audio, annotations, download parts and caches remain local and are excluded from this repository. The increment includes scripts, protocols, aggregate metrics, per-recording statistics and figures with documented sources. Official sources, checksums and the complete data license are listed in [data/README.md](../data/README.md).
 
-## 已核实的标注性质
+## Verified annotation properties
 
-- 49 个逐录音标注文件，共 67,159 行；所有区间宽度为一秒。
-- 全部软标签覆盖 17 类；官方评估使用 11 类。每个声学场景提供的候选类别为 6 类。
-- 场景内逐秒未出现的标注行按数据导出惯例置零；场景未提供的类别在主分析中屏蔽。二者均不等同于独立人工确认的声音缺席。
-- 一条软标签比 1 大约 0.0000000313。原文件保留；模型加载时将此浮点舍入值截断为 1，并记录处理数量。超出更大容差的值应报错。
-- 标签从十秒重叠标注窗口构造；一秒输出栅格并不意味着物理事件边界达到一秒精度。
+- The 49 recording-level annotation files contain 67,159 rows; every interval is one second wide.
+- The soft annotations cover 17 classes; the official evaluation uses 11. Annotators are given 6 candidate classes for each acoustic scene.
+- Missing per-second annotation rows within a scene are set to zero according to the data export convention. Classes not offered for that scene are masked in the primary analysis. Neither treatment amounts to independent human confirmation that a sound is absent.
+- One soft label exceeds 1 by approximately 0.0000000313. The original file is preserved; the loader clips this rounding excess to 1 and records the number of affected values. It must reject values that exceed the permitted rounding tolerance.
+- Labels are constructed from overlapping ten-second annotation windows. A one-second output grid does not imply one-second accuracy for physical event boundaries.
 
-## 官方说明的差异
+## Discrepancies in the source descriptions
 
-Zenodo 描述开发集为 189 分 52 秒，随包 README 写成 97 分 4 秒，且其列出的类别也不完整。实验以实际标注、音频头与固定版本的官方类别文件核对。时长结论见 `reports/data_audit.json` 的实际音频审查部分；未下载前不能把文本描述当作实测。
+Zenodo gives the development-set duration as 189 minutes 52 seconds, while the bundled README states 97 minutes 4 seconds and lists an incomplete set of classes. The experiment checks the actual annotations, audio headers and a pinned version of the official class definitions. The audio inspection section of `reports/data_audit.json` records the measured duration. Duration figures in the source descriptions are not treated as measurements until the audio has been downloaded and inspected.
 
-## 数据划分
+## Data splits
 
-固定官方五折的原始录音 ID。各折训练/验证/测试数量分别是 26/12/11、27/12/10、27/12/10、27/12/10、28/13/8。各折三个集合互斥，五个测试集合使每个原始录音恰好评估一次。录音分段后仍继承原始 ID；录音之间必须重置记忆。
+The five official folds are fixed by original recording ID. Their training/validation/test counts are 26/12/11, 27/12/10, 27/12/10, 27/12/10 and 28/13/8. The three sets are disjoint within each fold, and the five test sets evaluate every original recording exactly once. Segments retain their original recording ID, and memory must reset between recordings.
 
-官方记录级划分防止同一录音直接交叉，但没有充分元数据可证明所有位置、人物或录制条件相互独立。因此不把本项目结果解释为已经验证跨地点泛化。
+The official recording-level splits prevent direct overlap of the same recording. The available metadata do not establish independence of all locations, people or recording conditions, so the results do not establish cross-location generalization.
 
-## 因果性与指标
+## Causality and metrics
 
-输入只来自预测时间戳之前已经获取的采样。禁止居中 STFT、双向循环网络、整段录音归一化和未来音频填充。前端和分类器的因果性分别测试。
+Inputs use only samples already acquired before the prediction timestamp. Centered STFTs, bidirectional recurrent networks, whole-recording normalization and padding with future audio are excluded. Frontend and classifier causality are tested separately.
 
-主损失为平方误差，针对逐秒软标签；它衡量与标注共识的一致程度。类别阈值由验证集选择。场景掩码与官方全类别零填充的评价方式不同，应在结果中明确，不能直接拿该分数与官方排行榜比较。
+The primary loss is squared error against per-second soft labels, measuring agreement with annotator consensus. Class thresholds are selected on validation data. Scene masking differs from the official evaluation, which zero-fills across all evaluation classes. Results must state this difference, and these scores cannot be compared directly with the official leaderboard.

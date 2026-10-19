@@ -1,51 +1,51 @@
-# 长记忆的实证收益与分数阶算法路线
+# Measured benefits of longer history and a route to fractional memory
 
-MAESTRO Real 首轮实验 · 2026-10-12
+First MAESTRO Real experiment · 2026-10-12
 
-## 研究进展：长历史已经带来可观察的收益
+## Research progress: longer history provides a measurable benefit
 
-首轮五折实验支持继续推进“小模型的分数阶长记忆”方向。采用相同的因果声学特征和线性预测器，加入过去 30 秒的信息，相比仅使用当前一秒，录音平均软标签平方误差降低 **10.24%**；相比过去 5 秒，进一步降低 **2.83%**。49 段录音中有 **34 段**受益。
+The first five-fold experiment supports further study of fractional long memory for small models. With the same causal acoustic features and linear predictor, adding the past 30 seconds reduces recording-averaged soft-label squared error by **10.24%** relative to using the current second alone, and by a further **2.83%** relative to the past 5 seconds. **34 of 49 recordings** benefit.
 
-这一结果给出了明确的研究起点：低成本的历史表示本身就有价值。下一步要解决的是，如何用固定数量的状态保留这些信息，并利用分数阶结构在有限训练数据下获得更好的记忆表示。
+This provides a concrete starting point: an inexpensive representation of history already has predictive value. The next question is how to retain that information with a fixed number of states and use fractional structure to learn a better memory representation from limited training data.
 
-三个跨场景共有类别——人声、脚步声、儿童声音——的录音平均误差降低 **4.54%**。宏平均 F1 从 **37.65%** 提高至 **38.54%**。五个折的验证集均选择了 5 秒作为短历史、30 秒作为长历史，说明后续围绕多时间尺度展开有直接的实验依据。
+Recording-averaged error for the three classes shared across scenes—people talking, footsteps and children voices—falls by **4.54%**. Macro F1 rises from **37.65%** to **38.54%**. Validation data in all five folds select 5 seconds as the short history and 30 seconds as the long history, giving direct experimental support for studying multiple time scales.
 
-## 实验结果
+## Experimental results
 
-数据覆盖 49 段原始录音、5 类场景，总时长实测 **189 分 51.54 秒**。采用官方录音级五折划分，每条录音恰好在测试集合中出现一次。所有模型使用相同的 9,899 个评价时间点，统一舍弃每段录音最初 30 秒。
+The data cover 49 original recordings from 5 scene types, with a measured total duration of **189 minutes 51.54 seconds**. The official recording-level five-fold split places each recording in a test set exactly once. All models use the same 9,899 evaluation timestamps, discarding the first 30 seconds of every recording.
 
-前端在每秒结束时输出该秒的 48 维 log-mel 特征。历史摘要只使用已经过去的完整秒；岭回归的正则强度和 F1 阈值均在验证集选择。主指标先在每段录音的可用类别上计算软标签平方误差，再对录音等权平均，以下简称 Brier。
+At the end of each second, the frontend emits a 48-dimensional log-mel feature for that second. History summaries use only earlier complete seconds. Ridge regularization and F1 thresholds are selected on validation data. The primary metric computes soft-label squared error over the available classes within each recording, then averages recordings equally; it is called Brier below.
 
-| 信息范围 | 录音平均 Brier ↓ | 类别等权 Brier ↓ | 宏平均 F1 ↑ |
+| Available information | Recording-averaged Brier ↓ | Class-averaged Brier ↓ | Macro F1 ↑ |
 |---|---:|---:|---:|
-| 仅当前一秒 | 0.038756 | 0.036637 | 37.05% |
-| 当前 + 过去 1 秒 | 0.037353 | 0.035639 | 37.00% |
-| 当前 + 过去 5 秒 | 0.035802 | 0.035588 | 37.65% |
-| 当前 + 过去 15 秒 | 0.035377 | 0.035754 | 37.65% |
-| 当前 + 过去 30 秒 | 0.034788 | 0.035640 | 38.54% |
-| 已知场景的训练均值参照 | 0.029828 | 0.035402 | 36.36% |
+| Current second only | 0.038756 | 0.036637 | 37.05% |
+| Current + past 1 second | 0.037353 | 0.035639 | 37.00% |
+| Current + past 5 seconds | 0.035802 | 0.035588 | 37.65% |
+| Current + past 15 seconds | 0.035377 | 0.035754 | 37.65% |
+| Current + past 30 seconds | 0.034788 | 0.035640 | 38.54% |
+| Training mean for the known scene | 0.029828 | 0.035402 | 36.36% |
 
-![历史长度与录音级收益](context_pilot/context_pilot.png)
+![History length and recording-level improvements](context_pilot/context_pilot.png)
 
-长历史相对短历史的 Brier 差值为 **−0.00101317**；固定预测下、按录音重采样的描述性 95% 区间为 **[−0.00191975, −0.00009905]**。录音平均改善超过预先设定的 2%，共有三类总体改善，首轮筛查通过。
+The long-minus-short Brier difference is **−0.00101317**. For these fixed predictions, the descriptive 95% interval obtained by resampling recordings is **[−0.00191975, −0.00009905]**. The recording-averaged improvement exceeds the pre-specified 2% threshold and the three shared classes improve overall. The experiment therefore meets the predefined screening criterion.
 
-不同场景的收益分布为：
+The improvements vary by scene:
 
-| 场景 | 改善的录音数 | 录音平均误差相对改善 |
+| Scene | Recordings improved | Relative improvement in recording-averaged error |
 |---|---:|---:|
-| 咖啡馆 / 餐厅 | 9 / 10 | +8.60% |
-| 市中心 | 6 / 10 | -0.64% |
-| 商店 | 7 / 9 | +6.62% |
-| 地铁站 | 4 / 9 | -0.14% |
-| 住宅区 | 8 / 11 | +2.48% |
+| Cafe / restaurant | 9 / 10 | +8.60% |
+| City center | 6 / 10 | -0.64% |
+| Grocery store | 7 / 9 | +6.62% |
+| Metro station | 4 / 9 | -0.14% |
+| Residential area | 8 / 11 | +2.48% |
 
-这使改进目标更具体：保留咖啡馆、商店和住宅区的长历史收益，同时提高市中心与地铁事件中的变化响应。类别等权 Brier 的小幅上升（约 0.15%）也提示，下一阶段应同时关注各类事件的平衡，而不仅优化整体平均值。
+This makes the improvement target more specific: retain the long-history gains in cafes, grocery stores and residential areas while improving responses to changes in city-center and metro-station events. The small rise in class-averaged Brier, about 0.15%, also calls for attention to the balance across event classes alongside the overall average.
 
-## 数学机制：长记忆在改善什么
+## Mathematical mechanism: what longer memory improves
 
-### 1. 同时改善平均预测水平和时间变化误差
+### 1. Improving both the mean prediction level and temporal error
 
-对每段录音、每个有标注的类别，把逐时刻预测误差分解为平均误差与中心化误差：
+For each recording and each annotated class, decompose the time-dependent prediction error into its mean and centered components:
 
 ```math
 \frac{1}{T}\sum_{t=1}^{T}e_t^2
@@ -55,28 +55,28 @@ MAESTRO Real 首轮实验 · 2026-10-12
 \overline{e}=\frac{1}{T}\sum_{t=1}^{T}e_t.
 ```
 
-这里的误差等于预测值减去软标签。沿用主指标的录音与类别权重，得到：
+Here, error is the prediction minus the soft label. Applying the primary metric's recording and class weights gives
 
-| 误差分量 | 5 秒历史 | 30 秒历史 | 对总改善的贡献 |
+| Error component | Past 5 seconds | Past 30 seconds | Share of total improvement |
 |---|---:|---:|---:|
-| 每录音、类别的平均误差平方 | 0.02109600 | 0.02055868 | 53.03% |
-| 中心化时间误差方差 | 0.01470563 | 0.01422977 | 46.97% |
-| 合计 | 0.03580163 | 0.03478845 | 100% |
+| Squared mean error per recording and class | 0.02109600 | 0.02055868 | 53.03% |
+| Centered temporal error variance | 0.01470563 | 0.01422977 | 46.97% |
+| Total | 0.03580163 | 0.03478845 | 100% |
 
-长历史的收益同时出现在两个分量上。由此可以把后续模型拆成两个互补任务：估计较稳定的声学背景，以及跟踪背景之上的事件变化。这个事后分解用于确定改进重点；其中的时间误差方差不是跨训练样本的估计方差。
+Longer history improves both components. This suggests two complementary tasks for the next model: estimate a relatively stable acoustic background and track event changes above that background. The post-experiment decomposition identifies where to improve the model; its temporal error variance is distinct from estimation variance across training samples.
 
-### 2. 分数阶核提供多时间尺度的记忆结构
+### 2. A fractional kernel organizes memory across time scales
 
-固定长度平均对窗口内的信息一视同仁，在窗口末端截断。分数阶方法可以用平滑衰减的幂律结构分配历史权重，例如下面的离散幂律记忆核：
+A fixed-window average gives equal weight to information within its window and cuts off at the endpoint. A fractional approach can assign historical weights through a smoothly decaying power law, such as the following discrete memory kernel:
 
 ```math
 k_{\beta}(\ell)=(\ell+1)^{-\beta},
 \qquad 0\lt\beta\lt1.
 ```
 
-它以一个衰减指数连接近处与远处的时间尺度，适合研究“短时事件变化与较慢背景变化共同存在”的声音任务。首轮从 5 秒到 30 秒仍获得收益，正好为这种多尺度表示提供了实验动机。
+A single decay exponent connects nearby and distant time scales, making this a useful structure for studying sound tasks in which brief event changes coexist with slower background changes. The measured gain from 5 to 30 seconds directly motivates such a multiscale representation.
 
-下一阶段采用有限时间范围上的指数和近似，把多尺度记忆写成递推：
+The next experiment will use an exponential-sum approximation over a finite time range to express multiscale memory recursively:
 
 ```math
 z_{j,t+1}=\rho_j z_{j,t}+(1-\rho_j)x_t,
@@ -85,13 +85,13 @@ h_t=\sum_{j=1}^{M}w_j z_{j,t},
 \qquad 0\lt\rho_j\lt1.
 ```
 
-不同衰减率分别保留不同时间尺度的信息；分数阶先验约束这些尺度的组合方式。固定极点时，学习少量谱形参数可以减少记忆权重的自由度，为小样本学习提供结构性约束。这是本项目要重点检验的统计收益。
+Different decay rates retain information over different time scales, while the fractional prior constrains how those scales combine. With fixed poles, learning a few spectral-shape parameters can reduce the degrees of freedom in the memory weights and provide structure for learning from small samples. This is the statistical benefit the project will test.
 
-### 3. 固定状态使长记忆适合持续运行的小模型
+### 3. Fixed state makes longer memory practical for continuously running small models
 
-递推只更新已有状态，每一步的计算量不随累计音频长度增长。若特征维度为 48，分别使用 4、8、16 个极点，float32 记忆状态占用为：
+The recurrence updates existing states, so work per step does not grow with accumulated audio duration. For 48-dimensional features and 4, 8 or 16 poles, the float32 memory-state requirements are
 
-| 极点数 | 标量状态数 | 记忆状态字节数 |
+| Poles | Scalar states | Memory-state bytes |
 |---:|---:|---:|
 | 4 | 192 | 768 |
 | 8 | 384 | 1,536 |
@@ -103,25 +103,25 @@ N_{\mathrm{state}}=Md,
 \qquad C_{\mathrm{step}}=O(Md).
 ```
 
-前端缓冲、模型参数和读出缓存另行计入完整部署开销。这个表示把“看更久”转化为“如何分配固定的记忆状态”，也把 FTIM 中多速率动力学与隐藏变量消除的思路连接到了机器学习。数学分析可以围绕核近似误差、状态数、阶数约束与预测误差之间的关系展开，见[数学分析起点](../docs/mathematical_scope.md)。
+Frontend buffers, model parameters and readout buffers are counted separately in the full deployment cost. This representation turns a longer observation history into a question of allocating a fixed memory state. It brings the multirate dynamics and elimination of hidden variables studied in FTIM into a learning problem. The mathematical analysis can relate kernel approximation error, state count and fractional-order constraints to prediction error; see [the mathematical formulation](../docs/mathematical_scope.md).
 
-## 下一阶段：把优势转化为新算法
+## Next experiment: turn the observed benefit into an algorithm
 
-**先做好背景与事件的分工。** 已知场景的训练均值参照取得 0.029828 的 Brier，说明背景信息十分有用。下一轮先加入训练集估计的场景基准，检验历史对于剩余事件变化的增益；随后研究能从音频自行估计的慢背景状态，与快速事件分支共同工作。这样既能利用背景的稳定性，也有明确路径改善事件结束后的响应。
+**Separate background estimation from event tracking.** The training-mean reference for the known scene achieves a Brier of 0.029828, showing the value of background information. The next experiment will first add a scene baseline estimated from training data and test what history contributes to the remaining event variation. It will then study a slow background state estimated from audio, working alongside a fast event branch. This uses background stability while providing a concrete way to improve the response after an event ends.
 
-**再做固定状态容量的分数阶比较。** 使用相同的因果前端、相同的记忆状态字节数，比较普通指数记忆、自由指数混合、分数阶谱约束和普通平滑谱约束。优先采用上表的三个小预算，逐步减少训练录音数量，观察结构先验在哪些样本规模下最有价值。GRU 或稳定状态空间模型作为后续对照。
+**Compare fractional memory at fixed state capacity.** With a common causal frontend and equal memory-state bytes, compare ordinary exponential memory, a free exponential mixture, a fractional spectral constraint and a generic smooth spectral constraint. Start with the three small budgets in the table above and progressively reduce the number of training recordings to identify the sample sizes at which the structural prior is most useful. A GRU or stable state-space model can provide subsequent controls.
 
-**围绕误差与计算的联合收益报告结果。** 保留录音平均误差、共有类别误差和宏平均 F1，同时测量批量为 1 时的 CPU 推理耗时、完整状态内存，以及已知事件边界的受控声音序列中的结束响应。研究目标是提高单位状态容量和单位计算时间所获得的预测收益。
+**Report predictive gains alongside computational cost.** Retain recording-averaged error, shared-class error and macro F1, and measure CPU inference time at batch size 1, complete state memory and the response after event offsets in controlled sound sequences with known boundaries. The goal is to improve predictive value per unit of state capacity and computation time.
 
-这些实验对应一个聚焦的数学问题：在有限样本、有限状态的条件下，分数阶谱约束带来的估计收益，如何随真实记忆结构与先验匹配程度变化？
+These experiments address a focused mathematical question: with limited samples and limited state, how does the estimation benefit of a fractional spectral constraint vary with the true memory structure and its match to the prior?
 
-## 实验记录与复现
+## Experimental record and reproduction
 
-本轮已完成真实数据上的长历史筛查；分数阶递推模型的收益进入下一阶段检验。数据使用一秒软共识标签，源自重叠十秒片段标注；当前指标按场景可用类别计算。精细事件边界将在受控序列中评价。
+The long-history screen on real data is complete; the benefit of fractional recurrent models is the next experimental question. The data use one-second soft consensus labels derived from overlapping ten-second segment annotations, and the current metrics use the classes available in each scene. Fine-grained event boundaries will be evaluated on controlled sequences.
 
-- 数据文件通过官方 MD5 与 ZIP CRC，49 条录音与标注完整对应。
-- 14 项因果性、数据隔离与模型选择检查通过；合成正、负对照符合预期。
-- 导出预测独立复算，与原统计的最大数值差约为 0.00000000444；误差分解恒等式达到浮点精度。
-- [首轮完整指标](context_pilot/metrics.json)、[逐录音结果](context_pilot/per_record.csv)、[场景与类别诊断](context_diagnostics.json)、[数据核对](data_audit.json)。
-- [实验协议](../docs/research_protocol.md)、[实验来源与数值证据](experiment_provenance.json)。场景、类别与误差分解为首轮结果之后的诊断，不改变原筛查标准。
-- 数据与方法来源：[MAESTRO Real](https://zenodo.org/records/7244360)、[软标签原论文](https://arxiv.org/abs/2302.14572)、[DCASE 2023 Task 4B](https://dcase.community/challenge2023/task-sound-event-detection-with-soft-labels)。
+- Data files pass the official MD5 and ZIP CRC checks; all 49 recordings match their annotations.
+- All 14 causality, data-isolation and model-selection checks pass; synthetic positive and negative controls behave as expected.
+- Independent recomputation from exported predictions differs from the original statistics by at most approximately 0.00000000444; the error-decomposition identity holds to floating-point precision.
+- [Complete first-experiment metrics](context_pilot/metrics.json), [per-recording results](context_pilot/per_record.csv), [scene and class diagnostics](context_diagnostics.json), and [data checks](data_audit.json).
+- [Experimental protocol](../docs/research_protocol.md) and [experiment provenance and numerical evidence](experiment_provenance.json). Scene, class and error-decomposition analyses are diagnostics performed after the first results; they do not change the original screening criteria.
+- Data and methods: [MAESTRO Real](https://zenodo.org/records/7244360), [the soft-label paper](https://arxiv.org/abs/2302.14572), and [DCASE 2023 Task 4B](https://dcase.community/challenge2023/task-sound-event-detection-with-soft-labels).
