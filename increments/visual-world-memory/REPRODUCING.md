@@ -1,4 +1,4 @@
-# Reproduce the visual-memory studies
+# Reproduce visual world memory
 
 All commands below run **inside this component**, not at the FTIM repository root. The examples use a standard Python environment and work from a nested checkout.
 
@@ -36,7 +36,7 @@ python -m pytest -q tests/test_models.py tests/test_protocol.py tests/test_occlu
 
 This subset contains 39 tests plus 16 subtests. [Data preparation and attribution](data/README.md) describes the on-demand moving worlds.
 
-## v0.1 — Motion-memory pilot
+## Motion alignment and prediction
 
 A small resource probe checks the model's execution path. The full experiment then trains all six methods on the original two seeds:
 
@@ -52,7 +52,7 @@ The checker regenerates the data digests, verifies checkpoint selection and inde
 
 The checked-in [pilot result summary](reports/results.json) records the original experiment. A reproduction's plots go to the new run directory above, preserving the published figures.
 
-## v0.2 — Short training, long occlusion
+## Short training and long occlusion
 
 First select single-scale time constants using only short validation. Then run the locked five-seed comparison:
 

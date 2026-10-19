@@ -1,35 +1,26 @@
-# Visual world memory: scientific increments
+# Visual world memory: change record
 
-These versions identify the component's research baselines. The initial public review package assembles both completed studies; the experiment dates below are not claims of earlier GitHub releases.
+This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify local review snapshots.
 
-## 0.2.0 — Short training, long occlusion
+## 0.2.1 — Unified research presentation
 
-Experiment completed 19 October 2026. Current candidate baseline.
+- Consolidated the visual research narrative into one README, from spatial transport and finite history through long-occlusion results and mathematical mechanisms.
+- Integrated the motion-alignment results, kernel controls, recovery measurements, normalization-floor diagnosis and time-scale analysis into that narrative.
+- Replaced separate study entrypoints with direct links to the mathematical analysis, experimental protocols, results and demonstrations.
+- Preserved all executable code, configurations, tests and measured results from the preceding snapshot.
 
-- Added an explicit occlusion/recovery timeline with 12 observed frames, training gaps of 1, 2 and 4, and test gaps up to 32.
-- Added uniform mixing, a second free-kernel initialization and a single-scale reference with matched recurrent state.
-- Equalized effective zero-age gain with unit writes; selected single-scale time constants using short validation alone.
-- Expanded to five training seeds and 128 test episodes, with scoring before the world's first complete return.
-- Added known-object foreground scoring and prediction-before-observation recovery measurements.
-- Preserved the formal comparison and added separate frozen-checkpoint normalization-floor and one-seed time-scale diagnostics.
-- Derived normalized-mixture sensitivity, a finite-time slow-mode bound and a prospective content/log-evidence state.
-- Added a dedicated report, seven figure pairs, an offline comparison and an independent numerical replay checker.
+## 0.2.0 — Visual-memory review baseline
 
-The first pilot's generator, model, runner and tests remain present. The second study has its own modules and configuration. The new log-evidence representation is a mathematical proposal for a future version.
+The complete component brings together experiments completed on 14 and 19 October 2026:
 
-## 0.1.0 — Motion-aligned finite memory
+- A partial-view moving-digit task with action-conditioned prediction, nine motion hypotheses and transported feature/evidence states.
+- Fractional, free, single-exponential and persistent temporal structures; aligned and unaligned comparisons across two seeds and 96 test episodes.
+- Explicit occlusion and recovery, training gaps of 1, 2 and 4 frames, and test gaps up to 32 frames.
+- Uniform mixing, two free-kernel initializations and compact/state-matched single-scale controls, compared across five seeds and 128 test episodes.
+- Unit writes and equal zero-age gain for kernel controls; short-only validation for time constants and checkpoints.
+- Known-object foreground and prediction-before-observation recovery metrics, with scoring before the world's first complete return.
+- Frozen-checkpoint normalization-floor diagnostics and a separate one-seed time-scale analysis.
+- Boundedness, finite-horizon kernel-to-representation error, normalized-mixture sensitivity, slow-mode convergence and a prospective content/log-evidence representation.
+- Full reports, numerical results, validation histories, resource measurements, figures, animations, offline demonstrations and numerical replay checks.
 
-Experiment completed 14 October 2026. Preserved scientific baseline.
-
-- Established the partial-view moving-digit task and action-conditioned prediction interface.
-- Implemented transported feature/evidence states with fractional, free, single-exponential and persistent temporal structures.
-- Isolated camera compensation through aligned and unaligned comparisons.
-- Compared six methods across two training seeds and 96 held-out episodes.
-- Recorded state bytes, training memory, update latency, horizon errors and foreground metrics.
-- Derived boundedness and finite-horizon kernel-to-representation error propagation for prescribed writes.
-- Delivered the first report, machine-readable results, static figures, animation and offline demonstration.
-
-## Baseline relationship
-
-Component versions are independent of the parent FTIM release and the audio-memory increment. This directory supplies its own dependencies, configuration, tests, results and reproduction commands. The parent transport and inverse-modeling code remains outside the component.
-
+Component versions advance independently of the audio-memory increment and the parent FTIM release.

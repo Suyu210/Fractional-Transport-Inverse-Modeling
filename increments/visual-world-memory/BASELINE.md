@@ -1,44 +1,36 @@
-# Visual-memory baseline boundary
+# Visual-memory component baseline
 
-**Component:** visual-world-memory  
-**Version:** 0.2.0  
-**Status:** prepared for review; no release or upload is implied by this record  
-**Proposed component tag:** visual-memory-v0.2.0
+**Component:** visual-world-memory
 
-The repository-level commit contains a directory tree; the component version identifies this subtree's research contract. The adjacent audio increment maintains its own version and baseline. A root-level [FTIM README](../../README.md) continues to describe the transport and inverse-modeling baseline.
+**Version:** 0.2.1
 
-## Two scientific baselines within the component
+**Status:** prepared for review
 
-| Scope | v0.1: first pilot | v0.2: long occlusion |
+**Component tag:** visual-memory-v0.2.1
+
+This directory has one research narrative, one component version and one file baseline. The [README](README.md) develops spatial alignment, finite temporal memory, long-occlusion prediction and numerical mechanisms as a single investigation. The audio increment maintains its own baseline; the repository's original transport and inverse-modeling study remains the parent FTIM baseline.
+
+## Experimental coverage
+
+The component includes two complementary experimental configurations. Their scores are interpreted within their respective protocols; both contribute to the same research argument.
+
+| Experiment | Implementation and configuration | Recorded evidence |
 |---|---|---|
-| Scientific entrypoint | [Study 01](studies/01-motion-memory/README.md) | [Study 02](studies/02-long-occlusion/README.md) |
-| Model and runner | [models.py](fvm/models.py), [experiment.py](fvm/experiment.py) | [occlusion_models.py](fvm/occlusion_models.py), [occlusion_experiment.py](fvm/occlusion_experiment.py) |
-| Data | [data.py](fvm/data.py) | Shared generator plus [occlusion_data.py](fvm/occlusion_data.py) |
-| Configuration | [pilot.json](configs/pilot.json) | [occlusion.json](configs/occlusion.json), followed by short-validation selection |
-| Results | [results.json](reports/results.json) | [results_summary.json](reports/occlusion/results_summary.json) |
-| Formal tests | The three original test modules | Three additional occlusion test modules |
-| Model selection | Minimum pilot validation error | Minimum four-frame-gap validation error; independent tuning seed for time constants |
+| Motion alignment and prediction | [models.py](fvm/models.py), [experiment.py](fvm/experiment.py), [pilot.json](configs/pilot.json) | [Results](reports/results.json): six methods, two seeds, 96 held-out episodes |
+| Short training and long occlusion | [occlusion_models.py](fvm/occlusion_models.py), [occlusion_experiment.py](fvm/occlusion_experiment.py), [occlusion.json](configs/occlusion.json) followed by short-validation selection | [Results and diagnostics](reports/occlusion/results_summary.json): six methods, five seeds, 128 held-out episodes |
 
-The initial delivery records both studies. Version 0.1 labels the preserved first scientific experiment, rather than asserting a historic public release. Version 0.2 adds the occlusion experiment and its mechanism diagnostics. Their numerical scores use different protocols and are compared within each study.
+The common [world generator](fvm/data.py) defines moving scenes; the [occlusion timeline](fvm/occlusion_data.py) adds hidden intervals and recovery. Motion-model checkpoints minimize the original rollout validation error. Occlusion checkpoints and single-scale time constants use four-frame-gap validation alone, with an independent tuning seed for time constants.
 
 ## Preservation contract
 
-The first pilot's data, model and training modules retain their recorded source hashes. The occlusion runner imports the shared core and adds its own data timeline, unit-write variant, losses and evaluation. Neither study calls or edits the parent FTIM solver. Both run from this directory in a separate environment.
+The recorded generator, models, runners, configurations, tests and numerical results are preserved. Both experiment configurations and the frozen-checkpoint diagnostics remain independently executable within this component. Neither runner imports or edits the parent FTIM solver.
 
-The following remain independently runnable:
-
-- Original pilot with its original configuration and six original methods.
-- New short-to-long occlusion comparison, preceded by short-only time-scale tuning.
-- Frozen-checkpoint diagnostics that leave formal results and learned weights unchanged.
-- Original and new unit/contract tests.
-
-[REPRODUCING.md](REPRODUCING.md) lists exact entrypoints, generated output directories and data requirements. [The evidence record](reports/evidence/README.md) maps each result to configuration, source digest, validation selection and held-out summary.
+[REPRODUCING.md](REPRODUCING.md) lists exact entrypoints, generated output directories and data requirements. The [evidence map](reports/evidence/README.md) connects results to source digests, validation histories and held-out summaries. The six test modules cover the common model and both experimental protocols.
 
 ## Included and regenerated material
 
 The public package includes source, protocols, mathematical analyses, reports, numerical summaries, selection histories, generated figures and four-episode demonstrations. Original MNIST archives, checkpoints and complete per-episode floating-point arrays remain local outputs under ignored directories and can be regenerated with the supplied commands.
 
-Checksums embedded in historical result metadata identify the original run artifacts. They are provenance identifiers, not assertions that all raw artifacts are committed. The component baseline manifest records the files actually included in this review package.
+Checksums embedded in historical result metadata identify original run artifacts. The adjacent baseline manifest records the files included in this component version, separately from those historical provenance identifiers.
 
-The current code implements the reported feature-numerator/evidence state. The log-evidence formulation is a derived next step and is not included in the measured implementation.
-
+The measured implementation stores feature numerators and evidence. Normalized content with log evidence is the derived improvement described in the mathematical analysis; its implementation and resource measurements are future work.

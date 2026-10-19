@@ -5,7 +5,7 @@ FTIM studies how nonlocal transport connects hidden physical states to an observ
 | Increment | Research question | Baseline | Start here |
 |---|---|---|---|
 | Sound event detection | What does longer acoustic history contribute, and how can a fixed-size state retain it? | 0.1.0: causal history screening on real recordings | [Audio research story](audio-event-detection/README.md) |
-| Visual world memory | What can a small model still predict after observations stop? | 0.2.0: motion memory, long occlusions and numerical mechanisms | [Visual research story](visual-world-memory/README.md) |
+| Visual world memory | What can a small model still predict after observations stop? | 0.2.1: motion memory, long occlusions and numerical mechanisms | [Visual research story](visual-world-memory/README.md) |
 
 The original reservoir study remains in the repository root. The increments run from their own directories and do not import or modify the reservoir solver. Install each increment's dependencies separately; the root installation continues to cover the FTIM paper case.
 
