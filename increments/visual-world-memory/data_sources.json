@@ -1,0 +1,56 @@
+{
+  "dataset_name": "Controlled Moving-Digit World pilot",
+  "retrieved_utc_date": "2026-10-14",
+  "benchmark_status": "Project-specific controlled pilot inspired by the MNIST World task; not an official FloWM benchmark reproduction.",
+  "flowm_reference": {
+    "authors": ["Hansen Jin Lillemark", "Benhao Huang", "Fangneng Zhan", "Yilun Du", "T. Anderson Keller"],
+    "paper": "https://arxiv.org/abs/2601.01075",
+    "project": "https://flowequivariantworldmodels.github.io/",
+    "repository": "https://github.com/hlillemark/flowm",
+    "inspected_commit": "c909c54a3d58ae240de03f5ebbec222d3e6b1264",
+    "inspected_paths": ["datasets/video/mnist_world.py", "configurations/dataset/mnist_world.yaml", "LICENSE"],
+    "code_license": "MIT",
+    "copyright": "Copyright (c) 2025 Benhao Huang and Hansen Lillemark",
+    "license_url": "https://github.com/hlillemark/flowm/blob/c909c54a3d58ae240de03f5ebbec222d3e6b1264/LICENSE",
+    "code_reuse": "No FloWM implementation copied. The inspected MNIST file loads pre-generated videos; this pilot independently implements moving digit sprites with partial observations.",
+    "differences": [
+      "Pilot uses a 48 by 48 toroidal world and a 24 by 24 observation patch; inspected official loader config has 32 by 32 observations.",
+      "Pilot resizes MNIST digits to 10 by 10, uses three objects and integer velocities from {-1,0,1} in each image axis.",
+      "Pilot camera actions stay constant for eight steps, then select another integer displacement independently.",
+      "Pilot action[t] maps frame t to frame t+1; official inspected configuration stores previous-to-current actions.",
+      "Pilot uses on-demand float32 arrays with exact targets rather than decoded MP4 clips.",
+      "Pilot split sizes, image identity splits, episode seeds, training lengths and evaluation horizons are project-specific."
+    ]
+  },
+  "mnist": {
+    "attribution": "MNIST handwritten digit database, Yann LeCun, Corinna Cortes and Christopher J. C. Burges.",
+    "original_homepage": "https://yann.lecun.org/exdb/mnist/",
+    "original_reference": "LeCun, Bottou, Bengio and Haffner (1998), Gradient-based learning applied to document recognition, Proceedings of the IEEE. DOI:10.1109/5.726791.",
+    "download_mirror": "https://ossci-datasets.s3.amazonaws.com/mnist/",
+    "mirror_used_by": "https://github.com/pytorch/vision/blob/main/torchvision/datasets/mnist.py",
+    "rights": "MNIST remains under its original terms, separate from this project's code. Dataset attribution is preserved. Original raw archives stay local and are not included in any publication by this pilot.",
+    "license_note": "CC BY-SA 3.0 is the attribution used by Google's MNIST educational notebook and multiple research redistributions. The original homepage does not expose a clear standalone license notice in the inspected page; no new license is asserted over the original data.",
+    "license_notice_reference": "https://github.com/google/eng-edu/blob/main/ml/cc/exercises/multi-class_classification_with_MNIST.ipynb",
+    "transformations": "28 by 28 uint8 images are bilinearly resized with antialiasing to 10 by 10 float32 sprites, divided by 255, translated on the torus and combined using per-pixel maximum.",
+    "splits": {
+      "train": "MNIST official train indices 0 through 49999",
+      "validation": "MNIST official train indices 50000 through 59999",
+      "test": "MNIST official test indices 0 through 9999"
+    },
+    "files": [
+      {"name": "train-images-idx3-ubyte.gz", "bytes": 9912422, "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873", "sha256": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609"},
+      {"name": "train-labels-idx1-ubyte.gz", "bytes": 28881, "md5": "d53e105ee54ea40749a09fcbcd1e9432", "sha256": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"},
+      {"name": "t10k-images-idx3-ubyte.gz", "bytes": 1648877, "md5": "9fb629c4189551a2d022fa330f9573f3", "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6"},
+      {"name": "t10k-labels-idx1-ubyte.gz", "bytes": 4542, "md5": "ec29112dd5afa0611ce80d1b7f02629c", "sha256": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"}
+    ]
+  },
+  "inference_contract": {
+    "inputs": ["observation", "action"],
+    "observation": "float32 [batch,time,1,patch_size,patch_size], range zero to one",
+    "action": "int64 [batch,time,2], ordered dy,dx; current-to-next camera displacement",
+    "target": "future_observation[t] is the t+1 partial image after both the camera action and object motion",
+    "evaluation_only": ["metadata.position", "metadata.velocity", "metadata.camera", "metadata.digit_ids", "metadata.digit_labels", "world", "ego_world", "future_ego_world"],
+    "coordinate_convention": "All vectors use image row,column. Full egocentric world is camera-centred; its central 24 by 24 crop equals the observation. Relative image motion is object velocity minus camera action.",
+    "episode_seed": "3 * (base_seed * 2**32 + episode_index) + split_code, with train=0, validation=1 and test=2. Complete episodes are independently generated."
+  }
+}
