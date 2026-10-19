@@ -6,6 +6,17 @@ Shale production connects two very different scales: gas stored in nanoporous or
 
 This repository accompanies *Nonlocal Transport in Shale Gas Reservoirs: A Riesz Fractional Quadruple-Continuum Approach*. The main model, parameter tables, and results below follow the manuscript's spatial-fractional Barnett case. The study brings together **multiphysics modeling, conservative nonlocal discretization, stiff integration, and inverse parameter estimation**.
 
+## Independent research increments
+
+Two separately versioned studies extend the research toward finite-memory perception:
+
+| Increment | New question and evidence |
+|---|---|
+| [Sound event detection](increments/audio-event-detection/README.md) | Causal acoustic history on real recordings; a foundation for fixed-capacity fractional memory |
+| [Efficient memory for visual world models](increments/visual-world-memory/README.md) | Motion-aware memory, short-training-to-long-occlusion prediction, and temporal-kernel diagnostics |
+
+Each increment has its own mathematical story, experiments, version and reproduction instructions. [Increment index](increments/README.md). The reservoir model and manuscript results below retain their original scope.
+
 ## From stored gas to a production curve
 
 Kerogen stores free and adsorbed gas. The inorganic matrix and natural fractures carry that gas toward the hydraulic-fracture system and the well. These are overlapping continua with separate states and paired mass exchange:
