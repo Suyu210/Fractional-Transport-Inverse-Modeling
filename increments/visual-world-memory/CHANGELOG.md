@@ -1,6 +1,6 @@
 # Visual world memory: change record
 
-This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify local review snapshots.
+This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify the component snapshots.
 
 ## 0.2.1 — Unified research presentation
 
@@ -9,7 +9,7 @@ This record tracks the visual component as a whole. Experiment dates describe co
 - Replaced separate study entrypoints with direct links to the mathematical analysis, experimental protocols, results and demonstrations.
 - Preserved all executable code, configurations, tests and measured results from the preceding snapshot.
 
-## 0.2.0 — Visual-memory review baseline
+## 0.2.0 — Visual-memory research baseline
 
 The complete component brings together experiments completed on 14 and 19 October 2026:
 

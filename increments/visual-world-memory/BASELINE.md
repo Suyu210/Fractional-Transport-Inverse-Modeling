@@ -4,7 +4,7 @@
 
 **Version:** 0.2.1
 
-**Status:** prepared for review
+**Status:** released research baseline
 
 **Component tag:** visual-memory-v0.2.1
 
