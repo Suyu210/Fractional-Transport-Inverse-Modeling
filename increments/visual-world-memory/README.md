@@ -257,4 +257,4 @@ Download the repository and open the HTML demonstrations locally; they work offl
 
 [REPRODUCING.md](REPRODUCING.md) provides one environment and the commands for data acquisition, both experimental configurations, checkpoint replay and diagnostics. MNIST archives, checkpoints and complete prediction arrays are regenerated locally; [data provenance](data/README.md) records attribution and splits. Reports, numerical summaries and visual examples are included.
 
-**Component version: 0.2.2.** This is one visual-memory research component with one [baseline](BASELINE.md) and one [change record](CHANGELOG.md). The audio increment has its own baseline. FTIM's transport solvers, inverse-modeling results and original entrypoints remain the parent research baseline.
+**Component version: 0.2.3.** This is one visual-memory research component with one [baseline](BASELINE.md) and one [change record](CHANGELOG.md). The audio increment has its own baseline. FTIM's transport solvers, inverse-modeling results and original entrypoints remain the parent research baseline.

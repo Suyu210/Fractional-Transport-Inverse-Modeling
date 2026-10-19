@@ -258,7 +258,7 @@ const D=JSON.parse(document.getElementById('payload').textContent);
 function bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
 const obs=bytes(D.observation),pred=D.prediction.map(bytes),P=D.patch,C=D.context,H=D.horizon,T=C+H;
 const titles=['True local view','Fractional memory','Free-spectrum memory','Single-exponential memory','Persistent memory'];
-const descriptions=['Ground-truth reference',...D.state_kib.map((k,i)=>`${i<2?D.modes:1} temporal modes · ${k} KiB`)];
+const descriptions=['Ground-truth reference',...D.state_kib.map((k,i)=>`Temporal modes: ${i<2?D.modes:1} · ${k} KiB`)];
 const cards=document.getElementById('cards');let canvases=[],phaseNotes=[];
 titles.forEach((title,i)=>{const card=document.createElement('article');card.className='card';const head=document.createElement('h2');head.textContent=title;const canvas=document.createElement('canvas');canvas.width=P;canvas.height=P;const note=document.createElement('p');note.textContent=descriptions[i];card.append(head,canvas,note);cards.append(card);canvases.push(canvas);phaseNotes.push(note);});
 let episode=0,frame=C,playing=false,timer=null;

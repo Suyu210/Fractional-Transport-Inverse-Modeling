@@ -2,6 +2,10 @@
 
 This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify the component snapshots.
 
+## 0.2.3 — Demonstration labels
+
+- Corrected the temporal-mode labels in the motion-memory demonstration; predictions, controls and numerical results are unchanged.
+
 ## 0.2.2 — English documentation and mathematical typesetting
 
 - Revised all research documentation in English while preserving its structure, mathematical arguments and experimental results. Both interactive demonstrations now use English throughout.
