@@ -248,7 +248,7 @@ Update timing uses 20 warm-ups and 100 synchronized batch-one synthetic updates,
 |---|---|
 | [Memory dynamics](docs/memory_dynamics.md) and [normalized memory analysis](docs/occlusion_memory_analysis.md) | Boundedness, kernel approximation, mixture sensitivity, slow-mode convergence, recovery and the log-evidence proposal |
 | [Motion protocol](docs/protocol.md) and [occlusion protocol](docs/occlusion_protocol.md) | Exact task definitions, controls, splits, selection rules and scoring |
-| [Motion report](reports/first_pilot.md) and [occlusion report](reports/occlusion/report.md) | Detailed experimental accounts in Chinese, including all resource measurements |
+| [Motion report](reports/first_pilot.md) and [occlusion report](reports/occlusion/report.md) | Detailed experimental accounts, including all resource measurements |
 | [Motion results](reports/results.json) and [occlusion results](reports/occlusion/results_summary.json) | All formal method/seed records, paired comparisons, resources and diagnostics |
 | [Selection histories](reports/evidence/README.md) | All 50 training/tuning histories and the configurations behind checkpoint selection |
 | [Motion demonstration](reports/demo.html) and [occlusion/recovery demonstration](reports/occlusion/demo.html) | Frame-by-frame comparison of four fixed held-out episodes in each experiment |

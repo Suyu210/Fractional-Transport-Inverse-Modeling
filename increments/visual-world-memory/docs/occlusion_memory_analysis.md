@@ -1,16 +1,16 @@
-# 无观测区间内，时间核如何影响视觉记忆
+# How temporal kernels shape visual memory without observations
 
-本轮模型把历史信息分配到有限个时间模态，并沿候选运动方向搬运。这里分析一个具体问题：**停止接收图像以后，模态中的内容和证据如何共同决定记忆，以及分数阶结构应当在哪些情况下发挥作用？**
+The model distributes past information across a finite set of temporal modes and transports it along candidate motion directions. The question is specific: **once images stop arriving, how do the content and evidence in these modes determine the memory, and under what conditions should fractional structure make a difference?**
 
-分析对象是 [occlusion_models.py](../fvm/occlusion_models.py) 的单位写入递推，实验定义见 [遮挡协议](occlusion_protocol.md)。以下推导固定遮挡开始时的状态和一个速度假设，讨论同一状态后续的传播。独立训练得到的网络可能具有不同的写入、初始状态和解码器；这些差异由实验比较。
+We analyze the unit-gain write recurrence in [occlusion_models.py](../fvm/occlusion_models.py), with the experiment defined in the [occlusion protocol](occlusion_protocol.md). The derivations fix the state at the start of occlusion and one velocity hypothesis, then follow the propagation of that state. Independently trained networks may have different write rules, initial states and decoders; the experiments compare those differences.
 
-## 1. 固定一个速度假设，沿同一轨迹搬运
+## 1. Fix a velocity hypothesis and follow one transport trajectory
 
-把最后一次观察并完成写入的时刻记为零。模态 $j$ 的特征分子为 $Z_j(0)$，非负证据为 $E_j(0)$，一步衰减系数为 $\rho_j$。它们都是空间网格上的数组，特征分子可以有多个通道。
+Let time zero be the instant immediately after the last observation has been written. For mode $j$, the feature numerator is $Z_j(0)$, the nonnegative evidence is $E_j(0)$, and the one-step decay factor is $\rho_j$. These are arrays on the spatial grid; the feature numerator may have several channels.
 
-对于固定的候选速度 $v$，第 $s$ 步的空间搬运由 $v-a_s$ 决定，其中 $a_s$ 是摄像机动作。各时间模态共用这些搬运。令 $P_h$ 表示前 $h$ 步搬运的合成；在周期网格上，它是一个像素置换，保持非负性和最大范数。
+For a fixed candidate velocity $v$, spatial transport at step $s$ is determined by $v-a_s$, where $a_s$ is the camera action. All temporal modes share these transports. Let $P_h$ denote the composition of the first $h$ transport steps. On the periodic grid, it is a pixel permutation that preserves nonnegativity and the maximum norm.
 
-无新观测时，逐步递推直接给出
+With no new observation, the recurrence immediately gives
 
 ```math
 Z_j(h)=\rho_j^h P_h Z_j(0),
@@ -18,9 +18,9 @@ Z_j(h)=\rho_j^h P_h Z_j(0),
 E_j(h)=\rho_j^h P_h E_j(0).
 ```
 
-证明只需归纳：每一步先应用共同的搬运，再乘标量衰减系数；标量乘法与像素置换可交换。
+The proof is by induction: each step applies the common transport and then multiplies by a scalar decay factor. Scalar multiplication commutes with the pixel permutation.
 
-为明确“随时间保持的同一内容”，以下沿一条搬运轨迹取值。固定起点像素 $y$，记它在第 $h$ 步被搬运到的位置为 $x_h$，并令
+To identify the same content as it moves over time, evaluate the states along one transport trajectory. Fix an initial pixel $y$, denote its location after $h$ transport steps by $x_h$, and set
 
 ```math
 z_j=Z_j(0,y),
@@ -28,19 +28,19 @@ z_j=Z_j(0,y),
 e_j=E_j(0,y).
 ```
 
-于是 $Z_j(h,x_h)=\rho_j^h z_j$， $E_j(h,x_h)=\rho_j^h e_j$。在固定屏幕像素上观察时，不同时间可能对应不同起点；下面的时间极限和误差界沿上述同一搬运轨迹理解。
+Then $Z_j(h,x_h)=\rho_j^h z_j$ and $E_j(h,x_h)=\rho_j^h e_j$. At a fixed screen pixel, observations at different times may instead correspond to different starting points. The temporal limits and error bounds below are therefore understood along the same transport trajectory defined above.
 
-## 2. 归一化记忆是模态内容的正权重混合
+## 2. Normalized memory is a positive mixture of modal content
 
-设读出权重为 $c_j\geq0$，且 $\sum_j c_j=1$。在一次固定检查点的推理过程中，这些权重不随时间改变。对于 $e_j\gt0$ 的模态，定义它在遮挡开始时的归一化内容
+Let the readout weights satisfy $c_j\geq0$ and $\sum_j c_j=1$. They remain constant during inference with a fixed checkpoint. For a mode with $e_j\gt0$, define its normalized content at the start of occlusion by
 
 ```math
 r_j=\frac{z_j}{e_j}.
 ```
 
-实现从零状态开始，写入由非负分配权重与有界特征构成。若输入特征各通道的绝对值不超过 $F$，则一直有 $\lVert z_j\rVert_\infty\leq F e_j$；特别地，零证据对应零分子。本轮图像通道与双曲正切特征通道均可取 $F=1$。
+The implementation starts from zero states and writes bounded features with nonnegative assignment weights. If the absolute value of every input feature channel is at most $F$, then $\lVert z_j\rVert_\infty\leq F e_j$ holds throughout. In particular, zero evidence implies a zero numerator. Both the image channel and the hyperbolic-tangent feature channels in this experiment admit $F=1$.
 
-汇总分子与证据为
+The aggregate numerator and evidence are
 
 ```math
 N_h=\sum_j c_j\rho_j^h z_j,
@@ -48,7 +48,7 @@ N_h=\sum_j c_j\rho_j^h z_j,
 D_h=\sum_j c_j\rho_j^h e_j.
 ```
 
-当 $D_h\gt0$，理想归一化记忆满足
+When $D_h\gt0$, the ideal normalized memory satisfies
 
 ```math
 R_h=\frac{N_h}{D_h}
@@ -57,42 +57,42 @@ R_h=\frac{N_h}{D_h}
 \pi_j(h)=\frac{c_j e_j\rho_j^h}{D_h}.
 ```
 
-这些权重非负且总和为一。因此，沿同一搬运轨迹，**没有新图像时，各模态的归一化内容保持不变，时间改变的是它们在最终读出中的相对份额。** 记忆始终处于已有模态内容的凸包内，并满足 $\lVert R_h\rVert_\infty\leq F$。
+These weights are nonnegative and sum to one. Thus, along a common transport trajectory, **each mode retains its normalized content while no new image arrives; time changes its relative share in the final readout.** The memory stays within the convex hull of the existing modal content and satisfies $\lVert R_h\rVert_\infty\leq F$.
 
-这提供了有限状态记忆的直接解释：不同模态在遮挡开始时已经形成了不同的历史摘要，后续预测依靠这些摘要的重新加权、空间搬运和解码。
+This gives a direct interpretation of finite-state memory: by the start of occlusion, different modes have formed different summaries of the past. Subsequent prediction reweights, transports and decodes those summaries.
 
-## 3. 模态内容一致时，核形状在归一化特征中抵消
+## 3. Identical modal content cancels kernel shape in the normalized feature
 
-如果所有有正贡献的模态共享同一内容，即 $r_j=r$，则任意无观测时长都满足
+If all modes with positive contributions share the same content, so that $r_j=r$, then every duration without observations satisfies
 
 ```math
 R_h=r.
 ```
 
-因此，在这个条件下，改变时间权重不会改变该速度假设、该搬运轨迹上的理想归一化特征。共同的衰减在分子与分母中抵消。
+Under this condition, changing the temporal weights leaves the ideal normalized feature unchanged for the fixed velocity hypothesis and transport trajectory. The common decay cancels between numerator and denominator.
 
-更一般地，在固定当前模态状态的条件下，对正混合权重的对数作局部扰动，有
+More generally, hold the current modal states fixed and perturb the logarithm of a positive mixture weight. Then
 
 ```math
 \frac{\partial R_h}{\partial\log c_j}
 =\pi_j(h)\bigl(r_j-R_h\bigr).
 ```
 
-自由核采用 softmax 参数化时，对其第 $j$ 个权重参数也得到同一表达式。推导将遮挡开始时的模态状态视为固定量；完整训练中的梯度还包含此前状态和写入对参数的依赖。
+For a free kernel with softmax parameterization, differentiation with respect to its $j$-th weight parameter gives the same expression. This derivation treats the modal states at the start of occlusion as fixed. Gradients through the full training computation also include the dependence of earlier states and writes on the parameters.
 
-这个式子把结构作用与历史差异连接起来：某个模态只有同时具有足够的当前份额、且内容区别于现有混合结果时，调整它的权重才会明显改变归一化特征。若所有模态都记录了相同的稳定信息，时间权重对这一部分表示的影响自然较小。
+The expression connects the effect of kernel structure to differences in history. Changing a mode's weight appreciably changes the normalized feature only when the mode has both a substantial current share and content that differs from the existing mixture. If all modes record the same stable information, temporal weights naturally have little effect on that part of the representation.
 
-模型还向解码器提供证据置信度
+The model also supplies the decoder with evidence confidence
 
 ```math
 Q_h=\frac{D_h}{1+D_h}.
 ```
 
-即使归一化特征相同，证据强度仍可不同。最终预测还汇总多个速度假设的证据与特征。因此，上面的抵消性质只描述固定速度假设内的归一化特征，不能据此推出两个完整网络给出相同预测。
+Equal normalized features can still have different evidence strengths. The final prediction also combines evidence and features across several velocity hypotheses. The cancellation property above therefore describes the normalized feature within one fixed velocity hypothesis; it does not imply identical predictions from two complete networks.
 
-## 4. 慢模态主导的有限步误差界
+## 4. A finite-step error bound for slow-mode dominance
 
-令 $a_j=c_j e_j$，只保留 $a_j\gt0$ 的有效模态。记其中最大的衰减系数为 $`\rho_*`$，对应的慢模态集合为 $S$。允许多个模态共享这一系数，定义
+Let $a_j=c_j e_j$ and retain only effective modes with $a_j\gt0$. Denote the largest decay factor among them by $`\rho_*`$ and the corresponding set of slow modes by $S$. Several modes may share this factor. Define
 
 ```math
 A_* = \sum_{j\in S}a_j,
@@ -100,7 +100,7 @@ A_* = \sum_{j\in S}a_j,
 R_* = \frac{\sum_{j\in S}a_j r_j}{A_*}.
 ```
 
-其中 $`A_*\gt0`$。对于其余模态，令 $`q_j=\rho_j/\rho_*`$，于是 $0\lt q_j\lt1$。将分子分母同时除以 $`\rho_*^h`$，得到精确恒等式
+Here $`A_*\gt0`$. For the remaining modes, set $`q_j=\rho_j/\rho_*`$, so that $0\lt q_j\lt1$. Dividing both numerator and denominator by $`\rho_*^h`$ gives the exact identity
 
 ```math
 R_h-R_*
@@ -108,7 +108,7 @@ R_h-R_*
        {A_*+\sum_{j\notin S}a_j q_j^h}.
 ```
 
-三角不等式给出保留各模态差异的有限步上界：
+The triangle inequality yields a finite-step bound that retains the individual differences between modes:
 
 ```math
 \lVert R_h-R_*\rVert_\infty
@@ -118,7 +118,7 @@ R_h-R_*
      {A_*+\sum_{j\notin S}a_j q_j^h}.
 ```
 
-若至少存在一个更快模态，令 $A_f=\sum_{j\notin S}a_j$、 $q=\max_{j\notin S}q_j$。由于模态内容与它们的正权重混合均被 $F$ 控制，可以进一步得到
+If at least one faster mode exists, let $A_f=\sum_{j\notin S}a_j$ and $q=\max_{j\notin S}q_j$. Since modal content and its positive mixtures are bounded by $F$, we further obtain
 
 ```math
 \lVert R_h-R_*\rVert_\infty
@@ -128,13 +128,13 @@ R_h-R_*
 2F\frac{A_f}{A_*}q^h.
 ```
 
-若没有更快模态，则从第一步起就有 $`R_h=R_*`$。对于理想归一化，随着无观测时间增加，较快模态的份额逐渐减小，最终由慢模态摘要主导。只有一个有效最慢模态时， $`R_*`$ 就是它的内容。
+If no faster mode exists, $`R_h=R_*`$ holds from the first step. For ideal normalization, the share of faster modes decreases as the interval without observations grows, and the slow-mode summary eventually dominates. If there is only one effective slowest mode, $`R_*`$ is its content.
 
-这个界给出两个清晰的控制量：衰减系数之比控制份额消退的速度，初始证据与混合权重控制有限时间内的竞争强度。使用相同衰减系数、相同初始状态且最慢模态权重为正的方法，可以有相同的理想极限，同时在实验关心的有限时间区间内表现不同。
+The bound identifies two controls: ratios of decay factors determine how quickly modal shares disappear, while initial evidence and mixture weights determine competition over a finite time interval. Methods with the same decay factors, the same initial state and positive weight on the slowest mode can have the same ideal limit while behaving differently over the finite intervals relevant to the experiment.
 
-### 数值证据地板的适用区间
+### The interval in which the numerical evidence floor is inactive
 
-实际实现使用 $\varepsilon=10^{-6}$，读出为
+The implementation uses $\varepsilon=10^{-6}$ and reads
 
 ```math
 R_h^{(\varepsilon)}
@@ -142,24 +142,24 @@ R_h^{(\varepsilon)}
 =\frac{D_h}{\max(\varepsilon,D_h)}R_h.
 ```
 
-因此，上述关于实际归一化特征的等式和慢模态界，在 $D_h\geq\varepsilon$ 的区间直接成立。一个方便的充分条件是
+The preceding equalities and slow-mode bounds therefore apply directly to the implemented normalized feature over the interval where $D_h\geq\varepsilon$. A convenient sufficient condition is
 
 ```math
 A_*\rho_*^h\geq\varepsilon,
 ```
 
-因为其他模态的证据均非负。当 $`A_*\geq\varepsilon`$ 且 $`\rho_*\lt1`$ 时，下列时间范围满足这一条件：
+because the other modes contribute nonnegative evidence. When $`A_*\geq\varepsilon`$ and $`\rho_*\lt1`$, the following time range satisfies this condition:
 
 ```math
 0\leq h\leq
 \frac{\log(A_*/\varepsilon)}{-\log\rho_*}.
 ```
 
-本轮所有衰减系数都小于一。若无观测区间无限延长，证据最终低于地板，实际归一化特征趋向零；理想比值的慢模态极限描述的是移除地板后的数学表达式。有限步误差界和证据支持区间一起使用，才能准确联系实际实现。
+All decay factors in this experiment are less than one. If the interval without observations grows indefinitely, evidence eventually falls below the floor and the implemented normalized feature tends to zero. The slow-mode limit of the ideal ratio describes the mathematical expression with that floor removed. Combining the finite-step error bound with the interval of sufficient evidence connects the analysis to the implementation.
 
-## 5. 恢复观测时，核还控制新旧信息的结合
+## 5. When observations return, the kernel also controls the combination of old and new information
 
-在某个搬运位置重新收到图像时，写入网络给当前速度假设分配非负权重 $b$ 和特征 $f$。单位写入使每个模态都增加相同的分子 $bf$ 与证据 $b$。由于 $\sum_j c_j=1$，汇总后的更新为
+When an image returns at a transported location, the write network assigns a nonnegative weight $b$ and a feature $f$ to the current velocity hypothesis. A unit-gain write adds the same feature contribution $bf$ and evidence $b$ to every mode. Since $\sum_j c_j=1$, the aggregate update is
 
 ```math
 N_h^+=N_h+bf,
@@ -167,7 +167,7 @@ N_h^+=N_h+bf,
 D_h^+=D_h+b.
 ```
 
-在证据地板未介入且 $D_h+b\gt0$ 时，更新后的归一化特征为
+If the evidence floor is inactive and $D_h+b\gt0$, the updated normalized feature is
 
 ```math
 R_h^+
@@ -175,27 +175,27 @@ R_h^+
 +\frac{b}{D_h+b}f.
 ```
 
-这同样是一个正权重混合，清楚地分配历史信息与当前观测的作用。即使两种时间核在遮挡结束时给出相同的 $R_h$，不同的 $D_h$ 也会使它们对新观测采取不同的更新幅度。
+This is again a positive mixture, with explicit shares for historical information and the current observation. Even if two temporal kernels yield the same $R_h$ at the end of occlusion, different values of $D_h$ produce different update magnitudes when a new observation arrives.
 
-这里比较的是固定当前写入 $b,f$ 的条件更新；实际写入网络也读取先前记忆，因而可以进一步学习依赖历史的更新。模型的恢复阶段预测按“先预测、后接收图像”进行，能够分别观察长期保持与重新结合新信息的能力。
+The comparison conditions on a fixed current write $b,f$. The actual write network also reads the previous memory, so it can learn updates that depend on history. Recovery predictions follow the order "predict, then receive the image," allowing long-term retention and the incorporation of new information to be examined separately.
 
-## 6. 用这些性质寻找结构收益
+## 6. Conditions under which structure can help
 
-这些性质将下一步分析集中到三类有意义的情形。
+These properties focus the next analysis on three cases.
 
-- **多次写入形成不同的历史摘要。** 物体外观、局部可见范围和候选运动分配随时间变化时，不同模态会保留不同内容。幂律结构通过预先规定这些摘要的相对份额，提供跨多个时间尺度组织信息的方法。
-- **历史包含需要权衡的冲突信息。** 早晚观测、运动假设或视觉干扰留下不同证据时，模态间的内容差异决定权重分配能改变什么。有限步界进一步说明，目标遮挡时长与各模态衰减速度共同决定哪些差异仍在发挥作用。
-- **长时间缺失后重新出现观测。** 历史证据的剩余强度控制新旧信息的结合。比较恢复首帧与逐次接收图像后的误差，有助于区分长期保留能力和恢复更新能力。
+- **Repeated writes form different summaries of the past.** When object appearance, local visibility or assignment to motion hypotheses changes over time, different modes retain different content. A power-law structure prescribes their relative shares and organizes information across several time scales.
+- **History contains conflicting information that must be weighed.** Earlier and later observations, motion hypotheses or visual distractions can leave different evidence. Differences in modal content determine what a change in weights can affect. The finite-step bound further explains how the target occlusion duration and modal decay rates jointly determine which differences remain influential.
+- **Observations return after a long absence.** The remaining historical evidence controls the combination of old and new information. Comparing the first recovery prediction with errors after successive observations helps separate retention from adaptation during recovery.
 
-所以，分数阶结构的研究价值可以具体落实到有限时间内的历史选择、证据保留与更新规律。实验中的完整场景误差、已见物体误差和恢复曲线分别提供对应的观察窗口。以上结论来自递推本身，不预设当前实验中哪一种核取得更低预测误差。
+These identities make the role of fractional structure concrete: selecting history over a finite horizon, retaining evidence and controlling updates. Full-scene error, known-object error and recovery curves provide corresponding experimental views. These conclusions follow from the recurrence itself and do not assume which kernel achieves the lowest prediction error in the current experiment.
 
-## 7. 下一步方案：保存归一化内容与对数证据
+## 7. Next implementation: normalized content and log evidence
 
-上述分析提示一种直接的数值改进：每个模态保存归一化内容 $R_j$ 和对数证据 $L_j$，让低证据下的历史内容持续可用。其目标是稳定表示很小的证据及其相对权重，从状态表示上解决极小分子、分母的除法问题。以下是下一步实现方案，**本轮尚未实现或训练这一版本**。
+The analysis suggests a direct numerical improvement: store normalized content $R_j$ and log evidence $L_j$ in each mode so that historical content remains usable when evidence is small. The aim is to represent very small evidence and its relative weights stably, addressing division of tiny numerators by tiny denominators through the state representation. The following is the next implementation design; **this version has not yet been implemented or trained in the current experiment**.
 
-### 状态与空间传播
+### State and spatial propagation
 
-在正证据处定义
+At locations with positive evidence, define
 
 ```math
 R_j=\frac{Z_j}{E_j},
@@ -203,7 +203,7 @@ R_j=\frac{Z_j}{E_j},
 L_j=\log E_j.
 ```
 
-每个位置仍保存特征的各个通道，以及一个证据通道。由于时间衰减同时作用于原来的分子与分母，无观测的一步传播可写成
+Each location still stores the feature channels and one evidence channel. Temporal decay acts on both the original numerator and denominator, so a step without observation can be written as
 
 ```math
 R_j^{\mathrm{next}}=P R_j,
@@ -212,18 +212,18 @@ L_j^{\mathrm{next}}=P L_j+\log\rho_j
 =P L_j-\frac{1}{\tau_j}.
 ```
 
-这里 $P$ 是该步同一速度假设下的空间搬运。归一化内容随空间移动，证据在对数域中按时间递减，从而直接实现前述无观测传播性质。
+Here $P$ is the pixel permutation that transports the state under the same velocity hypothesis at that step. Normalized content moves in space while evidence decreases over time in the logarithmic domain, directly realizing the propagation property derived above.
 
-### 单位写入的稳定更新
+### A stable unit-gain write update
 
-一次观测带来分配权重 $b$ 和特征 $f$。对于正写入，令 $u=\log b$。新的对数证据通过稳定的两项对数求和更新：
+An observation supplies assignment weight $b$ and feature $f$. For a positive write, set $u=\log b$. Update the log evidence through a stable two-term log-sum operation:
 
 ```math
 L_j^+=\mathrm{logaddexp}(L_j,u)
 =\log\bigl(\exp(L_j)+\exp(u)\bigr).
 ```
 
-对数求和采用数值稳定实现，无需直接形成可能极小的原始证据。然后定义
+A numerically stable log-sum implementation avoids forming the potentially tiny original evidence directly. Then define
 
 ```math
 w_j^{\mathrm{old}}=\exp(L_j-L_j^+),
@@ -233,7 +233,7 @@ w_j^{\mathrm{new}}=\exp(u-L_j^+),
 R_j^+=w_j^{\mathrm{old}}R_j+w_j^{\mathrm{new}}f.
 ```
 
-两个权重非负且总和为一，因此更新保持特征的有界性。代回 $E_j=\exp(L_j)$ 与 $b=\exp(u)$，便得到
+The two weights are nonnegative and sum to one, so the update preserves bounded features. Substituting $E_j=\exp(L_j)$ and $b=\exp(u)$ gives
 
 ```math
 R_j^+
@@ -241,11 +241,11 @@ R_j^+
 =\frac{Z_j+bf}{E_j+b}.
 ```
 
-这与原来单位写入后得到的理想归一化比值代数等价，同时保留了明确的新旧信息权衡。
+This is algebraically equivalent to the ideal normalized ratio after the original unit-gain write, with an explicit balance between old and new information.
 
-### 跨时间模态与速度假设的读出
+### Readout across temporal modes and velocity hypotheses
 
-对每个速度假设，先计算各模态的对数质量及其汇总：
+For each velocity hypothesis, first compute the log mass of each mode and its aggregate:
 
 ```math
 m_j=\log c_j+L_j,
@@ -254,7 +254,7 @@ m_j=\log c_j+L_j,
 =\log\sum_j\exp(m_j).
 ```
 
-这里 $\mathrm{LSE}$ 表示稳定的 log-sum-exp。跨模态读出使用相对对数质量：
+Here $\mathrm{LSE}$ denotes a stable log-sum-exp. Readout across modes uses relative log masses:
 
 ```math
 \pi_j=\exp(m_j-\lambda),
@@ -264,15 +264,15 @@ R=\sum_j\pi_j R_j,
 Q=\sigma(\lambda).
 ```
 
-其中 $\pi$ 正是对 $m$ 的 softmax， $\sigma$ 为 sigmoid。因为 $\lambda=\log D$，置信度仍满足
+The vector $\pi$ is exactly the softmax of $m$, and $\sigma$ is the sigmoid. Since $\lambda=\log D$, confidence still satisfies
 
 ```math
 Q=\frac{D}{1+D}.
 ```
 
-于是特征汇总与置信度保持原来的数学含义：小证据可以使置信度降低，而它所对应的归一化历史内容仍有稳定表示。
+Feature aggregation and confidence thus retain their original mathematical meanings: small evidence can reduce confidence while the associated normalized historical content remains stably represented.
 
-最后，把不同速度假设的第一特征通道汇总为基础图像时，也使用对数权重。若速度假设 $v$ 的对数总证据为 $\lambda_v$，则
+Finally, use log weights when combining the first feature channel from different velocity hypotheses into a base image. If the log total evidence for velocity hypothesis $v$ is $\lambda_v$, then
 
 ```math
 \beta_v
@@ -281,12 +281,12 @@ Q=\frac{D}{1+D}.
 I_{\mathrm{base}}=\sum_v\beta_v R_{v,0}.
 ```
 
-这与正总证据处按证据加权的理想基础强度一致。预测网络继续读取各速度假设的归一化特征与置信度，基础强度的输出裁剪和解码器形式可以保持原样。这样，两处涉及极小证据的归一化都由稳定的相对权重计算完成。
+This equals the ideal evidence-weighted base intensity wherever total evidence is positive. The prediction network continues to read the normalized features and confidence for each velocity hypothesis, and the base-intensity clipping and decoder architecture can remain unchanged. Both normalizations involving tiny evidence are then computed through stable relative weights.
 
-### 零证据与计算预算
+### Zero evidence and computational budget
 
-零证据采用 $L_j=-\infty$、 $R_j=0$ 的约定。零写入对应 $u=-\infty$；若旧证据和新写入都为零，则保持零证据状态，并显式跳过两个负无穷数相减的计算。若只有新写入为正，就直接取 $R_j^+=f$。权重为零的模态采用 $\log c_j=-\infty$；一个速度假设或整个像素都没有支持时，同样用显式分支返回零特征、零置信度。具有正支持的位置再执行 softmax，避免无定义的全负无穷输入。
+Use the conventions $L_j=-\infty$ and $R_j=0$ for zero evidence. A zero write corresponds to $u=-\infty$. If both old evidence and the new write are zero, retain the zero-evidence state and explicitly skip the subtraction of two negative infinities. If only the new write is positive, set $R_j^+=f$ directly. For a mode with zero weight, use $\log c_j=-\infty$. If a velocity hypothesis or an entire pixel has no support, an explicit branch likewise returns zero features and zero confidence. Apply softmax only at locations with positive support to avoid an undefined all-negative-infinity input.
 
-采用同样的 FP32 存储时，每模态每位置仍为 $C_f+1$ 个通道，持续状态容量不变。运行时将乘法、除法的一部分替换为对数求和与指数运算，单步延迟和训练显存需要在实现后实测。有限精度仍可能舍弃相对份额极小的项，但可以避免仅因所有绝对证据一起衰减而丢失其主要相对结构。
+With the same FP32 storage, each mode and location still uses $C_f+1$ channels, leaving persistent state capacity unchanged. At runtime, log sums and exponentials replace some multiplications and divisions; per-step latency and training GPU memory must be measured after implementation. Finite precision may still discard terms with extremely small relative shares, but this representation can preserve the dominant relative structure when all absolute evidence values decay together.
 
-对同一写入与搬运路径，在正证据处，上述递推与无证据地板的理想比值代数等价。后续实验可据此在同一稳定表示上比较不同核形状，把研究重点放在历史结构及其预测价值上。
+Along the same write and transport path, at locations with positive evidence, these recurrences are algebraically equivalent to the ideal ratio without an evidence floor. Subsequent experiments can compare kernel shapes within this common stable representation and focus on the predictive value of temporal structure.

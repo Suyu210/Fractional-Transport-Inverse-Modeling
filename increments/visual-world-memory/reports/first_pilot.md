@@ -1,69 +1,69 @@
-# 固定状态下的分数阶视觉记忆：首轮实验
+# Fractional visual memory with a fixed state: motion-memory pilot
 
-2026 年 10 月 14 日 · Fractional Visual Memory
+2026-10-14 · Fractional Visual Memory
 
-**首轮实验建立了运动对齐与有限时间记忆的受控比较。** 在只观察前 24 帧、随后连续预测 48 帧的任务中，空间对齐的分数阶记忆取得 0.016150 的前景加权均方误差，比单尺度指数记忆降低 8.0%，比持久记忆降低 17.6%。模型有 22,619 个可训练参数，每条序列的持续状态为 972 KiB。
+**This pilot establishes a controlled comparison of motion alignment and finite temporal memory.** Given 24 observed frames followed by 48 frames of uninterrupted prediction, spatially aligned fractional memory achieves a foreground-weighted mean squared error of 0.016150: 8.0% below single-scale exponential memory and 17.6% below persistent memory. The model has 22,619 trainable parameters and maintains 972 KiB of persistent state per sequence.
 
-最有价值的现象是：**先让记忆跟着物体和相机移动，再用多个时间尺度组合历史。** 空间位置正确，历史才有用；时间结构决定这些历史如何共同参与预测。这一模型将 FTIM 的输运建模基础与有限状态历史核近似结合，用于部分可观测视觉预测。
+The clearest finding is that **memory must move with the objects and camera before multiple time scales can combine their histories effectively.** Spatial alignment determines whether a remembered shape reaches the right location; temporal structure determines how past observations contribute to prediction. The model combines FTIM's transport modeling with finite-state approximation of history kernels for partially observed visual prediction.
 
-[打开逐帧对比演示](demo.html) · [查看完整动画](assets/comparison.gif) · [数学机制与推导](../docs/memory_dynamics.md) · [实验协议](../docs/protocol.md)
+[Frame-by-frame comparison](demo.html) · [Full animation](assets/comparison.gif) · [Mathematical mechanism and derivations](../docs/memory_dynamics.md) · [Experimental protocol](../docs/protocol.md)
 
-## 一、模型需要记住什么
+## What must the model remember?
 
-三个数字在一个 48 × 48 的周期空间中独立移动，相机每次只能看到 24 × 24 的窗口。物体会进入视野、离开视野、与其他物体重叠，然后再次出现。模型从可见图像更新内部状态，并根据相机动作预测下一幅图像。
+Three digits move independently through a periodic 48 × 48 world. The camera sees only a 24 × 24 window at a time. Objects enter and leave the view, overlap, and reappear. The model updates its internal state from visible images and predicts the next image using the camera action.
 
-训练和测试都先提供 24 帧观察。训练预测随后 12 帧，测试将连续预测延长到 48 帧；这段预测只使用已经形成的记忆和给定的未来相机动作。训练、验证、测试分别使用 384、48、96 个完整片段，数字图像身份与片段种子按划分分离。所有方法共享相同片段，训练种子为 17 和 29。
+Both training and testing begin with 24 observed frames. Training predicts the next 12 frames; testing extends uninterrupted prediction to 48 frames. During this prediction interval, the model uses only its accumulated memory and the given future camera actions. The training, validation, and test splits contain 384, 48, and 96 complete episodes, respectively, with digit image identities and episode seeds separated across splits. All methods share the same episodes and use training seeds 17 and 29.
 
-这个环境将视觉记忆中的几何关系直接呈现出来，是受 FloWM 的 MNIST World 启发、独立实现的受控实验。具体图像尺寸、动作定义和训练规模见[数据来源](../data_sources.json)。
+This independently implemented, controlled environment makes the geometry of visual memory directly observable. It is inspired by FloWM's MNIST World. Image dimensions, action definitions, and training scale are recorded in [data sources](../data_sources.json).
 
-![同一测试片段的真实未来与四种预测](assets/prediction_contact_sheet.png)
+![Ground-truth future and four model predictions for the same test episode](assets/prediction_contact_sheet.png)
 
-演示固定采用训练种子 17 和测试集的前四个片段，默认显示第一个片段。前 24 帧显示共同输入，此后的画面来自各模型保存的预测；可以暂停、拖动时间轴并切换片段。
+The demonstration uses training seed 17 and the first four test episodes, showing the first episode by default. The first 24 frames display the shared input; subsequent frames come from each model's saved predictions. Playback supports pausing, timeline scrubbing, and episode selection.
 
-## 二、首轮结果：几何对齐与多尺度记忆各有贡献
+## Results: spatial alignment and multiple time scales both contribute
 
-以下均为两个训练种子、96 个测试片段、48 帧预测的平均值。加权均方误差将真实前景像素的权重设为背景的五倍，权重按每帧归一化；数值越小越好。IoU 使用 0.15 的前景阈值，数值越大越好。
+All values below are averages over two training seeds, 96 test episodes, and 48 predicted frames. Weighted MSE assigns ground-truth foreground pixels five times the background weight and normalizes weights within each frame; lower is better. Foreground IoU uses a threshold of 0.15; higher is better.
 
-| 方法 | 空间对齐 | 持续状态 | 加权均方误差 | 全图均方误差 | 前景 IoU |
+| Method | Spatial alignment | Persistent state | Weighted MSE | Full-image MSE | Foreground IoU |
 |---|---|---:|---:|---:|---:|
-| 分数阶四模态记忆 | 有 | 972 KiB | **0.016150** | **0.006233** | 0.3498 |
-| 自由四模态记忆 | 有 | 972 KiB | 0.016153 | 0.006233 | **0.3499** |
-| 单尺度指数记忆 | 有 | 243 KiB | 0.017564 | 0.006719 | 0.3367 |
-| 持久记忆 | 有 | 243 KiB | 0.019595 | 0.009112 | 0.2210 |
-| 分数阶四模态记忆 | 无相机补偿 | 972 KiB | 0.031229 | 0.011153 | 0.1524 |
-| 单尺度指数记忆 | 无相机补偿 | 243 KiB | 0.030914 | 0.009818 | 0.1585 |
-| 全背景参考 | — | — | 0.033739 | 0.008361 | 0.2687 |
-| 保持最后一幅可见图像 | — | — | 0.038619 | 0.015144 | 0.1276 |
+| Fractional, four modes | Yes | 972 KiB | **0.016150** | **0.006233** | 0.3498 |
+| Free kernel, four modes | Yes | 972 KiB | 0.016153 | 0.006233 | **0.3499** |
+| Single-scale exponential | Yes | 243 KiB | 0.017564 | 0.006719 | 0.3367 |
+| Persistent memory | Yes | 243 KiB | 0.019595 | 0.009112 | 0.2210 |
+| Fractional, four modes | No camera compensation | 972 KiB | 0.031229 | 0.011153 | 0.1524 |
+| Single-scale exponential | No camera compensation | 243 KiB | 0.030914 | 0.009818 | 0.1585 |
+| All-background reference | — | — | 0.033739 | 0.008361 | 0.2687 |
+| Repeat the last observed image | — | — | 0.038619 | 0.015144 | 0.1276 |
 
-全背景参考在没有前景的帧上得到 IoU 为一，因此它的 IoU 要与前景加权误差一起阅读。分数阶模型的前景均方误差为 0.10403，全背景参考为 0.25351，预测确实保留了前景信息。
+The all-background reference receives an IoU of one on frames with no foreground, so its IoU should be read alongside the foreground-weighted error. The fractional model's foreground MSE is 0.10403, compared with 0.25351 for the all-background reference: its predictions retain foreground information.
 
-**空间对齐的贡献最明显。** 在同样的四模态分数阶状态下，加入相机位移补偿使加权误差降低 48.3%。记忆被送到正确的空间位置后，模型才能把过去看见的形状用于未来视野。
+**Spatial alignment provides the largest improvement.** With the same four-mode fractional state, compensating for camera displacement reduces weighted error by 48.3%. Transporting memory to the correct location allows previously observed shapes to support prediction in future views.
 
-**多时间尺度提供了进一步收益。** 相对时间常数固定为八帧的单尺度参考，分数阶方案的误差降低 8.0%；相对可见区域覆盖写入、不可见区域持续保留的记忆，误差降低 17.6%。四模态方案也使用了四倍的持续状态，容量与精度的交换关系在下图中一并给出。
+**Multiple time scales provide a further improvement.** Fractional memory reduces error by 8.0% relative to the single-scale reference with a fixed time constant of eight frames, and by 17.6% relative to memory that overwrites visible regions while retaining invisible regions indefinitely. The four-mode method also uses four times as much persistent state. The figure below presents this capacity–accuracy tradeoff.
 
-**分数阶结构给出了很有竞争力的时间先验。** 同容量的自由谱模型从相同的四模态权重出发，再学习四个混合参数。两者加权误差仅相差约 0.02%，本轮可以看作基本持平。固定的分数阶谱已经达到自由谱的精度水平，使后续研究能够集中分析时间尺度和空间输运之间的关系。
+**The fractional structure supplies a competitive temporal prior.** The free-spectrum model has the same state capacity, starts from the same four-mode weights, and learns four additional mixture parameters. Their weighted errors differ by only about 0.02%, making them effectively tied in this pilot. The fixed fractional spectrum reaches the accuracy of the learned spectrum, allowing subsequent work to focus on the interaction between temporal scales and spatial transport.
 
-![误差与实际持续状态容量](assets/error_vs_state.png)
+![Prediction error against actual persistent state capacity](assets/error_vs_state.png)
 
-## 三、预测延长后发生了什么
+## What happens as prediction continues?
 
-| 预测区间 | 分数阶记忆 | 自由四模态 | 单尺度指数 | 持久记忆 |
+| Prediction interval | Fractional memory | Free kernel, four modes | Single-scale exponential | Persistent memory |
 |---|---:|---:|---:|---:|
-| 第 1–12 帧 | 0.012853 | 0.012837 | 0.013760 | 0.015957 |
-| 第 13–24 帧 | 0.018861 | 0.018870 | 0.020854 | 0.021986 |
-| 第 25–48 帧 | 0.016444 | 0.016452 | 0.017821 | 0.020220 |
+| Frames 1–12 | 0.012853 | 0.012837 | 0.013760 | 0.015957 |
+| Frames 13–24 | 0.018861 | 0.018870 | 0.020854 | 0.021986 |
+| Frames 25–48 | 0.016444 | 0.016452 | 0.017821 | 0.020220 |
 
-分数阶记忆在三个区间都优于当前单尺度和持久记忆参考。它在训练时只见过 12 帧的连续预测损失，测试则覆盖更长的演化过程。
+Fractional memory outperforms the current single-scale and persistent references in all three intervals. Training supervises only 12 consecutive prediction frames, while testing covers a longer evolution.
 
-![误差随预测长度变化](assets/error_by_horizon.png)
+![Prediction error by forecast horizon](assets/error_by_horizon.png)
 
-曲线后段的回落有明确的几何原因：本环境采用整数速度与 48 格的周期边界，完整世界每 48 帧回到同一构型，相机所在位置则可以不同。这一周期提供了输运一致性的检验。后续增加非周期运动和速度变化，可以进一步分离周期回归与历史记忆的作用。
+The late decline in the error curve has a specific geometric cause. Integer velocities and a periodic boundary of 48 cells return the complete world to the same configuration every 48 frames, although the camera can occupy a different position. This recurrence tests transport consistency. Adding nonperiodic motion and velocity changes would further separate periodic return from the contribution of historical memory.
 
-## 四、分数阶机制为什么适合这类问题
+## Why fractional memory fits this problem
 
-对于候选物体速度 $v$ 和相机位移 $a_t$，记忆地图每一步平移 $v-a_t$。视觉写入器根据当前图像和已有记忆，将新信息分配到九个速度候选。每个候选又包含四个时间尺度，分别积累图像特征与观察证据。
+For a candidate object velocity $v$ and camera displacement $a_t$, each memory map shifts by $v-a_t$ per step. A visual writer uses the current image and existing memory to distribute new information among nine velocity hypotheses. Each hypothesis contains four time scales, accumulating image features and observation evidence separately.
 
-时间权重采用正则化的分数阶型幂律核：
+Temporal weights follow a regularized fractional-type power-law kernel:
 
 ```math
 k_\alpha(\tau)=(1+\tau)^{\alpha-1},
@@ -72,48 +72,48 @@ k_\alpha(\tau)=(1+\tau)^{\alpha-1},
 k_\alpha(\tau)\approx\sum_{j=1}^{4}c_j\rho_j^\tau.
 ```
 
-四个正指数模态在零至 96 帧的设计区间逼近这条曲线。每一步只需更新固定数量的状态，计算量和存储量随历史长度保持不变。模态的实际脉冲贡献同时包含混合权重与写入增益；[记忆核图](assets/memory_kernels.png)画出了实现中的有效核。
+Four positive exponential modes approximate this curve over the design interval from zero to 96 frames. Each update touches a fixed number of states, so computation and storage remain constant as the history grows. A mode's actual impulse contribution includes both its mixture weight and its write gain; the [memory-kernel plot](assets/memory_kernels.png) shows the effective kernel used by the implementation.
 
-特征与观察证据分别输运、累积，再做归一化，使记忆强度和被观察的充分程度可以分别进入解码器。[数学说明](../docs/memory_dynamics.md)给出了两条可直接验证的性质：正权重和保正输运保证归一化特征有界；在固定写入路径下，核近似误差可以传递为表示误差界。这为研究有限状态近似、写入反馈和动态场景中的稳定性提供了明确起点。
+Features and observation evidence are transported and accumulated separately, then normalized. This allows remembered content and the amount of supporting observation evidence to enter the decoder separately. The [mathematical description](../docs/memory_dynamics.md) derives two directly testable properties: positive weights and positivity-preserving transport keep normalized features bounded; with a fixed write path, kernel approximation error yields a representation error bound. These properties provide a starting point for studying finite-state approximation, write feedback, and stability in dynamic scenes.
 
-## 五、这台笔记本的实际负担
+## Measured laptop cost
 
-实验使用 Intel Core Ultra 9 185H、32 GB 内存和 RTX 4060 Laptop 8 GB 显卡。输入、参数与状态采用 FP32，保留 PyTorch 的默认 cuDNN 数值设置。
+Experiments use an Intel Core Ultra 9 185H, 32 GB of RAM, and an RTX 4060 Laptop GPU with 8 GB of memory. Inputs, parameters, and states use FP32, with PyTorch's default cuDNN numerical settings retained.
 
-| 资源项 | 实测值 |
+| Resource | Measurement |
 |---|---:|
-| 分数阶模型参数 | 22,619 |
-| 每条序列的持续状态，包含特征与证据 | 972 KiB |
-| 分数阶模型训练峰值 GPU 张量占用 | 332.7 MiB |
-| 六组方法中的最大训练峰值 GPU 张量占用 | 425.2 MiB |
-| 每次 200 步训练与验证 | 约 50–62 秒 |
-| 12 次训练与验证合计 | 688.6 秒，约 11.5 分钟 |
+| Fractional-model parameters | 22,619 |
+| Persistent state per sequence, including features and evidence | 972 KiB |
+| Fractional-model peak GPU tensor allocation during training | 332.7 MiB |
+| Largest peak GPU tensor allocation across the six methods | 425.2 MiB |
+| Training and validation for each 200-step run | Approximately 50–62 seconds |
+| Total training and validation for 12 runs | 688.6 seconds, approximately 11.5 minutes |
 
-峰值显存指 PyTorch 分配的张量内存，运行环境和显示桌面还有各自开销。当前原型已经给多种子实验、参数对照和较大环境留下了充分余量。流式更新延迟另附实测记录，计时包含接收一帧图像、更新状态和输出一幅预测。
+Peak GPU memory refers to tensor memory allocated by PyTorch. The runtime and desktop display have additional costs. The prototype leaves substantial room for multiple seeds, parameter comparisons, and larger environments. Streaming latency is recorded separately and includes receiving an image tensor, updating the state, and producing a prediction.
 
-训练结束后，另用固定测试片段和种子 17 的检查点进行 20 次预热、200 次更新计时。下面列出分数阶模型的延迟；输入已位于计算设备上，状态初始化和输入传输在计时之外，GPU 每次计时前后同步。
+After training, the checkpoints from seed 17 were timed on a fixed test episode using 20 warm-up updates followed by 200 measured updates. The table below reports fractional-model latency. Inputs were already on the compute device; state initialization and input transfer were excluded. GPU timing synchronized the device before and after each update.
 
-| 计算设备 | P50 | P95 | P99 |
+| Device | P50 | P95 | P99 |
 |---|---:|---:|---:|
-| CPU 单线程 | 1.85 ms | 3.02 ms | 4.79 ms |
-| CPU 四线程 | 1.72 ms | 2.29 ms | 2.59 ms |
+| CPU, one thread | 1.85 ms | 3.02 ms | 4.79 ms |
+| CPU, four threads | 1.72 ms | 2.29 ms | 2.59 ms |
 | RTX 4060 Laptop | 2.17 ms | 3.82 ms | 4.64 ms |
 
-这个规模下，CPU 已能承担每帧更新。小张量上的 GPU 调度开销比较明显，适合把 GPU 用于训练与批量预测，再根据部署场景选择流式推理设备。若以 30 帧每秒的 33.3 ms 帧预算衡量，当前记忆模块留下了较大的计算余量；更高分辨率视觉编码器、视频解码和动作规划需要另行计入整机预算。
+At this scale, the CPU can handle each streaming update. GPU scheduling overhead is appreciable for small tensors, supporting a practical division between GPU training or batched prediction and a deployment-specific choice of streaming device. Against a 30 frames-per-second target and its 33.3 ms frame budget, the memory module leaves considerable compute headroom. Higher-resolution visual encoding, video decoding, and action planning must be included separately in a complete system budget.
 
-## 六、下一轮集中回答的数学问题
+## Mathematical questions motivated by the pilot
 
-**当运动发生变化、历史信息开始过时时，有限容量的分数阶记忆应如何调整时间权重？** 这个问题同时涉及可见性、空间输运误差和多尺度历史，适合继续形成一个聚焦的研究课题。
+**How should finite-capacity fractional memory adjust its temporal weights when motion changes and old information becomes stale?** The question brings together visibility, spatial transport error, and multiscale history in a focused research problem.
 
-1. **建立更强的同预算比较。** 在同一验证集上选择单尺度时间常数，让自由谱充分训练，并加入适配同一输入与输出的 ConvGRU 或对角状态空间模型。分别比较相同状态字节数和相同实测延迟预算下的预测精度。
-2. **加入运动变化。** 保留当前固定测试集，同时新增速度变化、转向及更长不可见区间，观察旧历史何时帮助恢复、何时造成残影。数据仍可以在本机生成。
-3. **研究依赖观察证据的遗忘。** 让阶数或模态权重随可见性、运动一致性调整，并保持正权重与固定状态容量。数学重点是写入反馈下的有界性、核近似误差和输运误差如何共同影响多步预测。
-4. **用更长历史检验优势。** 逐步延长观察前缀和不可见区间，报告五个训练种子、误差—容量曲线和误差—延迟曲线，再接入公开自然视频的局部观察任务。
+1. **Strengthen comparisons under a common budget.** Select the single-scale time constant on the same validation set, train the free spectrum sufficiently, and add a ConvGRU or diagonal state-space model adapted to the same inputs and outputs. Compare accuracy at equal state bytes and, separately, at equal measured latency budgets.
+2. **Introduce changes in motion.** Retain the fixed test set and add velocity changes, turns, and longer invisible intervals. Examine when old observations aid recovery and when they produce residual images. These data can still be generated locally.
+3. **Study forgetting conditioned on observation evidence.** Adjust the fractional order or mode weights using visibility and motion consistency while preserving positive weights and fixed state capacity. The mathematical focus is how boundedness under write feedback, kernel approximation error, and transport error jointly affect multistep prediction.
+4. **Test longer histories.** Extend the observation prefix and invisible intervals gradually. Report five training seeds, error–capacity curves, and error–latency curves, then connect the model to partial-observation tasks on public natural video.
 
-当前结果支持继续投入的方向是：**几何一致的分数阶视觉记忆，在小型世界模型中以有限状态保留多时间尺度信息。** [FloWM](https://arxiv.org/abs/2601.01075)提供空间记忆的直接背景，[FRAC](https://arxiv.org/abs/2609.36314)和[FRACTAL](https://proceedings.mlr.press/v306/li26cx.html)提供分数阶序列机制的相关工作；这里的研究空间聚焦在它们与部分可观测动态视觉的结合。
+The current results motivate **geometrically consistent fractional visual memory that retains multiple temporal scales in a small world model with a finite state.** [FloWM](https://arxiv.org/abs/2601.01075) supplies the direct background in spatial memory; [FRAC](https://arxiv.org/abs/2609.36314) and [FRACTAL](https://proceedings.mlr.press/v306/li26cx.html) provide related fractional sequence mechanisms. The research question here concerns their connection to partially observed dynamic vision.
 
-## 复现入口
+## Reproduction
 
-公开交付包含代码、有效配置、逐种子结果、选模记录与固定示例演示，见[复现说明](../REPRODUCING.md)和[实验记录](evidence/README.md)。结果表是两次训练的均值，逐种子完整数值与分段误差见 [results.json](results.json)。原始运行的检查点和逐片段数组保留为本地输出，可按复现命令重新生成；图表与演示来自原始保存预测。
+The public release includes code, effective configurations, per-seed results, model-selection records, and demonstrations built from fixed examples. See [reproduction instructions](../REPRODUCING.md) and the [experiment records](evidence/README.md). Tables report the means of two training runs; complete per-seed values and interval errors are in [results.json](results.json). Original checkpoints and per-episode arrays remain local run outputs and can be regenerated with the reproduction commands. Figures and demonstrations use the original saved predictions.
 
-25 项测试及 4 个子测试通过，覆盖数据划分、坐标输运、记忆容量、核逼近、梯度和未来图像隔离。12 个检查点均按验证集最优步骤选出；三个完整数据划分重新生成后哈希一致。各检查点的前四个测试片段还在 CPU 上重新推理，并对保存预测独立重算全部指标：CPU/GPU 最大像素差约 0.000153，最大逐帧加权误差差异约 0.00000249。汇总数据见 [results.json](results.json)。
+25 tests and 4 subtests passed, covering data splits, coordinate transport, memory capacity, kernel approximation, gradients, and isolation from future images. All 12 checkpoints were selected at the best validation step. Regenerating each of the three complete data splits reproduced its hash. The first four test episodes for every checkpoint were also rerun on the CPU, and all metrics were independently recomputed from the saved predictions. The maximum CPU/GPU pixel difference was approximately 0.000153; the maximum difference in per-frame weighted error was approximately 0.00000249. See [results.json](results.json) for the summary.

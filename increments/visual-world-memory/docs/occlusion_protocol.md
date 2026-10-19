@@ -1,18 +1,18 @@
-# 短期训练如何支持长时间遮挡后的视觉预测
+# Visual prediction through long occlusions after short-horizon training
 
-本轮研究一个明确问题：**在相同的持续状态容量下，分数阶记忆能否帮助只接受短遮挡训练的小模型，保留长时间不可见场景的可预测信息？**
+The experiment asks: **at the same persistent state capacity, can fractional memory help a small model trained only on short occlusions retain predictive information about a scene that remains invisible for much longer?**
 
-比较的重点是时间权重的结构。所有模型都把历史特征沿候选运动方向搬运到当前坐标；分数阶模型进一步用幂律组织不同年龄的信息。固定均匀混合核检验多时间尺度本身的作用，自由核检验让数据重新分配这些尺度的作用，单尺度核检验把状态用于一个时间尺度的效果。主要结果来自完整场景；初始阶段确实观察到的物体另设指标，使“记住已有信息”的能力能够单独呈现。
+The comparison centers on the structure of temporal weights. Every model transports past features along candidate motion directions into the current coordinates; the fractional model additionally organizes information of different ages through a power law. A fixed uniform mixture tests the effect of multiple time scales alone, free kernels test redistribution of those scales through learning, and single-scale kernels test allocating state to one time scale. The primary results concern the complete scene. Separate metrics for objects actually observed during the initial phase make retention of known information visible.
 
-实验参数由 [occlusion.json](../configs/occlusion.json) 定义，时间顺序与评分实现在 [occlusion_experiment.py](../fvm/occlusion_experiment.py)。这是使用 MNIST 精灵构成的可控视觉世界，面向机制比较；数据生成方式及原始资料见 [data_sources.json](../data_sources.json)。
+Experiment parameters are defined in [occlusion.json](../configs/occlusion.json); timing and scoring are implemented in [occlusion_experiment.py](../fvm/occlusion_experiment.py). The controlled visual world is constructed from MNIST sprites for mechanism comparisons. Its generation procedure and original sources are recorded in [data_sources.json](../data_sources.json).
 
-## 1. 共享模型与单位写入的记忆核
+## 1. Shared model and memory kernels with unit-gain writes
 
-场景为边长 48 的周期网格，摄像机每次观察中央的 24 × 24 图像。三个物体由缩放为 10 × 10 的 MNIST 图像构成，像素叠加采用最大值。物体速度和摄像机位移的两个坐标分量均取自 $`\{-1,0,1\}`$；物体速度在序列中固定，摄像机每 8 步重新选择动作。图像坐标按行、列排列。
+The scene is a periodic grid of side length 48. The camera observes its central 24 × 24 image at each step. Three objects are formed from MNIST images resized to 10 × 10; overlapping pixels are combined by their maximum. Each coordinate of object velocity and camera displacement belongs to $`\{-1,0,1\}`$. Object velocities remain fixed within a sequence, while the camera selects a new action every 8 steps. Image coordinates follow row-column order.
 
-每个模型保存 9 个候选速度方向。真实物体速度属于评价元数据，模型通过图像学习各方向的写入权重；摄像机动作作为已知输入。共享的空间搬运使用候选物体速度减去摄像机位移。写入网络、证据归一化和预测网络使用相同构造。
+Each model stores 9 candidate velocity directions. True object velocity belongs to evaluation metadata; the model learns assignment weights for each direction from the images. Camera actions are known inputs. The common spatial transport uses candidate object velocity minus camera displacement. The write network, evidence normalization and prediction network use the same construction.
 
-本轮对每个时间模态采用相同的单位增益写入。设 $\rho_j$ 为一步衰减系数， $c_j$ 为读出时的非负混合权重，有
+Every temporal mode receives the same unit-gain write in this experiment. Let $\rho_j$ be the one-step decay factor and $c_j$ the nonnegative mixture weight used at readout. Then
 
 ```math
 k(\ell)=\sum_{j=1}^{M}c_j\rho_j^\ell,
@@ -24,35 +24,35 @@ c_j\geq0,
 k(0)=1.
 ```
 
-这使所有方法对刚写入信息的核增益一致，比较集中在历史随时间衰减的形状。四模态模型的时间尺度在 1 至 256 之间等比分布，且 $\rho_j=\exp(-1/\tau_j)$。所有四模态方法共用这组固定衰减系数。
+This gives all methods the same kernel gain for newly written information, concentrating the comparison on the shape of temporal decay. The four-mode models use time scales geometrically spaced between 1 and 256, with $\rho_j=\exp(-1/\tau_j)$. All four-mode methods share these fixed decay factors.
 
-分数阶目标为
+The fractional target is
 
 ```math
 k_\alpha(\ell)=(1+\ell)^{\alpha-1},
 \qquad \alpha=0.5.
 ```
 
-固定权重由非负指数和在年龄 0 至 96 上近似此目标，再归一化为单位和。拟合只使用预设的数学函数，不使用训练、验证或测试图像。有限模态近似将幂律记忆转化为固定容量的递推状态，序列增长不增加需要保存的历史图像数量。
+Fixed weights are obtained by approximating this target with a nonnegative sum of exponentials over ages 0 to 96, then normalizing the weights to sum to one. The fit uses only the prescribed mathematical function, with no training, validation or test images. A finite set of modes turns power-law memory into a recurrence with fixed state capacity; longer sequences require no additional stored images.
 
-核作用于特征分子和证据分母，读出还包含归一化与学习到的局部修正。对单次孤立写入，分子和分母中的共同衰减可以抵消；时间核的作用主要体现为多次写入之间的相对权重，以及输入预测网络的证据强度。长期预测的改善由后续实验测量。
+The kernel acts on both the feature numerator and the evidence denominator, and readout also includes normalization and a learned local correction. For a single isolated write, common decay can cancel between numerator and denominator. The temporal kernel therefore acts mainly through relative weights across multiple writes and through evidence strength supplied to the prediction network. Improvements in long-term prediction are measured by the experiments.
 
-本轮单位写入规则由 [occlusion_models.py](../fvm/occlusion_models.py) 实现。第一轮 [memory_dynamics.md](memory_dynamics.md) 中的搬运、归一化和有界性推导仍适用；其中指数移动平均的写入增益对应第一轮实现，本轮采用上述单位增益定义。
+The unit-gain write rule is implemented in [occlusion_models.py](../fvm/occlusion_models.py). The transport, normalization and boundedness arguments in [memory_dynamics.md](memory_dynamics.md) from the motion-memory experiment remain applicable. Its exponential-moving-average write gain belongs to that implementation; the occlusion experiment uses the unit-gain definition above.
 
-## 2. 对照方法与相同状态预算
+## 2. Controls and a common state budget
 
-| 方法 | 时间权重 | 模态数 | 特征通道数 | 每条序列持续状态 | 学习参数数 |
+| Method | Temporal weights | Modes | Feature channels | Persistent state per sequence | Learned parameters |
 |---|---|---:|---:|---:|---:|
-| 固定分数阶核 | 固定幂律近似 | 4 | 2 | 972 KiB | 22,619 |
-| 自由核：分数阶初始化 | 从幂律近似出发学习混合权重 | 4 | 2 | 972 KiB | 22,623 |
-| 固定均匀混合核 | 四个尺度等权 | 4 | 2 | 972 KiB | 22,619 |
-| 自由核：均匀初始化 | 从等权出发学习混合权重 | 4 | 2 | 972 KiB | 22,623 |
-| 单尺度核 | 一个经短遮挡验证选择的指数核 | 1 | 2 | 243 KiB | 22,619 |
-| 相同状态容量的单尺度核 | 一个经短遮挡验证选择的指数核 | 1 | 11 | 972 KiB | 57,836 |
+| Fixed fractional kernel | Fixed power-law approximation | 4 | 2 | 972 KiB | 22,619 |
+| Free kernel: fractional initialization | Learn mixture weights from a power-law initialization | 4 | 2 | 972 KiB | 22,623 |
+| Fixed uniform mixture | Equal weights on four scales | 4 | 2 | 972 KiB | 22,619 |
+| Free kernel: uniform initialization | Learn mixture weights from equal weights | 4 | 2 | 972 KiB | 22,623 |
+| Single-scale kernel | One exponential selected by short-occlusion validation | 1 | 2 | 243 KiB | 22,619 |
+| Single-scale kernel with matched state capacity | One exponential selected by short-occlusion validation | 1 | 11 | 972 KiB | 57,836 |
 
-自由核通过 softmax 学习四个混合权重，保持正权重和单位和；衰减系数固定。两个初始化分别回答“放松分数阶约束是否有利”和“训练是否依赖已经给定的分数阶起点”。相同种子下，四个多尺度模型使用相同的网络初始化、批次抽样和遮挡长度抽样。
+Free kernels learn four mixture weights through softmax, preserving positivity and unit sum; decay factors remain fixed. The two initializations ask whether relaxing the fractional constraint helps and whether training depends on the fractional starting point. For a given seed, the four multiscale models share network initialization, batch sampling and occlusion-length sampling.
 
-持续状态包含每个模态、每个候选速度方向上的特征图和一张证据图。以 FP32 储存，其字节数为
+Persistent state contains feature maps and one evidence map for each temporal mode and candidate velocity direction. With FP32 storage, its size in bytes is
 
 ```math
 B=4 M V(C_f+1)W^2,
@@ -60,34 +60,34 @@ B=4 M V(C_f+1)W^2,
 \qquad W=48.
 ```
 
-四模态、两通道对应 $M(C_f+1)=12$；单模态将通道增加到 11，也得到相同状态容量。增加通道同时扩大了写入与预测网络，因此相同状态容量的单尺度模型有更多学习参数。表中同时保留低成本单尺度模型，以展示实际状态开销。
+Four modes with two feature channels give $M(C_f+1)=12$. A single mode with 11 feature channels has the same state capacity. Increasing the channel count also enlarges the write and prediction networks, so the single-scale model with matched state capacity has more learned parameters. The table retains the lower-cost single-scale model to show its actual state cost.
 
-## 3. 短遮挡训练与长遮挡评价
+## 3. Short-occlusion training and long-occlusion evaluation
 
-每条序列先输入 12 帧完整的局部观测。接下来暂停图像输入，模型继续接收摄像机动作并逐帧预测。遮挡结束后，模型先预测重新出现的图像，再接收这一图像以预测下一帧。
+Each sequence begins with 12 complete local observations. Image input then stops, while the model continues to receive camera actions and predict each frame. At the end of occlusion, the model first predicts the returning image, then receives it before predicting the next frame.
 
-| 阶段 | 训练与验证 | 测试 |
+| Phase | Training and validation | Test |
 |---|---|---|
-| 初始观测 | 12 帧 | 同样的 12 帧 |
-| 连续缺失图像 | 训练随机取 1、2、4 帧；验证固定 4 帧 | 分别取 4、8、16、32 帧 |
-| 恢复阶段 | 4 次预测；按顺序接收前 3 帧恢复图像 | 相同顺序 |
-| 序列缓存长度 | 20 帧 | 48 帧 |
+| Initial observations | 12 frames | The same 12 frames |
+| Consecutive missing images | Training samples 1, 2 or 4 frames; validation fixes 4 frames | Separately evaluate 4, 8, 16 and 32 frames |
+| Recovery | 4 predictions; receive the first 3 recovery images in order | The same ordering |
+| Cached sequence length | 20 frames | 48 frames |
 
-以 32 帧遮挡为例，帧号 0 至 11 是已知前缀，12 至 43 是不可见区间，44 至 47 是恢复阶段。模型在预测第 44 帧之前，最后接收的图像仍为第 11 帧；预测完成后才接收第 44 帧。
+For a 32-frame occlusion, frames 0 through 11 form the observed prefix, frames 12 through 43 are invisible, and frames 44 through 47 form recovery. Before predicting frame 44, the last image received is still frame 11. Frame 44 is received only after its prediction has been made.
 
-训练中的最长缺失区间是 4 帧，恢复首帧的预测又向前推进一步，因此训练损失实际包含**距离最后观测 5 步**的无观测预测。测试的 32 帧遮挡与恢复首帧分别评估距离最后观测 32 步、33 步的预测能力。
+The longest missing interval during training is 4 frames. Predicting the first recovery frame advances one more step, so the training loss includes an unobserved prediction **5 steps after the last observation**. The 32-frame test occlusion and its first recovery frame evaluate predictions 32 and 33 steps after the last observation, respectively.
 
-固定整数速度使完整世界在第 48 步回到最初位置。测试有效图像只使用帧号 0 至 47；第 48 帧完整世界回归不进入评分。摄像机继续按动作运动，部分物体也可能更早再次进入视野。评价保留这些自然出现的场景变化。
+Fixed integer velocities return the complete world to its initial positions at step 48. Evaluation uses only frames 0 through 47; the full-world return at frame 48 does not enter the score. The camera continues to move according to its actions, and some objects may reenter the view earlier. Evaluation retains these naturally occurring scene changes.
 
-测试各遮挡长度都从同一个初始前缀重新初始化状态，并使用训练阶段选定的同一个检查点。测试图像不会更新模型参数；不可见区间内的图像只进入损失或评分，恢复阶段严格遵守先预测、后观察的顺序。
+For each test occlusion length, the state is reinitialized from the same observed prefix and evaluated with the same checkpoint selected during training. Test images never update model parameters. Images inside the invisible interval enter only the loss or score, and recovery strictly follows prediction before observation.
 
-## 4. 训练、调参与数据划分
+## 4. Training, tuning and data splits
 
-训练使用 512 条序列，验证使用 64 条，测试使用 128 条。三部分沿用原有 MNIST 身份划分：训练取官方训练集索引 0 至 49,999，验证取 50,000 至 59,999，测试取官方测试集。图像身份与完整序列随机种子分别隔离；生成基准种子为 10419。改变序列长度保持已有图像、动作和评价掩码前缀完全相同。
+Training uses 512 sequences, validation uses 64, and testing uses 128. The three sets retain the original MNIST identity split: official training indices 0 through 49,999 for training, 50,000 through 59,999 for validation, and the official test set for testing. Image identities and complete-sequence random seeds are separated across splits; the base generation seed is 10419. Changing sequence length preserves the existing prefix of images, actions and evaluation masks exactly.
 
-正式训练种子为 17、29、43、61、79，每种方法各训练 5 次。每次训练 320 步，批量为 4，学习率为 0.002，采用 AdamW、权重衰减 0.0001 和范数上限为 1 的梯度裁剪。单个批次共用一个随机抽取的训练遮挡长度。
+Formal training seeds are 17, 29, 43, 61 and 79, giving 5 runs per method. Each run uses 320 steps, batch size 4, learning rate 0.002, AdamW with weight decay 0.0001, and gradient clipping at norm 1. A single randomly sampled training occlusion length is shared within each batch.
 
-总损失包含不可见区间预测、初始观测期间的一步预测和恢复阶段预测：
+The total loss combines prediction during the invisible interval, one-step prediction during the observed prefix, and recovery prediction:
 
 ```math
 \mathcal L=
@@ -96,19 +96,19 @@ B=4 M V(C_f+1)W^2,
 +0.25\mathcal L_{\mathrm{recovery}}.
 ```
 
-各项均为前景加权均方误差。像素真值大于 0.15 时权重为 5，其余为 1。训练时，每项先在每条序列对应的时间段内按像素权重归一化，再对批次取平均。
+Each loss term is a foreground-weighted mean squared error. A pixel receives weight 5 when its true intensity exceeds 0.15 and weight 1 otherwise. During training, each term is first normalized by pixel weights over its corresponding time interval within each sequence, then averaged across the batch.
 
-第 1 步及以后每 80 步进行短遮挡验证。检查点仅按 4 帧遮挡区间的平均加权误差选取。两个单尺度方法各自从时间常数 2、8、32、128 中选择最优值；每个候选均使用独立调参种子 101、相同的 320 步训练预算及同一短遮挡验证规则。选定后以正式 5 个种子重新训练，测试结果不参与时间常数或检查点选择。实际选定配置保存在调参运行的 `selected_config.json` 中。
+Short-occlusion validation runs at step 1 and every 80 steps thereafter. Checkpoints are selected solely by mean weighted error over the 4-frame occlusion interval. Each of the two single-scale methods chooses its time constant from 2, 8, 32 and 128. Every candidate uses the independent tuning seed 101, the same 320-step training budget, and the same short-occlusion validation rule. After selection, the method is retrained with the 5 formal seeds. Test results do not enter time-constant or checkpoint selection. The selected configuration is saved in the tuning run's `selected_config.json`.
 
-## 5. 已见物体掩码与完整场景评分
+## 5. Known-object masks and full-scene scoring
 
-评价掩码只选择在初始 12 帧内充分观察过的物体。令 $S_i$ 为物体完整精灵， $O_{i,t}$ 为该物体单独渲染后的当前局部图像， $I_t$ 为所有物体按最大值叠加的实际图像。物体在像素上对实际图像有贡献时，满足
+The evaluation mask selects only objects sufficiently observed during the initial 12 frames. Let $S_i$ be the complete object sprite, $O_{i,t}$ its current local image rendered in isolation, and $I_t$ the actual image obtained by taking the maximum across all objects. An object contributes to a pixel in the actual image when
 
 ```math
 O_{i,t}(x)\geq I_t(x)-10^{-7}.
 ```
 
-仅对这些像素累计可见强度。一个物体在初始前缀中至少有两帧满足下式，才被标记为已见：
+Visible intensity is accumulated only over those pixels. An object is marked as known only if at least two frames in the initial prefix satisfy
 
 ```math
 \sum_x O_{i,t}(x)
@@ -116,34 +116,34 @@ O_{i,t}(x)\geq I_t(x)-10^{-7}.
 \geq\frac12\sum_x S_i(x).
 ```
 
-资格确定后保持不变。每个评价时刻的已见前景掩码，是合格物体中同时满足像素强度大于 0.15、且对实际最大值图像有贡献的像素并集。更亮的未知物体覆盖已知物体时，该覆盖像素不计为已见前景；相等最大值可以归属于双方。
+Once eligibility is determined, it remains fixed. At each evaluation time, the known-foreground mask is the union of pixels from eligible objects whose intensity exceeds 0.15 and that contribute to the actual maximum-composited image. If a brighter unknown object covers a known object, the covered pixel is excluded from known foreground. Ties at the maximum may be attributed to both objects.
 
-掩码由原始数字身份、精灵、物体位置和摄像机位置生成，只供评分。模型输入始终为允许观察到的图像与摄像机动作。未知物体完整保留在场景和全图指标中，没有已见物体的序列也保留在完整测试集。
+Masks are generated from original digit identities, sprites, object positions and camera positions, and are used only for scoring. Model inputs always remain the images permitted by the observation schedule and the camera actions. Unknown objects remain in the scene and in full-image metrics, and sequences with no known objects remain in the complete test set.
 
-主要指标是 **32 帧遮挡最后 4 帧的完整图像加权均方误差**，用于集中观察长时间无图像输入后的预测质量。同时报告：
+The primary metric is **full-image weighted mean squared error over the last 4 frames of a 32-frame occlusion**, concentrating the evaluation on prediction after a long interval without images. Also report:
 
-- 各遮挡长度的逐帧误差与全段平均误差。
-- 全图均方误差、前景误差、背景误差和前景交并比。
-- 相同长时区间的已见前景误差及存在已见前景的帧比例。
-- 遮挡最后一帧、恢复首帧，以及接收 3 帧恢复图像后的预测误差。
-- 持续状态字节数、模型参数量、训练峰值显存和单次更新延迟。
+- Per-frame errors and mean errors over the full interval for each occlusion length.
+- Full-image mean squared error, foreground error, background error and foreground intersection over union.
+- Known-foreground error over the same late interval, together with the proportion of frames containing known foreground.
+- Prediction error on the last occluded frame, the first recovery frame, and after receiving 3 recovery images.
+- Persistent state bytes, model parameter count, peak training GPU memory and latency per update.
 
-评价先按每帧的像素权重归一化，再平均对应序列和时刻。某帧没有已见前景时，其已见前景误差记为缺失，不作为零误差；同时报告有效帧比例。完整场景指标覆盖所有测试帧。零图像与最后一次观察图像作为额外的静态参考。
+Evaluation first normalizes each frame by its pixel weights, then averages over the relevant sequences and times. A frame with no known foreground has a missing known-foreground error rather than zero error; the fraction of eligible frames is also reported. Full-scene metrics cover every test frame. A zero image and the last observed image serve as additional static references.
 
-## 6. 结果如何支持数学问题
+## 6. Connecting results to mathematical questions
 
-分数阶核与固定均匀核共享网络、模态、衰减系数和状态容量，两者差异直接体现幂律权重分配的作用。两个自由核检验短遮挡监督能否自行找到适合长时间预测的权重，以及分数阶初始化的作用。相同状态容量的单尺度核则检验：把有限状态用于多个时间尺度，相较于增加单尺度特征通道，是否更有利于长期保留信息。
+The fractional and fixed uniform kernels share the network, modes, decay factors and state capacity, so their difference directly tests power-law weight allocation. The two free kernels test whether short-occlusion supervision can learn weights suitable for long-term prediction and whether fractional initialization helps. The single-scale kernel with matched state capacity asks whether distributing finite state across time scales retains information longer than adding feature channels at one time scale.
 
-因此，最有价值的结果是完整场景与已见物体上持续出现的长时收益，并能在五个训练种子及相同测试序列间复现。若收益集中在某类时间尺度、可见历史或恢复阶段，逐帧曲线与评价掩码可以进一步定位其来源，指导下一步改进核形状、写入方式和长期预测目标。
+The clearest evidence would be a sustained long-horizon benefit on both the complete scene and known objects across the five training seeds, evaluated on the same test sequences. If a benefit is concentrated in particular time scales, visible histories or recovery phases, per-frame curves and evaluation masks can localize its source and guide changes to kernel shape, write rules and long-term prediction objectives.
 
-保存结果包含配置、源码摘要、完整划分摘要、检查点选择轨迹、逐序列逐时刻指标与固定的前四条测试示例。它们共同支持从结果图回到实际预测数组的复算。
+Saved results include configurations, source digests, complete split digests, checkpoint-selection histories, metrics for every sequence and time, and the fixed first four test examples. Together they support recomputation from the published plots back to the underlying prediction arrays.
 
-## 7. 时间常数与数值表示的补充诊断
+## 7. Additional diagnostics of time constants and numerical representation
 
-正式比较完成后，使用已经保存的检查点进一步解释长遮挡表现。两项诊断都保留正式训练、短期验证选择和主结果。
+After the formal comparison, saved checkpoints are used to explain long-occlusion behavior. Both diagnostics preserve the formal training, short-validation selection and primary results.
 
-第一项统一评价调参阶段的八个单尺度检查点。它们来自同一个调参种子，覆盖两种状态容量与四个时间常数。短验证误差与长遮挡误差并列展示，用于理解短期选模偏好的时间尺度；长遮挡结果不用于重新选择正式基线。证据强度只统计已见前景中存在历史写入支持的运输路径，分别记录每个候选速度和跨速度汇总后的分布。
+The first diagnostic evaluates all eight single-scale checkpoints from tuning under a common procedure. They share one tuning seed and cover two state capacities and four time constants. Short-validation and long-occlusion errors are presented together to examine the time scales favored by short-horizon selection; long-occlusion results do not reselect the formal baseline. Evidence strength is measured only along transport paths with historical write support in known foreground, with distributions recorded both per velocity hypothesis and after aggregation across velocities.
 
-第二项固定正式单尺度模型的十个检查点，将推理时两处证据分母的下限从 $10^{-6}$ 降到 $10^{-12}$，评价 32 帧遮挡。学习参数、核、置信度公式、输出裁剪与检查点选择全部保留。每次诊断先用原下限重放并核对保存指标，再计算较小下限的结果。这是已有检查点对数值实现的敏感性分析，没有重新训练模型。
+The second diagnostic fixes the ten formal single-scale checkpoints and lowers both evidence-denominator floors at inference from $10^{-6}$ to $10^{-12}$, then evaluates the 32-frame occlusion. Learned parameters, kernels, confidence formulas, output clipping and checkpoint selection remain unchanged. Each diagnostic first replays the original floor and checks the saved metrics, then computes results with the smaller floor. This measures sensitivity of existing checkpoints to the numerical implementation; no model is retrained.
 
-短时间常数下，证据在长盲区内可能变得很小。其归一化形式、适用区间和新旧证据更新规律见 [无观测区间的数学分析](occlusion_memory_analysis.md)。两项诊断分别由 [时间常数分析](../scripts/analyze_occlusion_timescales.py) 与 [证据下限分析](../scripts/analyze_occlusion_floor.py) 实现。
+With a short time constant, evidence can become very small during a long invisible interval. Its normalization, range of validity and rules for combining old and new evidence are derived in the [analysis of memory without observations](occlusion_memory_analysis.md). The two diagnostics are implemented in the [time-constant analysis](../scripts/analyze_occlusion_timescales.py) and [evidence-floor analysis](../scripts/analyze_occlusion_floor.py).

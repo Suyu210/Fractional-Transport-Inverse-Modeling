@@ -2,7 +2,9 @@
 
 This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify the component snapshots.
 
-## 0.2.2 — Mathematical typesetting
+## 0.2.2 — English documentation and mathematical typesetting
+
+- Revised all research documentation in English while preserving its structure, mathematical arguments and experimental results. Both interactive demonstrations now use English throughout.
 
 - Separated inline mathematics from adjacent Chinese punctuation and protected star subscripts from Markdown emphasis parsing.
 - Preserved the unified research narrative, experimental code and numerical results of 0.2.1.
