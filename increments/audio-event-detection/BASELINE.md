@@ -1,6 +1,6 @@
 # Audio baseline 0.1.0
 
-Prepared for review on 19 October 2026. The experiment was conducted on 12 October 2026. The planned release tag is `audio-memory-v0.1.0`; this local candidate does not establish a published tag.
+Research baseline dated 19 October 2026; experiment completed on 12 October 2026. Release tag: `audio-memory-v0.1.0`.
 
 ## Contract
 
@@ -14,7 +14,7 @@ The baseline includes the causal log-mel frontend, official recording-level spli
 - Official folds and class definitions: `marmoi/dcase2023_task4b_baseline`, commit `1f9e1a04d03ee17d4124b3e860867e6b0ae27662`.
 - Evaluation: five official recording-level folds, common 30-second warm-up, scene-available labels, equal-record primary squared error; validation-only model and threshold selection.
 - Result: selected 30-second history gives 0.03478845 Brier versus 0.03580163 for selected 5-second history; relative reduction 2.83%.
-- Reference implementation: [experiment provenance](reports/experiment_provenance.json) records the original numerical-source and result hashes; [baseline manifest](baseline.json) identifies this complete publication candidate.
+- Reference implementation: [experiment provenance](reports/experiment_provenance.json) records the original numerical-source and result hashes; [baseline manifest](baseline.json) identifies this released component.
 
 The computational feature, training, scoring, and diagnostic code and the numerical result files are retained from the original experiment. Publication changes add navigation, an explicit research progression, data-source records, and a pinned default official-metadata version. Fresh source snapshots written by `scripts/capture_manifest.py` go to ignored `runs/`, preserving the original experiment record.
 

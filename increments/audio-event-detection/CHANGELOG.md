@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 — local review candidate, 2026-10-19
+## 0.1.0 — Causal acoustic history, 2026-10-19
 
-First independently versioned audio increment within FTIM. The scientific experiment dates from 2026-10-12; this entry records preparation of its publication baseline.
+First independently versioned audio increment within FTIM. The scientific experiment dates from 2026-10-12; this version records its reproducible research baseline.
 
 ### Included experiment
 
