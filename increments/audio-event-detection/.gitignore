@@ -1,0 +1,11 @@
+data/raw/
+data/features/
+__pycache__/
+*.pyc
+.venv/
+reports/predictions*.npz
+reports/*predictions*.npz
+reports/**/predictions.npz
+
+data/metadata/
+runs/

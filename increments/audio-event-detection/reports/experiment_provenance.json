@@ -1,0 +1,33 @@
+{
+  "experiment_date": "2026-10-12",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26220-SP0",
+  "versions": {
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "matplotlib": "3.10.9"
+  },
+  "data_record": "https://zenodo.org/records/7244360",
+  "official_source_commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+  "scope": "Scientific code and numerical results from the original history-availability pilot. Publication documentation and data-fetching portability changes are versioned separately in baseline.json.",
+  "scientific_source_sha256": {
+    "src/audio_features.py": "1e43e293974193c65ceebf02a38a2c25bbb525763385328931d209894cbb72b8",
+    "scripts/extract_features.py": "3b028b5916703b25f328036b67234870cca2f20c44e3570442e20d223f6906f2",
+    "scripts/run_context_pilot.py": "3113d23d9491dfec488d6dff81156bdce452da1e0dbc87afafcdbdb509ec6645",
+    "scripts/run_synthetic_controls.py": "ea8028afa31ffb6e92fe3c129f324b2f55234ac55ffcc8325aecfbd5128a7387",
+    "scripts/analyze_context_results.py": "e102dd8183f6c277f34a3089b1a16ad299d3fd2eedcf910392823d92a448357e",
+    "tests/test_audio_features.py": "786452bfb33ee2753be60d1cb0277f099c4e4103e5627da866b630e62c92f881",
+    "tests/test_context_pilot.py": "6299bd6305af0818bfe39a12791e228a0b1caa4bd72dbe5ad37005fef1a4be79",
+    "requirements.txt": "e5bda5f472fbd6e50be653b7ad352a9e77c0e3f282bc83ef0ae9a4fc8ce1c0a6"
+  },
+  "result_sha256": {
+    "reports/context_pilot/metrics.json": "6625d43bf38eb667454b9a01ec79b3b52244502ea1a18d1b458647a5501b9c91",
+    "reports/context_pilot/per_record.csv": "349775e2b56cb2f09c13958dafcd8cc498447f1fd2128841c0ffcdf76380a4da",
+    "reports/context_pilot/paired_record_differences.csv": "7da16afdfcc718fd519ed795d9fea2fc471e375c81f2f225dd251d56f4fd9445",
+    "reports/context_pilot/context_pilot.png": "c2cf4f41c12e86843041ce5907895a6788d6a708397e485b33714febe6f3768e",
+    "reports/context_diagnostics.json": "0bb40f54ec9a1772c662afb982c49875b9dc4d2662d56d329a1f6d3d420b14bc",
+    "reports/synthetic_controls.json": "8f7b2c9fb3b93ea39b7c270756b7d4733f8ea3cd6a0a1c7e61cfde1c6aeeacae",
+    "reports/data_audit.json": "c719a5ea9b567dfeb0a16b3c362b68a23469b6fa34e4c62e2aa002ecccb7a7dd"
+  }
+}

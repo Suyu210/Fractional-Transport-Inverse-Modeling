@@ -1,0 +1,1219 @@
+{
+  "aggregate": {
+    "H0": {
+      "record_mean_masked_brier": 0.03875580496202813,
+      "pooled_macro_class_brier": 0.03663736827155853,
+      "pooled_macro_f1": 0.3705291464985288,
+      "record_mean_shared3_brier": 0.04471924045467252
+    },
+    "H1": {
+      "record_mean_masked_brier": 0.03735306371147147,
+      "pooled_macro_class_brier": 0.03563948367488876,
+      "pooled_macro_f1": 0.36999467565056376,
+      "record_mean_shared3_brier": 0.04302394868040321
+    },
+    "H5": {
+      "record_mean_masked_brier": 0.03580162660718603,
+      "pooled_macro_class_brier": 0.03558757922566383,
+      "pooled_macro_f1": 0.37650831931226886,
+      "record_mean_shared3_brier": 0.040658360821199974
+    },
+    "H15": {
+      "record_mean_masked_brier": 0.03537694374010157,
+      "pooled_macro_class_brier": 0.035754083806581266,
+      "pooled_macro_f1": 0.3764756694950849,
+      "record_mean_shared3_brier": 0.03980005149177372
+    },
+    "H30": {
+      "record_mean_masked_brier": 0.03478845284855243,
+      "pooled_macro_class_brier": 0.03564030482192825,
+      "pooled_macro_f1": 0.3853836198074391,
+      "record_mean_shared3_brier": 0.03881254042995938
+    },
+    "selected_short": {
+      "record_mean_masked_brier": 0.03580162660718603,
+      "pooled_macro_class_brier": 0.03558757922566383,
+      "pooled_macro_f1": 0.37650831931226886,
+      "record_mean_shared3_brier": 0.040658360821199974
+    },
+    "selected_long": {
+      "record_mean_masked_brier": 0.03478845284855243,
+      "pooled_macro_class_brier": 0.03564030482192825,
+      "pooled_macro_f1": 0.3853836198074391,
+      "record_mean_shared3_brier": 0.03881254042995938
+    },
+    "scene_prior": {
+      "record_mean_masked_brier": 0.029828421711741243,
+      "pooled_macro_class_brier": 0.03540175825173703,
+      "pooled_macro_f1": 0.3635735717106687,
+      "record_mean_shared3_brier": 0.02951261084808244
+    }
+  },
+  "folds": {
+    "1": {
+      "H0": {
+        "context_seconds": 0,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.03493160380738301,
+        "thresholds": [
+          0.15,
+          0.5,
+          0.4,
+          0.25,
+          0.5,
+          0.5,
+          0.15,
+          0.35,
+          0.25,
+          0.45,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04007918517784003,
+          "0.001": 0.03919027049317803,
+          "0.01": 0.03716768225313745,
+          "0.1": 0.0353749681987383,
+          "1.0": 0.035087245783254714,
+          "10.0": 0.03493160380738301
+        }
+      },
+      "H1": {
+        "context_seconds": 1,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03474327284830861,
+        "thresholds": [
+          0.1,
+          0.45,
+          0.35,
+          0.25,
+          0.5,
+          0.5,
+          0.1,
+          0.3,
+          0.25,
+          0.4,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04272956126205541,
+          "0.001": 0.041101116131414324,
+          "0.01": 0.03779474416132867,
+          "0.1": 0.035326602919556326,
+          "1.0": 0.03474327284830861,
+          "10.0": 0.035148692981402156
+        }
+      },
+      "H5": {
+        "context_seconds": 5,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.03414261783926611,
+        "thresholds": [
+          0.1,
+          0.4,
+          0.3,
+          0.25,
+          0.5,
+          0.5,
+          0.25,
+          0.25,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.05152478279573751,
+          "0.001": 0.04560303831992049,
+          "0.01": 0.03745567429512245,
+          "0.1": 0.03414261783926611,
+          "1.0": 0.034283364338044915,
+          "10.0": 0.035162427563278274
+        }
+      },
+      "H15": {
+        "context_seconds": 15,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.03328005509553042,
+        "thresholds": [
+          0.15,
+          0.4,
+          0.35,
+          0.25,
+          0.5,
+          0.5,
+          0.3,
+          0.25,
+          0.35,
+          0.45,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.0700474536995914,
+          "0.001": 0.049852967567081574,
+          "0.01": 0.03699336560236813,
+          "0.1": 0.03328005509553042,
+          "1.0": 0.033731253828336194,
+          "10.0": 0.03496452750263875
+        }
+      },
+      "H30": {
+        "context_seconds": 30,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.0322261160418314,
+        "thresholds": [
+          0.15,
+          0.35,
+          0.35,
+          0.25,
+          0.5,
+          0.5,
+          0.3,
+          0.25,
+          0.35,
+          0.45,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.09127232420652115,
+          "0.001": 0.05212489948766194,
+          "0.01": 0.036226074016184114,
+          "0.1": 0.0322261160418314,
+          "1.0": 0.03247039849491172,
+          "10.0": 0.034065397677378054
+        }
+      },
+      "selected_short": {
+        "context_seconds": 5,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.03414261783926611,
+        "thresholds": [
+          0.1,
+          0.4,
+          0.3,
+          0.25,
+          0.5,
+          0.5,
+          0.25,
+          0.25,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.05152478279573751,
+          "0.001": 0.04560303831992049,
+          "0.01": 0.03745567429512245,
+          "0.1": 0.03414261783926611,
+          "1.0": 0.034283364338044915,
+          "10.0": 0.035162427563278274
+        }
+      },
+      "selected_long": {
+        "context_seconds": 30,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.0322261160418314,
+        "thresholds": [
+          0.15,
+          0.35,
+          0.35,
+          0.25,
+          0.5,
+          0.5,
+          0.3,
+          0.25,
+          0.35,
+          0.45,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.09127232420652115,
+          "0.001": 0.05212489948766194,
+          "0.01": 0.036226074016184114,
+          "0.1": 0.0322261160418314,
+          "1.0": 0.03247039849491172,
+          "10.0": 0.034065397677378054
+        }
+      },
+      "scene_prior": {
+        "context_seconds": null,
+        "lambda": null,
+        "validation_macro_class_brier": 0.028857514280084,
+        "thresholds": [
+          0.5,
+          0.5,
+          0.5,
+          0.2,
+          0.5,
+          0.5,
+          0.15,
+          0.35,
+          0.25,
+          0.3,
+          0.3
+        ],
+        "role": "scene metadata oracle diagnostic"
+      }
+    },
+    "2": {
+      "H0": {
+        "context_seconds": 0,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.029412380446653952,
+        "thresholds": [
+          0.2,
+          0.6,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.15,
+          0.4,
+          0.35,
+          0.3,
+          0.25
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.035902219485080746,
+          "0.001": 0.03514365307571637,
+          "0.01": 0.03307850309192065,
+          "0.1": 0.030108831257551035,
+          "1.0": 0.029412380446653952,
+          "10.0": 0.030776736166628682
+        }
+      },
+      "H1": {
+        "context_seconds": 1,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.029020556957919132,
+        "thresholds": [
+          0.15,
+          0.65,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.15,
+          0.4,
+          0.4,
+          0.3,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.037718457064758654,
+          "0.001": 0.03676529522823172,
+          "0.01": 0.03430130733267023,
+          "0.1": 0.030730644978509792,
+          "1.0": 0.029020556957919132,
+          "10.0": 0.030317739518041367
+        }
+      },
+      "H5": {
+        "context_seconds": 5,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.02876706873657844,
+        "thresholds": [
+          0.25,
+          0.65,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.15,
+          0.45,
+          0.25,
+          0.3,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04399901892137021,
+          "0.001": 0.04065367464729063,
+          "0.01": 0.03605193064395954,
+          "0.1": 0.031214329119553377,
+          "1.0": 0.02876706873657844,
+          "10.0": 0.030226181270208385
+        }
+      },
+      "H15": {
+        "context_seconds": 15,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.028609601363143874,
+        "thresholds": [
+          0.3,
+          0.65,
+          0.35,
+          0.15,
+          0.1,
+          0.5,
+          0.15,
+          0.45,
+          0.2,
+          0.3,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.05367815902196611,
+          "0.001": 0.050305285219277684,
+          "0.01": 0.040686268681313614,
+          "0.1": 0.03242511674649044,
+          "1.0": 0.028609601363143874,
+          "10.0": 0.03014915667964708
+        }
+      },
+      "H30": {
+        "context_seconds": 30,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.02847115075893072,
+        "thresholds": [
+          0.4,
+          0.65,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.4,
+          0.2,
+          0.4,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06404237910636891,
+          "0.001": 0.05442775770399633,
+          "0.01": 0.04523472115128466,
+          "0.1": 0.033587670964252685,
+          "1.0": 0.02847115075893072,
+          "10.0": 0.03001119950972079
+        }
+      },
+      "selected_short": {
+        "context_seconds": 5,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.02876706873657844,
+        "thresholds": [
+          0.25,
+          0.65,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.15,
+          0.45,
+          0.25,
+          0.3,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04399901892137021,
+          "0.001": 0.04065367464729063,
+          "0.01": 0.03605193064395954,
+          "0.1": 0.031214329119553377,
+          "1.0": 0.02876706873657844,
+          "10.0": 0.030226181270208385
+        }
+      },
+      "selected_long": {
+        "context_seconds": 30,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.02847115075893072,
+        "thresholds": [
+          0.4,
+          0.65,
+          0.35,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.4,
+          0.2,
+          0.4,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06404237910636891,
+          "0.001": 0.05442775770399633,
+          "0.01": 0.04523472115128466,
+          "0.1": 0.033587670964252685,
+          "1.0": 0.02847115075893072,
+          "10.0": 0.03001119950972079
+        }
+      },
+      "scene_prior": {
+        "context_seconds": null,
+        "lambda": null,
+        "validation_macro_class_brier": 0.02978017230695761,
+        "thresholds": [
+          0.5,
+          0.65,
+          0.5,
+          0.3,
+          0.5,
+          0.5,
+          0.15,
+          0.35,
+          0.25,
+          0.3,
+          0.25
+        ],
+        "role": "scene metadata oracle diagnostic"
+      }
+    },
+    "3": {
+      "H0": {
+        "context_seconds": 0,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.028334301295395582,
+        "thresholds": [
+          0.3,
+          0.55,
+          0.35,
+          0.15,
+          0.15,
+          0.3,
+          0.2,
+          0.25,
+          0.15,
+          0.3,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.031205468312791116,
+          "0.001": 0.03064385385725733,
+          "0.01": 0.02958311775961611,
+          "0.1": 0.028334301295395582,
+          "1.0": 0.028429954449275395,
+          "10.0": 0.029738983841780784
+        }
+      },
+      "H1": {
+        "context_seconds": 1,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.02782286748944029,
+        "thresholds": [
+          0.4,
+          0.55,
+          0.4,
+          0.25,
+          0.1,
+          0.3,
+          0.2,
+          0.25,
+          0.3,
+          0.3,
+          0.25
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.032930939312137926,
+          "0.001": 0.03186761737441423,
+          "0.01": 0.029934427864570182,
+          "0.1": 0.028249307898428676,
+          "1.0": 0.02782286748944029,
+          "10.0": 0.029504635266924702
+        }
+      },
+      "H5": {
+        "context_seconds": 5,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.02724771689364233,
+        "thresholds": [
+          0.25,
+          0.55,
+          0.35,
+          0.25,
+          0.15,
+          0.35,
+          0.2,
+          0.2,
+          0.25,
+          0.35,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.03653449688061599,
+          "0.001": 0.03343839334426341,
+          "0.01": 0.029461586171157118,
+          "0.1": 0.02724771689364233,
+          "1.0": 0.027427896866438196,
+          "10.0": 0.02949611354143845
+        }
+      },
+      "H15": {
+        "context_seconds": 15,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.02664256754072549,
+        "thresholds": [
+          0.3,
+          0.55,
+          0.35,
+          0.25,
+          0.15,
+          0.4,
+          0.15,
+          0.2,
+          0.2,
+          0.35,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04962541594916838,
+          "0.001": 0.03850600653130965,
+          "0.01": 0.029773284878515435,
+          "0.1": 0.02664256754072549,
+          "1.0": 0.027225541217580983,
+          "10.0": 0.029592844901389855
+        }
+      },
+      "H30": {
+        "context_seconds": 30,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.026557748990190703,
+        "thresholds": [
+          0.3,
+          0.55,
+          0.35,
+          0.25,
+          0.2,
+          0.35,
+          0.2,
+          0.25,
+          0.25,
+          0.35,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.050876267620678296,
+          "0.001": 0.03696252694185475,
+          "0.01": 0.029783174039896054,
+          "0.1": 0.026557748990190703,
+          "1.0": 0.026975961213238527,
+          "10.0": 0.029428005788292508
+        }
+      },
+      "selected_short": {
+        "context_seconds": 5,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.02724771689364233,
+        "thresholds": [
+          0.25,
+          0.55,
+          0.35,
+          0.25,
+          0.15,
+          0.35,
+          0.2,
+          0.2,
+          0.25,
+          0.35,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.03653449688061599,
+          "0.001": 0.03343839334426341,
+          "0.01": 0.029461586171157118,
+          "0.1": 0.02724771689364233,
+          "1.0": 0.027427896866438196,
+          "10.0": 0.02949611354143845
+        }
+      },
+      "selected_long": {
+        "context_seconds": 30,
+        "lambda": 0.1,
+        "validation_macro_class_brier": 0.026557748990190703,
+        "thresholds": [
+          0.3,
+          0.55,
+          0.35,
+          0.25,
+          0.2,
+          0.35,
+          0.2,
+          0.25,
+          0.25,
+          0.35,
+          0.3
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.050876267620678296,
+          "0.001": 0.03696252694185475,
+          "0.01": 0.029783174039896054,
+          "0.1": 0.026557748990190703,
+          "1.0": 0.026975961213238527,
+          "10.0": 0.029428005788292508
+        }
+      },
+      "scene_prior": {
+        "context_seconds": null,
+        "lambda": null,
+        "validation_macro_class_brier": 0.02714228520459274,
+        "thresholds": [
+          0.5,
+          0.5,
+          0.5,
+          0.35,
+          0.5,
+          0.25,
+          0.15,
+          0.35,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "role": "scene metadata oracle diagnostic"
+      }
+    },
+    "4": {
+      "H0": {
+        "context_seconds": 0,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.03977089428669775,
+        "thresholds": [
+          0.45,
+          0.65,
+          0.4,
+          0.2,
+          0.5,
+          0.3,
+          0.15,
+          0.45,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.05042532555656643,
+          "0.001": 0.05049953957997344,
+          "0.01": 0.049641321541657596,
+          "0.1": 0.04569696120416856,
+          "1.0": 0.040720203829422166,
+          "10.0": 0.03977089428669775
+        }
+      },
+      "H1": {
+        "context_seconds": 1,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.03954489293278532,
+        "thresholds": [
+          0.4,
+          0.65,
+          0.45,
+          0.2,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.45,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.05347947240450369,
+          "0.001": 0.05324998721649514,
+          "0.01": 0.05211002558867151,
+          "0.1": 0.04797993566751908,
+          "1.0": 0.042029249620908156,
+          "10.0": 0.03954489293278532
+        }
+      },
+      "H5": {
+        "context_seconds": 5,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.039476273852020335,
+        "thresholds": [
+          0.3,
+          0.65,
+          0.45,
+          0.2,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.45,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.060212400314246864,
+          "0.001": 0.058318257864207856,
+          "0.01": 0.056004581027272016,
+          "0.1": 0.04981085130627704,
+          "1.0": 0.04222262224294727,
+          "10.0": 0.039476273852020335
+        }
+      },
+      "H15": {
+        "context_seconds": 15,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.03947312429946396,
+        "thresholds": [
+          0.45,
+          0.65,
+          0.4,
+          0.2,
+          0.5,
+          0.3,
+          0.2,
+          0.45,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06994648728758611,
+          "0.001": 0.06517913760402434,
+          "0.01": 0.05731606392571949,
+          "0.1": 0.050010263054012745,
+          "1.0": 0.04236275030952979,
+          "10.0": 0.03947312429946396
+        }
+      },
+      "H30": {
+        "context_seconds": 30,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.039440735096877386,
+        "thresholds": [
+          0.45,
+          0.65,
+          0.4,
+          0.2,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06698267087845294,
+          "0.001": 0.05891643472553997,
+          "0.01": 0.052208358667701765,
+          "0.1": 0.04868664699026524,
+          "1.0": 0.042317859703291466,
+          "10.0": 0.039440735096877386
+        }
+      },
+      "selected_short": {
+        "context_seconds": 5,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.039476273852020335,
+        "thresholds": [
+          0.3,
+          0.65,
+          0.45,
+          0.2,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.45,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.060212400314246864,
+          "0.001": 0.058318257864207856,
+          "0.01": 0.056004581027272016,
+          "0.1": 0.04981085130627704,
+          "1.0": 0.04222262224294727,
+          "10.0": 0.039476273852020335
+        }
+      },
+      "selected_long": {
+        "context_seconds": 30,
+        "lambda": 10.0,
+        "validation_macro_class_brier": 0.039440735096877386,
+        "thresholds": [
+          0.45,
+          0.65,
+          0.4,
+          0.2,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06698267087845294,
+          "0.001": 0.05891643472553997,
+          "0.01": 0.052208358667701765,
+          "0.1": 0.04868664699026524,
+          "1.0": 0.042317859703291466,
+          "10.0": 0.039440735096877386
+        }
+      },
+      "scene_prior": {
+        "context_seconds": null,
+        "lambda": null,
+        "validation_macro_class_brier": 0.042201534649413334,
+        "thresholds": [
+          0.45,
+          0.5,
+          0.15,
+          0.25,
+          0.5,
+          0.25,
+          0.2,
+          0.45,
+          0.35,
+          0.35,
+          0.3
+        ],
+        "role": "scene metadata oracle diagnostic"
+      }
+    },
+    "5": {
+      "H0": {
+        "context_seconds": 0,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.0330466891875032,
+        "thresholds": [
+          0.25,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.25,
+          0.1,
+          0.45,
+          0.35,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.03936313650335526,
+          "0.001": 0.03887262835951991,
+          "0.01": 0.037478576374317146,
+          "0.1": 0.03452880814805951,
+          "1.0": 0.0330466891875032,
+          "10.0": 0.03462711841529502
+        }
+      },
+      "H1": {
+        "context_seconds": 1,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03281304978905904,
+        "thresholds": [
+          0.2,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.25,
+          0.1,
+          0.5,
+          0.3,
+          0.35,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.040932153555777985,
+          "0.001": 0.0402476542944416,
+          "0.01": 0.038528316681236394,
+          "0.1": 0.03538845459831145,
+          "1.0": 0.03281304978905904,
+          "10.0": 0.033980680531770564
+        }
+      },
+      "H5": {
+        "context_seconds": 5,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03237221393008575,
+        "thresholds": [
+          0.25,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.3,
+          0.1,
+          0.5,
+          0.3,
+          0.4,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04427595381462391,
+          "0.001": 0.04262453278018789,
+          "0.01": 0.03908178433716,
+          "0.1": 0.03496689775772995,
+          "1.0": 0.03237221393008575,
+          "10.0": 0.03387910343770831
+        }
+      },
+      "H15": {
+        "context_seconds": 15,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.032221348665885524,
+        "thresholds": [
+          0.3,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.3,
+          0.15,
+          0.45,
+          0.3,
+          0.4,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.050958717712975284,
+          "0.001": 0.047254424118712085,
+          "0.01": 0.0409548050014872,
+          "0.1": 0.034920893184300666,
+          "1.0": 0.032221348665885524,
+          "10.0": 0.03399475590809646
+        }
+      },
+      "H30": {
+        "context_seconds": 30,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03217380606781417,
+        "thresholds": [
+          0.35,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.35,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06522672923017488,
+          "0.001": 0.052561339209875664,
+          "0.01": 0.04230323617280553,
+          "0.1": 0.034462471236547894,
+          "1.0": 0.03217380606781417,
+          "10.0": 0.0341774859389865
+        }
+      },
+      "selected_short": {
+        "context_seconds": 5,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03237221393008575,
+        "thresholds": [
+          0.25,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.3,
+          0.1,
+          0.5,
+          0.3,
+          0.4,
+          0.4
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.04427595381462391,
+          "0.001": 0.04262453278018789,
+          "0.01": 0.03908178433716,
+          "0.1": 0.03496689775772995,
+          "1.0": 0.03237221393008575,
+          "10.0": 0.03387910343770831
+        }
+      },
+      "selected_long": {
+        "context_seconds": 30,
+        "lambda": 1.0,
+        "validation_macro_class_brier": 0.03217380606781417,
+        "thresholds": [
+          0.35,
+          0.6,
+          0.4,
+          0.15,
+          0.5,
+          0.35,
+          0.15,
+          0.45,
+          0.3,
+          0.35,
+          0.35
+        ],
+        "all_lambda_validation_brier": {
+          "0.0001": 0.06522672923017488,
+          "0.001": 0.052561339209875664,
+          "0.01": 0.04230323617280553,
+          "0.1": 0.034462471236547894,
+          "1.0": 0.03217380606781417,
+          "10.0": 0.0341774859389865
+        }
+      },
+      "scene_prior": {
+        "context_seconds": null,
+        "lambda": null,
+        "validation_macro_class_brier": 0.0343824960950863,
+        "thresholds": [
+          0.5,
+          0.5,
+          0.35,
+          0.2,
+          0.5,
+          0.25,
+          0.15,
+          0.4,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "role": "scene metadata oracle diagnostic"
+      }
+    }
+  },
+  "gate": {
+    "relative_brier_improvement": 0.02829965715664543,
+    "minimum_relative_improvement": 0.02,
+    "conditional_bootstrap": {
+      "mean_delta": -0.0010131737586335995,
+      "ci95_low": -0.0019197536158170798,
+      "ci95_high": -9.904783385529211e-05,
+      "resamples": 1000,
+      "seed": 20261012,
+      "interpretation": "Conditional descriptive recording bootstrap with fixed predictions; no refitting; overlapping training sets and label smoothing are not accounted for."
+    },
+    "shared3_mean_delta": -0.0018458203912405963,
+    "passed": true,
+    "interpretation": "Exploratory history-availability screen for this hand-crafted 48-mel plus linear probe only. Failure does not rule out useful long history for other front ends or models. Passing does not establish fractional advantage, exact event-boundary accuracy, or removal of annotation smoothing and scene confounding."
+  },
+  "dataset": {
+    "recordings": 49,
+    "retained_bins": 9899,
+    "clipped_evaluation_target_values": 1,
+    "scene_offered_classes": {
+      "cafe_restaurant": [
+        "children voices",
+        "coffee machine",
+        "cutlery and dishes",
+        "footsteps",
+        "furniture dragging",
+        "people talking"
+      ],
+      "city_center": [
+        "brakes_squeaking",
+        "car",
+        "children voices",
+        "footsteps",
+        "large_vehicle",
+        "people talking"
+      ],
+      "grocery_store": [
+        "announcement",
+        "cash register beeping",
+        "children voices",
+        "footsteps",
+        "people talking",
+        "shopping cart"
+      ],
+      "metro_station": [
+        "children voices",
+        "door opens/closes",
+        "footsteps",
+        "metro approaching",
+        "metro leaving",
+        "people talking"
+      ],
+      "residential_area": [
+        "birds_singing",
+        "car",
+        "children voices",
+        "footsteps",
+        "people talking",
+        "wind_blowing"
+      ]
+    },
+    "source_wav_sha256": {
+      "cafe_restaurant_00": "8acc1e5c4553421b363aefe42c8f76659c390e9c512c7259ad79e784687a84ea",
+      "cafe_restaurant_04": "74fe06ee82cb0997ff0cc7a1a70c1e0dbdfe50595a2331a8624a21c66057b304",
+      "cafe_restaurant_06": "559d0473eedf02c4c42d6b57827b9c8e1e5d693543cf65701ed98b4779576876",
+      "cafe_restaurant_07": "12038cdbb9c1fb82e7cf162cb97f901cc71912cc5376bf2e086f613104b15089",
+      "cafe_restaurant_08": "d85320350110b3f6d941ce6ad6a5dc8f7ef8c0fe61cc4dd73cb630b182ff92d1",
+      "cafe_restaurant_10": "81f74c201a0d63d5489057ceedd4b7597a4b4cff669b06ae76a947616c8d523e",
+      "cafe_restaurant_11": "e888f7156fbe28500c53a32cca1cedc802d30881d3a9f37a55b3f45945df112f",
+      "cafe_restaurant_12": "5804f9537c4311f1f1f1f6c5858d489e1544cd3101c48c970be7e075810a78d9",
+      "cafe_restaurant_13": "6c75250b77a85ea943edaeacc1fefa692c0d8770b36eeb61713f1c3d935f2851",
+      "cafe_restaurant_14": "21fcbd939e870f3ea7cb7d21815ba2bda22949634801ed06e4675bba3e2bd54a",
+      "city_center_02": "09af7cbc00dfff5f567c9be6a48953446dff869627608aa24955102cb35fc915",
+      "city_center_04": "622e03a59a755e91a67e51f0bde10def8f1b751a20e3333c433ccb073bab7905",
+      "city_center_05": "462d5586c6d75e09b3444d99338d46a16df8d369020bfc529c067008467c10e9",
+      "city_center_06": "0f3e6b3d6730e6dcfe26587552975b56091c2b21e40aca5e94b18b99156c0690",
+      "city_center_07": "fcaa1ded6b02910aa99138828fd233913d2caf43e0a8204bc4cf2dad30cbdc50",
+      "city_center_09": "8bd1c3efdaed86d56d03ab543015622ec7fcb203b875f3e0b6243a5be5b2d9ed",
+      "city_center_10": "43638dc24cda31b87607b59e57e7135e322f8d788b4cba8ed2427bc18fefdc02",
+      "city_center_11": "46970b6e676a7ee00f83b590760b4a35a55653758c776c20280b804cd3573ecb",
+      "city_center_12": "30b79cefe8a79a3961e086e636ef00e5864c4774b16a4b15a7705863167c87e2",
+      "city_center_14": "c0e74d30bf6439ebeb9352a4e35a431d71db647aeae811668f6673ba68eb9671",
+      "grocery_store_00": "cde098c6ea626513eaedb922d45034f49b20ff46a9cab0013abc08bc1817babc",
+      "grocery_store_01": "c75af5d47d0582624ce92527e0f6326ff28c3ddb84a2042a277c571f1804c734",
+      "grocery_store_02": "da3b880598fc2b0077c0ac22e04014163fe6ff63e0894dc02df175127f74617f",
+      "grocery_store_03": "27161436d227dab15d10b4f6702b5a3bbf8ac671fbd772bc81e49b8590a7965f",
+      "grocery_store_04": "da629f3ad7c267704dea12a6c247f071c3e75117c4ea218f9402cce71c9159ec",
+      "grocery_store_08": "ee03b6cb0474a85ad0e03505ca8ec2f460aac42caede2018a117be1b9e0f1b27",
+      "grocery_store_09": "6965a6d91762d86a4c24d83030949d69dfa23e8df11b1c47c9bbf8897d92e61a",
+      "grocery_store_11": "001b41913bb453b568e63e20a9bc25ce46eafb1c53bc8e4c02bbd85ec625df7b",
+      "grocery_store_12": "3f51ef180a43fe65a43d9834a32b75773948e6af76e59f3de55fd225463c6e45",
+      "metro_station_00": "313f7ff486f9d24c9e8bd2728fc0b2b314bb03e0fc61edfe9f4f5cf3921ad1de",
+      "metro_station_01": "5bdc1542a05e3c4b46190a0fd64636b21c6a92c5fbe086837ce5f326081484a3",
+      "metro_station_02": "743468e69c62a04e3fdde6e9dea9a9bd85e43e4683adbef6b60830589cfac1e6",
+      "metro_station_04": "a576cc18d6b67fc36b6fd07d314e5881886b9ad4fd9bc7d44e90efe1bd08aaf9",
+      "metro_station_05": "17209758daf759728a3193e089f3f2d13f6f3ac4f6d1f33c2cbb78a09ca61eeb",
+      "metro_station_07": "3fa4715eae1cf916374d76c91f96a5816a86efa141130361421ca3f9ce6140f0",
+      "metro_station_10": "43f4867434c614d6110e00d5a1d5f25e215a5df27441f53d83f4b8aad4a618fe",
+      "metro_station_11": "a88f1e8e40123f6331f4475b3529c88d38b4a7546f11539217b53fc6644c7cb0",
+      "metro_station_12": "2daa3f516f79a38e9fd521e5baba879847e9c0c39c21d9f644677bc9968346d8",
+      "residential_area_00": "9480d841eababf054e16bfe44651394ccddffbd0a6564120a573dd9f09ea2649",
+      "residential_area_01": "fd8e159749dfb292c3b6506299a881e73e13d1ee455127465a9985367fe3a37b",
+      "residential_area_03": "ff080a27ae8c0aed5e2d68222f0b7b5ac31bc022ecd1ee38d802f1f273cd6235",
+      "residential_area_04": "a253e10a3400e4d167dc1aed6f3a4193f3267ca8f65d325f905d206665ef5b99",
+      "residential_area_05": "27dc4c90541e7390514dd484de5891b1e0fe91f74c2c90f9c40ca9ffe2e92989",
+      "residential_area_06": "7977ed72900c4763c0f95cfcc3fc27d710bac213213db2d6d044e423be2ba024",
+      "residential_area_07": "89b124dd34361243d46d9dc80974fcc0a576019f3233af0d0d19b62232989547",
+      "residential_area_08": "901c98df425a0e92cf83b14c9f0d2e3d477ca5ecd1cf10c63087d6909f6c0310",
+      "residential_area_09": "34b71f9bc09de5d96aae739893b26d49e8e587077cd1dd06cb7545d1a09580d7",
+      "residential_area_12": "ca778164b553fbede84622477dff0b5e6db710e70d58a92a120420bfe6912277",
+      "residential_area_14": "5f3fb36094e44fb0a500d7c7dda18611cce628c1892131926e029738898df5c2"
+    }
+  },
+  "protocol": {
+    "contexts_seconds": [
+      0,
+      1,
+      5,
+      15,
+      30
+    ],
+    "warmup_seconds": 30,
+    "first_prediction_end_time_seconds": 31,
+    "features_per_model": 96,
+    "state_budget_note": "History buffers differ across H; this is not an equal-state or fractional comparison. H0's past block is zero and has only 48 varying inputs.",
+    "label_mask": "Scene-level label vocabulary union; scene-unoffered classes excluded. Missing per-bin rows inside the scene vocabulary are zero-filled as a sparse-label export assumption.",
+    "labels": "Soft consensus in [0,1]; hard target >0.5. Annotations aggregate overlapping 10-second tagging windows.",
+    "score_comparability": "Custom scene-masked scores; Brier is squared error to soft consensus. These are not official DCASE-comparable scores.",
+    "normalization": "Training-recording feature mean and standard deviation only, separately for each context and fold.",
+    "lambda_selection": "Shared across classes, selected by validation pooled macro-class Brier.",
+    "threshold_selection": "Per class on validation only, grid 0.10..0.90 step 0.05; F1 ties favor 0.5 then lower threshold.",
+    "f1_zero_denominator": 0.0,
+    "primary": "Equal-record average of per-record available-cell Brier.",
+    "shared_classes": [
+      "children voices",
+      "footsteps",
+      "people talking"
+    ],
+    "scene_prior": "Training-only scene-conditioned mean, with true scene metadata; oracle diagnostic, not a deployable model."
+  },
+  "runtime": {
+    "wall_seconds": 1.5896495999768376,
+    "cpu_seconds": 1.734375,
+    "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.4.4",
+    "scipy": "1.18.0",
+    "platform": "Windows-11-10.0.26220-SP0",
+    "linear_algebra_threads_requested": 2,
+    "scope": "Loading, training, validation selection, and scoring; excludes feature extraction and output plotting. Not a real-time hardware benchmark."
+  }
+}

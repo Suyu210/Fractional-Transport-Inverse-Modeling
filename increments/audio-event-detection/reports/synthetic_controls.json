@@ -1,0 +1,137 @@
+{
+  "memoryless": {
+    "aggregate": {
+      "H0": {
+        "record_mean_masked_brier": 0.00010208776704670865,
+        "pooled_macro_class_brier": 0.00010208776704670866,
+        "pooled_macro_f1": 0.9583294526699209,
+        "record_mean_shared3_brier": 0.00010175435926574553
+      },
+      "H1": {
+        "record_mean_masked_brier": 0.00010377637844210632,
+        "pooled_macro_class_brier": 0.00010377637844210631,
+        "pooled_macro_f1": 0.9578655341555329,
+        "record_mean_shared3_brier": 0.00010335073427159592
+      },
+      "H5": {
+        "record_mean_masked_brier": 0.00010374252420671692,
+        "pooled_macro_class_brier": 0.00010374252420671692,
+        "pooled_macro_f1": 0.9574639593067709,
+        "record_mean_shared3_brier": 0.00010327594271310558
+      },
+      "H15": {
+        "record_mean_masked_brier": 0.00010397432506975978,
+        "pooled_macro_class_brier": 0.00010397432506975978,
+        "pooled_macro_f1": 0.9577198542346246,
+        "record_mean_shared3_brier": 0.00010381146789762574
+      },
+      "H30": {
+        "record_mean_masked_brier": 0.00010424804398362637,
+        "pooled_macro_class_brier": 0.00010424804398362636,
+        "pooled_macro_f1": 0.9574359315735599,
+        "record_mean_shared3_brier": 0.00010398457437269856
+      },
+      "selected_short": {
+        "record_mean_masked_brier": 0.00010365473472120878,
+        "pooled_macro_class_brier": 0.00010365473472120877,
+        "pooled_macro_f1": 0.9577897772202271,
+        "record_mean_shared3_brier": 0.00010310956865561869
+      },
+      "selected_long": {
+        "record_mean_masked_brier": 0.00010397432506975978,
+        "pooled_macro_class_brier": 0.00010397432506975978,
+        "pooled_macro_f1": 0.9577198542346246,
+        "record_mean_shared3_brier": 0.00010381146789762574
+      },
+      "scene_prior": {
+        "record_mean_masked_brier": 0.00571604612733389,
+        "pooled_macro_class_brier": 0.00571604612733389,
+        "pooled_macro_f1": 0.6671563594422406,
+        "record_mean_shared3_brier": 0.005734061236717842
+      }
+    },
+    "gate": {
+      "relative_brier_improvement": -0.003083219974568248,
+      "minimum_relative_improvement": 0.02,
+      "conditional_bootstrap": {
+        "mean_delta": 3.195903485510243e-07,
+        "ci95_low": 1.1642134042273478e-07,
+        "ci95_high": 5.423078083844006e-07,
+        "resamples": 1000,
+        "seed": 20261012,
+        "interpretation": "Conditional descriptive recording bootstrap with fixed predictions; no refitting; overlapping training sets and label smoothing are not accounted for."
+      },
+      "shared3_mean_delta": 7.018992420070284e-07,
+      "passed": false,
+      "interpretation": "Exploratory history-availability screen for this hand-crafted 48-mel plus linear probe only. Failure does not rule out useful long history for other front ends or models. Passing does not establish fractional advantage, exact event-boundary accuracy, or removal of annotation smoothing and scene confounding."
+    }
+  },
+  "past_30s": {
+    "aggregate": {
+      "H0": {
+        "record_mean_masked_brier": 0.005757783654917077,
+        "pooled_macro_class_brier": 0.005757783654917076,
+        "pooled_macro_f1": 0.6730554027056019,
+        "record_mean_shared3_brier": 0.006290844438896037
+      },
+      "H1": {
+        "record_mean_masked_brier": 0.005660035096390347,
+        "pooled_macro_class_brier": 0.005660035096390348,
+        "pooled_macro_f1": 0.6724184781325313,
+        "record_mean_shared3_brier": 0.006181399442107004
+      },
+      "H5": {
+        "record_mean_masked_brier": 0.005166960847003724,
+        "pooled_macro_class_brier": 0.005166960847003723,
+        "pooled_macro_f1": 0.6760521351998048,
+        "record_mean_shared3_brier": 0.005556843818595646
+      },
+      "H15": {
+        "record_mean_masked_brier": 0.0034090381261157937,
+        "pooled_macro_class_brier": 0.0034090381261157932,
+        "pooled_macro_f1": 0.726130215540264,
+        "record_mean_shared3_brier": 0.003514335196922255
+      },
+      "H30": {
+        "record_mean_masked_brier": 0.00010424036592689369,
+        "pooled_macro_class_brier": 0.00010424036592689368,
+        "pooled_macro_f1": 0.957402473517564,
+        "record_mean_shared3_brier": 0.00010397930529822308
+      },
+      "selected_short": {
+        "record_mean_masked_brier": 0.005166960847003724,
+        "pooled_macro_class_brier": 0.005166960847003723,
+        "pooled_macro_f1": 0.6760521351998048,
+        "record_mean_shared3_brier": 0.005556843818595646
+      },
+      "selected_long": {
+        "record_mean_masked_brier": 0.00010424036592689369,
+        "pooled_macro_class_brier": 0.00010424036592689368,
+        "pooled_macro_f1": 0.957402473517564,
+        "record_mean_shared3_brier": 0.00010397930529822308
+      },
+      "scene_prior": {
+        "record_mean_masked_brier": 0.0059554608493955444,
+        "pooled_macro_class_brier": 0.005955460849395544,
+        "pooled_macro_f1": 0.6730485453894254,
+        "record_mean_shared3_brier": 0.006458334940249216
+      }
+    },
+    "gate": {
+      "relative_brier_improvement": 0.9798255939974188,
+      "minimum_relative_improvement": 0.02,
+      "conditional_bootstrap": {
+        "mean_delta": -0.005062720481076831,
+        "ci95_low": -0.005297753695501543,
+        "ci95_high": -0.004832556844706503,
+        "resamples": 1000,
+        "seed": 20261012,
+        "interpretation": "Conditional descriptive recording bootstrap with fixed predictions; no refitting; overlapping training sets and label smoothing are not accounted for."
+      },
+      "shared3_mean_delta": -0.005452864513297421,
+      "passed": true,
+      "interpretation": "Exploratory history-availability screen for this hand-crafted 48-mel plus linear probe only. Failure does not rule out useful long history for other front ends or models. Passing does not establish fractional advantage, exact event-boundary accuracy, or removal of annotation smoothing and scene confounding."
+    }
+  },
+  "interpretation": "Synthetic validation of the context probe only; not acoustic data or evidence of fractional superiority. Both controls use exactly the same model-selection and scoring code as the real pilot."
+}

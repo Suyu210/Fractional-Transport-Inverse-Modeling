@@ -1,0 +1,141 @@
+{
+  "dataset": "MAESTRO Real - Multi-Annotator Estimated Strong Labels",
+  "record": "https://zenodo.org/records/7244360",
+  "doi": "10.5281/zenodo.7244360",
+  "acknowledgement": "Machine Listening Group at Tampere University",
+  "license": "LICENSE.MAESTRO.txt",
+  "archives": [
+    {
+      "key": "LICENSE.txt",
+      "size": 1560,
+      "checksum": "md5:d1111f68bf579834e148db1788ae4cf9",
+      "links": {
+        "self": "https://zenodo.org/api/records/7244360/files/LICENSE.txt/content"
+      }
+    },
+    {
+      "key": "README.md",
+      "size": 4865,
+      "checksum": "md5:a8f77695c5933dcfcaea5018bc43c154",
+      "links": {
+        "self": "https://zenodo.org/api/records/7244360/files/README.md/content"
+      }
+    },
+    {
+      "key": "development_annotation.zip",
+      "size": 877169,
+      "checksum": "md5:e6a3f84f8020725d559b38ccb494ef3d",
+      "links": {
+        "self": "https://zenodo.org/api/records/7244360/files/development_annotation.zip/content"
+      }
+    },
+    {
+      "key": "development_audio.zip",
+      "size": 2614126654,
+      "checksum": "md5:3de7cb4f92a115a6f5cc077a41ca07b3",
+      "links": {
+        "self": "https://zenodo.org/api/records/7244360/files/development_audio.zip/content"
+      }
+    }
+  ],
+  "official_repository": "https://github.com/marmoi/dcase2023_task4b_baseline",
+  "official_commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+  "official_files": {
+    "development_folds/fold1_train.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold1_train.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "5485d2251d029f61c4e4540604bc0be95eaaa92a88ad079942fd51dd6dd686ed",
+      "bytes": 857
+    },
+    "development_folds/fold1_val.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold1_val.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "74e5daebf22de823708ba2d30d96f823c93d7d3bcb788d8ce8f2d7f9f0245398",
+      "bytes": 387
+    },
+    "development_folds/fold1_test.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold1_test.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "3f0da21f84b7829dbaa1600560dd0528d2e17ee8d7c9a5c48e8d61027b69ed74",
+      "bytes": 368
+    },
+    "development_folds/fold2_train.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold2_train.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "d9d8c82cdf0745f3eb4d293a18de50e281973e3e7c96ba9ccb70f7fff066b271",
+      "bytes": 894
+    },
+    "development_folds/fold2_val.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold2_val.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "ea3f558d43e5e3d3fa7e0449ae6ad1f6852165a6438883acdee988637a1f04a9",
+      "bytes": 387
+    },
+    "development_folds/fold2_test.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold2_test.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "4362a4088debcd9d2d1c460320f04e00036cae7cd1173b51a33ec7b519e5484a",
+      "bytes": 331
+    },
+    "development_folds/fold3_train.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold3_train.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "3ec661d8a6b2bd22233c481f4270fcfee7d8bd19e40a3f01ea5bf38f9d16d788",
+      "bytes": 898
+    },
+    "development_folds/fold3_val.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold3_val.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "d429167d974e2d552ebdc17fb51534bf69c22bd7233de7bcffb7beeeb788f48c",
+      "bytes": 383
+    },
+    "development_folds/fold3_test.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold3_test.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "68ba0473f777dd4917cf8c0722f85c0702c565ebab29542d8a973a12ef6e735f",
+      "bytes": 331
+    },
+    "development_folds/fold4_train.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold4_train.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "8eb44327ec6246871d17065eb4b52451ca13d3e70041a3c41f9abfa8b15b5aa3",
+      "bytes": 880
+    },
+    "development_folds/fold4_val.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold4_val.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "9e2bcb47e8907d0175b30dfa28deb1ada09da4aca0bd15d18f716f6baecec538",
+      "bytes": 401
+    },
+    "development_folds/fold4_test.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold4_test.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "a4ce528512efbc3e9f245e8b03eea5dc73e5ed2882f2afd6b989719e66c9e603",
+      "bytes": 331
+    },
+    "development_folds/fold5_train.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold5_train.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "11669b12492b30805a55048af493cf694e5fccc3a7f38d206c5da4e1ef2d0469",
+      "bytes": 917
+    },
+    "development_folds/fold5_val.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold5_val.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "5440d3d46094d35002d5f9d56ce80b0be5e390ea5820e98c17fe421e91ca4ec0",
+      "bytes": 426
+    },
+    "development_folds/fold5_test.csv": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/development_folds/fold5_test.csv",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "87ffa64b2f319d8732a51e53de8b4a9e78a67683b9980c451f95e59c44c9641c",
+      "bytes": 269
+    },
+    "config.py": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/config.py",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "356ad174040fa63ffd82735698f3f3234579ffe33b58f8c2d557be1c882b2745",
+      "bytes": 1519
+    }
+  }
+}

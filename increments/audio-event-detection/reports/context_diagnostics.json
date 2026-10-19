@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "analysis_status": "post-hoc exploratory",
+  "source": {
+    "file": "predictions.npz",
+    "sha256": "737b4f767e01cf8bb6b508ed6bd1022dbfac4550c6e0ac9e49ae938cce3bd93d",
+    "precision": "float64 recomputation from stored float32 predictions and targets; this cannot recover pre-save float64 precision"
+  },
+  "scope": {
+    "models": [
+      "H5",
+      "H30",
+      "scene_prior"
+    ],
+    "recordings": 49,
+    "retained_time_bins": 9899,
+    "metrics": "Custom masked squared error to soft annotator consensus; not official DCASE-comparable scores.",
+    "primary_weighting": "Within each recording, equal weight per available time/class cell; then equal weight per recording.",
+    "class_weighting": "For each class, pool all available time cells across recordings; this differs from the primary weighting.",
+    "decomposition": "For each recording and available class, mean(e^2) = mean(e)^2 + mean((e-mean(e))^2), where e=prediction-target. Weight class components by available cell count within recording, then average recordings equally.",
+    "limitations": "Full held-out recording statistics are used solely for post-hoc decomposition. No predictions are corrected. This is not a new causal model, does not exclude scene confounding or annotation smoothing, and does not change the frozen P0 gate. The variance term describes time-varying prediction errors, not proof of learned temporal dynamics."
+  },
+  "by_scene": {
+    "cafe_restaurant": {
+      "n_recordings": 10,
+      "record_equal_primary_brier": {
+        "H5": 0.030981199203111813,
+        "H30": 0.028315744415018756,
+        "scene_prior": 0.01478371611207574
+      },
+      "delta_H30_minus_H5": -0.0026654547880930572,
+      "relative_improvement_H30_over_H5": 0.08603459054694479,
+      "H30_improved_recordings_over_H5": 9,
+      "H30_worse_recordings_than_H5": 1,
+      "H30_tied_recordings_with_H5": 0
+    },
+    "city_center": {
+      "n_recordings": 10,
+      "record_equal_primary_brier": {
+        "H5": 0.04205312486551577,
+        "H30": 0.0423224040965259,
+        "scene_prior": 0.04259685784744952
+      },
+      "delta_H30_minus_H5": 0.0002692792310101319,
+      "relative_improvement_H30_over_H5": -0.006403310856714602,
+      "H30_improved_recordings_over_H5": 6,
+      "H30_worse_recordings_than_H5": 4,
+      "H30_tied_recordings_with_H5": 0
+    },
+    "grocery_store": {
+      "n_recordings": 9,
+      "record_equal_primary_brier": {
+        "H5": 0.01780316865308594,
+        "H30": 0.01662440194875959,
+        "scene_prior": 0.01034651949858405
+      },
+      "delta_H30_minus_H5": -0.001178766704326352,
+      "relative_improvement_H30_over_H5": 0.06621106204720632,
+      "H30_improved_recordings_over_H5": 7,
+      "H30_worse_recordings_than_H5": 2,
+      "H30_tied_recordings_with_H5": 0
+    },
+    "metro_station": {
+      "n_recordings": 9,
+      "record_equal_primary_brier": {
+        "H5": 0.027033620522383155,
+        "H30": 0.027070819036783766,
+        "scene_prior": 0.02796845023368048
+      },
+      "delta_H30_minus_H5": 3.719851440061109e-05,
+      "relative_improvement_H30_over_H5": -0.001376009342507847,
+      "H30_improved_recordings_over_H5": 4,
+      "H30_worse_recordings_than_H5": 5,
+      "H30_tied_recordings_with_H5": 0
+    },
+    "residential_area": {
+      "n_recordings": 11,
+      "record_equal_primary_brier": {
+        "H5": 0.05640048727963016,
+        "H30": 0.05499961043116996,
+        "scene_prior": 0.04935929232732244
+      },
+      "delta_H30_minus_H5": -0.0014008768484602002,
+      "relative_improvement_H30_over_H5": 0.024838027400627564,
+      "H30_improved_recordings_over_H5": 8,
+      "H30_worse_recordings_than_H5": 3,
+      "H30_tied_recordings_with_H5": 0
+    }
+  },
+  "by_class": {
+    "birds_singing": {
+      "n_available_cells": 1950,
+      "n_available_recordings": 11,
+      "pooled_masked_brier": {
+        "H5": 0.08988795600511867,
+        "H30": 0.0928331196479448,
+        "scene_prior": 0.10947218952937295
+      },
+      "delta_H30_minus_H5": 0.0029451636428261263
+    },
+    "car": {
+      "n_available_cells": 4024,
+      "n_available_recordings": 21,
+      "pooled_masked_brier": {
+        "H5": 0.03870315962607689,
+        "H30": 0.03836571871237159,
+        "scene_prior": 0.0438111236226253
+      },
+      "delta_H30_minus_H5": -0.00033744091370530027
+    },
+    "people talking": {
+      "n_available_cells": 9899,
+      "n_available_recordings": 49,
+      "pooled_masked_brier": {
+        "H5": 0.07439532058612165,
+        "H30": 0.06977965214989368,
+        "scene_prior": 0.04588211311184897
+      },
+      "delta_H30_minus_H5": -0.004615668436227974
+    },
+    "footsteps": {
+      "n_available_cells": 9899,
+      "n_available_recordings": 49,
+      "pooled_masked_brier": {
+        "H5": 0.03446230933237647,
+        "H30": 0.03408348698407723,
+        "scene_prior": 0.031033266267946127
+      },
+      "delta_H30_minus_H5": -0.00037882234829923755
+    },
+    "children voices": {
+      "n_available_cells": 9899,
+      "n_available_recordings": 49,
+      "pooled_masked_brier": {
+        "H5": 0.011307597462312354,
+        "H30": 0.011416387785008357,
+        "scene_prior": 0.01055026891256901
+      },
+      "delta_H30_minus_H5": 0.00010879032269600283
+    },
+    "wind_blowing": {
+      "n_available_cells": 1950,
+      "n_available_recordings": 11,
+      "pooled_masked_brier": {
+        "H5": 0.02460142778452459,
+        "H30": 0.023745525909688908,
+        "scene_prior": 0.018365321438839354
+      },
+      "delta_H30_minus_H5": -0.0008559018748356823
+    },
+    "brakes_squeaking": {
+      "n_available_cells": 2074,
+      "n_available_recordings": 10,
+      "pooled_masked_brier": {
+        "H5": 0.018016293505426974,
+        "H30": 0.019355022723071404,
+        "scene_prior": 0.017335805630807496
+      },
+      "delta_H30_minus_H5": 0.0013387292176444306
+    },
+    "large_vehicle": {
+      "n_available_cells": 2074,
+      "n_available_recordings": 10,
+      "pooled_masked_brier": {
+        "H5": 0.04464601002660024,
+        "H30": 0.045544582190661674,
+        "scene_prior": 0.03546183253506384
+      },
+      "delta_H30_minus_H5": 0.0008985721640614314
+    },
+    "cutlery and dishes": {
+      "n_available_cells": 2020,
+      "n_available_recordings": 10,
+      "pooled_masked_brier": {
+        "H5": 0.019999753722921374,
+        "H30": 0.020848534247563676,
+        "scene_prior": 0.021535498361315405
+      },
+      "delta_H30_minus_H5": 0.0008487805246423022
+    },
+    "metro approaching": {
+      "n_available_cells": 2134,
+      "n_available_recordings": 9,
+      "pooled_masked_brier": {
+        "H5": 0.017956986234819405,
+        "H30": 0.01843979373715013,
+        "scene_prior": 0.03133825197327553
+      },
+      "delta_H30_minus_H5": 0.0004828075023307239
+    },
+    "metro leaving": {
+      "n_available_cells": 2134,
+      "n_available_recordings": 9,
+      "pooled_masked_brier": {
+        "H5": 0.017486556992813134,
+        "H30": 0.017631528972442398,
+        "scene_prior": 0.024633674269074923
+      },
+      "delta_H30_minus_H5": 0.0001449719796292638
+    }
+  },
+  "primary_decomposition": {
+    "by_model": {
+      "H5": {
+        "brier": 0.035801626598804676,
+        "squared_record_class_mean_error": 0.021095997183683993,
+        "within_record_class_error_variance": 0.01470562941512069
+      },
+      "H30": {
+        "brier": 0.03478845283118789,
+        "squared_record_class_mean_error": 0.020558678618990085,
+        "within_record_class_error_variance": 0.0142297742121978
+      },
+      "scene_prior": {
+        "brier": 0.029828422097677137,
+        "squared_record_class_mean_error": 0.014660115880492684,
+        "within_record_class_error_variance": 0.015168306217184456
+      }
+    },
+    "H5_to_H30_improvement": {
+      "total_brier_reduction": 0.0010131737676167887,
+      "reduction_from_squared_mean_error": 0.0005373185646939081,
+      "reduction_from_centered_error_variance": 0.0004758552029228893,
+      "squared_mean_error_share_of_net_improvement": 0.5303320929417681,
+      "centered_variance_share_of_net_improvement": 0.4696679070582405,
+      "share_interpretation": "Algebraic contributions to the net difference; signed shares may be negative or exceed one."
+    },
+    "maximum_absolute_identity_error": 4.163336342344337e-17,
+    "absolute_improvement_identity_error": 8.673617379884035e-18
+  }
+}

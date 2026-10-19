@@ -1,0 +1,2433 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-12T15:44:19.043497+00:00",
+  "status": "complete",
+  "errors": [],
+  "sources": {
+    "zenodo": "https://zenodo.org/records/7244360",
+    "official_task": "https://dcase.community/challenge2023/task-sound-event-detection-with-soft-labels",
+    "annotation_method": "https://arxiv.org/abs/2302.14572",
+    "official_repository": "https://github.com/marmoi/dcase2023_task4b_baseline"
+  },
+  "annotations": {
+    "recording_count": 49,
+    "rows": 67159,
+    "row_counts": {
+      "rows": 67159,
+      "positive_soft_rows": 67159,
+      "explicit_zero_rows": 0,
+      "hard_positive_rows": 14197,
+      "exact_threshold_rows": 0,
+      "unit_interval_roundoff_rows": 1
+    },
+    "scene_recording_counts": {
+      "cafe_restaurant": 10,
+      "city_center": 10,
+      "grocery_store": 9,
+      "metro_station": 9,
+      "residential_area": 11
+    },
+    "unit_interval_roundoff": [
+      {
+        "recording": "grocery_store_11",
+        "line": 2,
+        "value": 1.000000031316843
+      }
+    ],
+    "roundoff_tolerance": 1e-06,
+    "roundoff_policy": "Raw files unchanged. Values outside [0,1] within tolerance are recorded, not rejected; model loaders should explicitly clip them and log the count.",
+    "scene_observed_vocabularies": {
+      "cafe_restaurant": [
+        "children voices",
+        "coffee machine",
+        "cutlery and dishes",
+        "footsteps",
+        "furniture dragging",
+        "people talking"
+      ],
+      "city_center": [
+        "brakes_squeaking",
+        "car",
+        "children voices",
+        "footsteps",
+        "large_vehicle",
+        "people talking"
+      ],
+      "grocery_store": [
+        "announcement",
+        "cash register beeping",
+        "children voices",
+        "footsteps",
+        "people talking",
+        "shopping cart"
+      ],
+      "metro_station": [
+        "children voices",
+        "door opens/closes",
+        "footsteps",
+        "metro approaching",
+        "metro leaving",
+        "people talking"
+      ],
+      "residential_area": [
+        "birds_singing",
+        "car",
+        "children voices",
+        "footsteps",
+        "people talking",
+        "wind_blowing"
+      ]
+    },
+    "recordings": {
+      "cafe_restaurant_00": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_00.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "4b43c54e9708ec1acd4674e1f1838f0aa0861f3c1a4d09b367a2016c3174cf00",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 181,
+        "max_annotation_end_seconds": 181.0,
+        "rows": 1073,
+        "positive_soft_rows": 1073,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 153,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_04": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_04.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "9191afecefc9ed7ed2c415465caa7e2127e3a293acf94146c2fb447196133c53",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 182,
+        "max_annotation_end_seconds": 182.0,
+        "rows": 1086,
+        "positive_soft_rows": 1086,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 192,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_06": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_06.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "e5addce21a43868700be6b1cbf7b2cf0b576af3a7823d465a289936aa50e4050",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 301,
+        "max_annotation_end_seconds": 301.0,
+        "rows": 1794,
+        "positive_soft_rows": 1794,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 241,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_07": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_07.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "6f8a091def134c40b05ec178bdb1240be0e2cd4703b4f9a4da52089069ac5384",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 301,
+        "max_annotation_end_seconds": 301.0,
+        "rows": 1802,
+        "positive_soft_rows": 1802,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 351,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_08": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_08.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "37189b9eada2c6da1464b873e25f965820e6d2506befe88fecdd10e2c9e19782",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 243,
+        "max_annotation_end_seconds": 243.0,
+        "rows": 1449,
+        "positive_soft_rows": 1449,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 266,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_10": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_10.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "fd0f94c19c3187e73f38772f3a86d10c5cf976d462bca94cd55eb400af8b5656",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 241,
+        "max_annotation_end_seconds": 241.0,
+        "rows": 1438,
+        "positive_soft_rows": 1438,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 247,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_11": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_11.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "e31c193e28db5a649cbc0c2279d539480c1c11912da9c406d3906b1b73df67a5",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1435,
+        "positive_soft_rows": 1435,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 252,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_12": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_12.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "f4b531a1bcd5f05a54e1ca3462c07d77b61bd6d9b56f70717436379607657709",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 210,
+        "max_annotation_end_seconds": 210.0,
+        "rows": 1250,
+        "positive_soft_rows": 1250,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 221,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_13": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_13.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "37c48b4ec0b037b136aaf75bb71057c791c333f60fa5bc4039fa87aeabb9d32c",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 211,
+        "max_annotation_end_seconds": 211.0,
+        "rows": 1260,
+        "positive_soft_rows": 1260,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 192,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "cafe_restaurant_14": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_cafe_restaurant/cafe_restaurant_14.txt",
+        "scene": "cafe_restaurant",
+        "sha256": "71da412bc37bcaf2e1b219241bb4a4b92ab7f08a25b766c139cbbccfe24d3174",
+        "observed_labels": [
+          "children voices",
+          "coffee machine",
+          "cutlery and dishes",
+          "footsteps",
+          "furniture dragging",
+          "people talking"
+        ],
+        "unique_time_bins": 210,
+        "max_annotation_end_seconds": 210.0,
+        "rows": 1250,
+        "positive_soft_rows": 1250,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 229,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "door opens/closes",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_02": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_02.txt",
+        "scene": "city_center",
+        "sha256": "4d99742f3232b5dc43503a56332fba9067b12d5736cf67d7a816da3402e8192b",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 300,
+        "max_annotation_end_seconds": 300.0,
+        "rows": 1766,
+        "positive_soft_rows": 1766,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 459,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_04": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_04.txt",
+        "scene": "city_center",
+        "sha256": "f4532327155ebc39842dad09bb57923f8885f1c71e19bc41f897928bf73510b6",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 241,
+        "max_annotation_end_seconds": 241.0,
+        "rows": 1431,
+        "positive_soft_rows": 1431,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 589,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_05": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_05.txt",
+        "scene": "city_center",
+        "sha256": "a1ba9df87a4c096004475a840f293714ca44e60852fae5c42bfee3cbd8dd8d5d",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1396,
+        "positive_soft_rows": 1396,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 389,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_06": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_06.txt",
+        "scene": "city_center",
+        "sha256": "1245ec1ba02e37144279f2c9af99f22c6cb63fb2bb601cff083a8679cee28601",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1413,
+        "positive_soft_rows": 1413,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 505,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_07": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_07.txt",
+        "scene": "city_center",
+        "sha256": "460030f206de385a97f33f3a9f3c4bf7426339e52ac47baf7a836cd66d318c61",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 241,
+        "max_annotation_end_seconds": 241.0,
+        "rows": 1393,
+        "positive_soft_rows": 1393,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 263,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_09": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_09.txt",
+        "scene": "city_center",
+        "sha256": "cca3eaf35f1be93f10bd190a7b47c08ebc10ad0c6a711fbf29cf5f86a6a49a63",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 210,
+        "max_annotation_end_seconds": 210.0,
+        "rows": 1248,
+        "positive_soft_rows": 1248,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 501,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_10": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_10.txt",
+        "scene": "city_center",
+        "sha256": "612a0f72912a6af1c45c8756c592ee6bae37c617bf1f3c5478ce4155063571a2",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1420,
+        "positive_soft_rows": 1420,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 369,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_11": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_11.txt",
+        "scene": "city_center",
+        "sha256": "dc18f3d5cb947b6a9f90d5cbfcf1c3362349c6c844edecfa3cf8144fe647de3c",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 241,
+        "max_annotation_end_seconds": 241.0,
+        "rows": 1405,
+        "positive_soft_rows": 1405,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 299,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_12": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_12.txt",
+        "scene": "city_center",
+        "sha256": "7ecdc930cbdde80c8112eedf7f03110dc42dccaea40be82ed6b1aa4490ad09e8",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1383,
+        "positive_soft_rows": 1383,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 374,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "city_center_14": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_city_center/city_center_14.txt",
+        "scene": "city_center",
+        "sha256": "36ad311b59b28f9d6427ce8d5f79ea00b18c382c6d18ac5e82e968f29b74d64e",
+        "observed_labels": [
+          "brakes_squeaking",
+          "car",
+          "children voices",
+          "footsteps",
+          "large_vehicle",
+          "people talking"
+        ],
+        "unique_time_bins": 181,
+        "max_annotation_end_seconds": 181.0,
+        "rows": 1071,
+        "positive_soft_rows": 1071,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 442,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_00": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_00.txt",
+        "scene": "grocery_store",
+        "sha256": "34d7dfd556db13e6506eb9c176108668592ee4423a5a1373fcc17bc2ea7bc641",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 181,
+        "max_annotation_end_seconds": 181.0,
+        "rows": 1076,
+        "positive_soft_rows": 1076,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 163,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_01": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_01.txt",
+        "scene": "grocery_store",
+        "sha256": "e7d20137852ef4b6eb6e32a609d670de38fd65b3ebf887a1e31e1813c267dbab",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 301,
+        "max_annotation_end_seconds": 301.0,
+        "rows": 1798,
+        "positive_soft_rows": 1798,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 295,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_02": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_02.txt",
+        "scene": "grocery_store",
+        "sha256": "28240187d1e0d12f283d74b7bbef75f2629d0c5029b3f8c3fcc7d28cbbc1f36f",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 302,
+        "max_annotation_end_seconds": 302.0,
+        "rows": 1805,
+        "positive_soft_rows": 1805,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 316,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_03": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_03.txt",
+        "scene": "grocery_store",
+        "sha256": "1da3496d9e68be7cd0784822b7f1427865c1c2468c68fd55a0ca13ce50e87e06",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 182,
+        "max_annotation_end_seconds": 182.0,
+        "rows": 1089,
+        "positive_soft_rows": 1089,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 166,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_04": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_04.txt",
+        "scene": "grocery_store",
+        "sha256": "fe6730d2237415f5580e2d5863829a40c94023cede07921aa80b48d860713632",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 182,
+        "max_annotation_end_seconds": 182.0,
+        "rows": 1075,
+        "positive_soft_rows": 1075,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 188,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_08": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_08.txt",
+        "scene": "grocery_store",
+        "sha256": "3a096311b70b2aceb870c9de37581b5d1501b69b44c88b40e48fe5bd6bc1f878",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 211,
+        "max_annotation_end_seconds": 211.0,
+        "rows": 1254,
+        "positive_soft_rows": 1254,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 196,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_09": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_09.txt",
+        "scene": "grocery_store",
+        "sha256": "ed62c126a5ff8fb98346c597a88c0ec3f9e361b3debf768b5eca4c108e6f2a4b",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1420,
+        "positive_soft_rows": 1420,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 256,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_11": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_11.txt",
+        "scene": "grocery_store",
+        "sha256": "1dbc2ff15b916ddceeb8dd6ec6d209bb05548fdf186ccbbe23e2b42de64d344a",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 212,
+        "max_annotation_end_seconds": 212.0,
+        "rows": 1253,
+        "positive_soft_rows": 1253,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 212,
+        "exact_threshold_rows": 0,
+        "unit_interval_roundoff_rows": 1,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "grocery_store_12": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_grocery_store/grocery_store_12.txt",
+        "scene": "grocery_store",
+        "sha256": "e3b9f77520864e132b0cadaa50c52c5b15bd6f02049759b70b66c904b9f4019d",
+        "observed_labels": [
+          "announcement",
+          "cash register beeping",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "shopping cart"
+        ],
+        "unique_time_bins": 180,
+        "max_annotation_end_seconds": 180.0,
+        "rows": 1061,
+        "positive_soft_rows": 1061,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 134,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_00": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_00.txt",
+        "scene": "metro_station",
+        "sha256": "9bf25765db864740e4489c5233befdc88a7ead2d8a60a015dcd01d45fc9641cd",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 300,
+        "max_annotation_end_seconds": 300.0,
+        "rows": 1781,
+        "positive_soft_rows": 1781,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 268,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_01": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_01.txt",
+        "scene": "metro_station",
+        "sha256": "f06c3a3f0cd2c034ddfcd9ef46b6d9603f23f4f0cf0d5ba259e65ed6eaeaccc2",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 301,
+        "max_annotation_end_seconds": 301.0,
+        "rows": 1770,
+        "positive_soft_rows": 1770,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 277,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_02": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_02.txt",
+        "scene": "metro_station",
+        "sha256": "1a7518b4c2b637dca8a79ff20777976bf856c3fc30e497f3ba48cc917e6c24a4",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 300,
+        "max_annotation_end_seconds": 300.0,
+        "rows": 1764,
+        "positive_soft_rows": 1764,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 256,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_04": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_04.txt",
+        "scene": "metro_station",
+        "sha256": "caf7a4166c317dcdb4789780a2c76de7a0f01c1481613f0120522cab2f2e6e9e",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 300,
+        "max_annotation_end_seconds": 300.0,
+        "rows": 1784,
+        "positive_soft_rows": 1784,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 346,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_05": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_05.txt",
+        "scene": "metro_station",
+        "sha256": "962e4566df936fb760f820ad9a172dfee6e20725c52355792bee1e4ed3c7cda9",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 240,
+        "max_annotation_end_seconds": 240.0,
+        "rows": 1383,
+        "positive_soft_rows": 1383,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 239,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_07": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_07.txt",
+        "scene": "metro_station",
+        "sha256": "b1fc6919d351921a372f3966cdcb4a0e7bfe82eed0855c3591cbe865bba53b9b",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 270,
+        "max_annotation_end_seconds": 270.0,
+        "rows": 1599,
+        "positive_soft_rows": 1599,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 169,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_10": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_10.txt",
+        "scene": "metro_station",
+        "sha256": "044eae497e1026c3c04c1fac73a0a47747da8813d2f4f6e191140d1585bbe521",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 300,
+        "max_annotation_end_seconds": 300.0,
+        "rows": 1796,
+        "positive_soft_rows": 1796,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 276,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_11": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_11.txt",
+        "scene": "metro_station",
+        "sha256": "6d6f929090100b889f1ab0bf585823cd9c186e1aeb74a80e2f59ebb3cfc52d67",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 183,
+        "max_annotation_end_seconds": 183.0,
+        "rows": 1083,
+        "positive_soft_rows": 1083,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 147,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "metro_station_12": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_metro_station/metro_station_12.txt",
+        "scene": "metro_station",
+        "sha256": "7ce2ea533fc08b985ec170fb5f72aebb60d32474a33e035cb70a022fe12c8959",
+        "observed_labels": [
+          "children voices",
+          "door opens/closes",
+          "footsteps",
+          "metro approaching",
+          "metro leaving",
+          "people talking"
+        ],
+        "unique_time_bins": 210,
+        "max_annotation_end_seconds": 210.0,
+        "rows": 1245,
+        "positive_soft_rows": 1245,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 252,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "birds_singing",
+          "brakes_squeaking",
+          "car",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "furniture dragging",
+          "large_vehicle",
+          "shopping cart",
+          "wind_blowing"
+        ]
+      },
+      "residential_area_00": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_00.txt",
+        "scene": "residential_area",
+        "sha256": "f21e0f76118d6960397e4607eb890bf438473b40183fb1206f066a4179ab234c",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 183,
+        "max_annotation_end_seconds": 183.0,
+        "rows": 1077,
+        "positive_soft_rows": 1077,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 257,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_01": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_01.txt",
+        "scene": "residential_area",
+        "sha256": "a2cc1fda78970a8abe58fa08b1ca020b72ad237e6b8d9db15d63bfa318261d15",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 184,
+        "max_annotation_end_seconds": 184.0,
+        "rows": 1054,
+        "positive_soft_rows": 1054,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 260,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_03": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_03.txt",
+        "scene": "residential_area",
+        "sha256": "1f11d478138e85cbfa4b2c8bac41dc6267067db542238299a6223026c34e23d5",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 205,
+        "max_annotation_end_seconds": 205.0,
+        "rows": 1192,
+        "positive_soft_rows": 1192,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 219,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_04": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_04.txt",
+        "scene": "residential_area",
+        "sha256": "68049378d0d929ab0a8b4f577449eaf5cda4c157ca1c64cf0e327615e5b13ca9",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 229,
+        "max_annotation_end_seconds": 229.0,
+        "rows": 1335,
+        "positive_soft_rows": 1335,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 451,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_05": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_05.txt",
+        "scene": "residential_area",
+        "sha256": "dd2ea85fc7e079ba6edd4b86ef1a407129d0350ceccf0cbbc251b72c32b191cf",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 210,
+        "max_annotation_end_seconds": 210.0,
+        "rows": 1223,
+        "positive_soft_rows": 1223,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 366,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_06": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_06.txt",
+        "scene": "residential_area",
+        "sha256": "25825cd7c38ede8dd095bac59d3aab4399240114041e3472394ba50037a8cf26",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 215,
+        "max_annotation_end_seconds": 215.0,
+        "rows": 1284,
+        "positive_soft_rows": 1284,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 320,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_07": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_07.txt",
+        "scene": "residential_area",
+        "sha256": "ff7137753dc8180e4e2feec7b9b827b9be166f5835d3968d92c4b1c5525f6a40",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 215,
+        "max_annotation_end_seconds": 215.0,
+        "rows": 1279,
+        "positive_soft_rows": 1279,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 323,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_08": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_08.txt",
+        "scene": "residential_area",
+        "sha256": "4f753d424cbbf40a7c112b26e25e1a56a125c9db7b9b32258db83652de8c18d6",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 224,
+        "max_annotation_end_seconds": 224.0,
+        "rows": 1319,
+        "positive_soft_rows": 1319,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 334,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_09": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_09.txt",
+        "scene": "residential_area",
+        "sha256": "5578e79c5e9482d47343fc27ae44f59d9e42c6c1352ac9b5124a3703af943018",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 197,
+        "max_annotation_end_seconds": 197.0,
+        "rows": 1163,
+        "positive_soft_rows": 1163,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 284,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_12": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_12.txt",
+        "scene": "residential_area",
+        "sha256": "edc64e052500a88472d1e9c7239ab832e540ade7955f659a39bc516dff9f483f",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 201,
+        "max_annotation_end_seconds": 201.0,
+        "rows": 1178,
+        "positive_soft_rows": 1178,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 284,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      },
+      "residential_area_14": {
+        "path": "data/raw/development_annotation/development_annotation/soft_labels_residential_area/residential_area_14.txt",
+        "scene": "residential_area",
+        "sha256": "dc01012f5568f8331d119b39c4e55c84c87c23b6238d7d41601645c3db36032a",
+        "observed_labels": [
+          "birds_singing",
+          "car",
+          "children voices",
+          "footsteps",
+          "people talking",
+          "wind_blowing"
+        ],
+        "unique_time_bins": 217,
+        "max_annotation_end_seconds": 217.0,
+        "rows": 1256,
+        "positive_soft_rows": 1256,
+        "explicit_zero_rows": 0,
+        "hard_positive_rows": 409,
+        "exact_threshold_rows": 0,
+        "official_classes_without_rows": [
+          "announcement",
+          "brakes_squeaking",
+          "cash register beeping",
+          "coffee machine",
+          "cutlery and dishes",
+          "door opens/closes",
+          "furniture dragging",
+          "large_vehicle",
+          "metro approaching",
+          "metro leaving",
+          "shopping cart"
+        ]
+      }
+    },
+    "absence_interpretation": "No row is not an independently verified negative; scene vocabularies show observed labels, not proof that other sounds cannot occur."
+  },
+  "audio": {
+    "wav_paths_found": 49,
+    "headers_read": 49,
+    "header_errors": [],
+    "complete_against_annotations": true,
+    "missing_audio_ids": [],
+    "audio_without_annotation": [],
+    "total_duration_seconds": 11391.541405895692,
+    "recordings": {
+      "cafe_restaurant_00": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_00.wav",
+        "frames": 8002304,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 181.45814058956915,
+        "file_bytes": 48013868,
+        "annotation_end_minus_audio_seconds": -0.4581405895691546
+      },
+      "cafe_restaurant_04": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_04.wav",
+        "frames": 8043520,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 182.39274376417234,
+        "file_bytes": 48261164,
+        "annotation_end_minus_audio_seconds": -0.39274376417233725
+      },
+      "cafe_restaurant_06": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_06.wav",
+        "frames": 13274624,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 301.0118820861678,
+        "file_bytes": 79647788,
+        "annotation_end_minus_audio_seconds": -0.011882086167815942
+      },
+      "cafe_restaurant_07": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_07.wav",
+        "frames": 13283328,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 301.2092517006803,
+        "file_bytes": 79700012,
+        "annotation_end_minus_audio_seconds": -0.20925170068028365
+      },
+      "cafe_restaurant_08": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_08.wav",
+        "frames": 10726400,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 243.22902494331066,
+        "file_bytes": 64358444,
+        "annotation_end_minus_audio_seconds": -0.22902494331066237
+      },
+      "cafe_restaurant_10": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_10.wav",
+        "frames": 10650880,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 241.51655328798185,
+        "file_bytes": 63905324,
+        "annotation_end_minus_audio_seconds": -0.51655328798185
+      },
+      "cafe_restaurant_11": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_11.wav",
+        "frames": 10611200,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.61678004535148,
+        "file_bytes": 63667244,
+        "annotation_end_minus_audio_seconds": -0.6167800453514758
+      },
+      "cafe_restaurant_12": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_12.wav",
+        "frames": 9289984,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 210.6572335600907,
+        "file_bytes": 55739948,
+        "annotation_end_minus_audio_seconds": -0.6572335600907024
+      },
+      "cafe_restaurant_13": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_13.wav",
+        "frames": 9326848,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 211.49315192743765,
+        "file_bytes": 55961132,
+        "annotation_end_minus_audio_seconds": -0.49315192743765124
+      },
+      "cafe_restaurant_14": {
+        "path": "data/raw/development_audio/development_audio/cafe_restaurant/cafe_restaurant_14.wav",
+        "frames": 9289216,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 210.6398185941043,
+        "file_bytes": 55735340,
+        "annotation_end_minus_audio_seconds": -0.6398185941042982
+      },
+      "city_center_02": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_02.wav",
+        "frames": 13272064,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 300.95383219954647,
+        "file_bytes": 79632428,
+        "annotation_end_minus_audio_seconds": -0.9538321995464685
+      },
+      "city_center_04": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_04.wav",
+        "frames": 10634752,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 241.15083900226756,
+        "file_bytes": 63808556,
+        "annotation_end_minus_audio_seconds": -0.15083900226755986
+      },
+      "city_center_05": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_05.wav",
+        "frames": 10609152,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.57034013605443,
+        "file_bytes": 63654956,
+        "annotation_end_minus_audio_seconds": -0.5703401360544262
+      },
+      "city_center_06": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_06.wav",
+        "frames": 10619648,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.8083446712018,
+        "file_bytes": 63717932,
+        "annotation_end_minus_audio_seconds": -0.8083446712018088
+      },
+      "city_center_07": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_07.wav",
+        "frames": 10670080,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 241.95192743764173,
+        "file_bytes": 64020524,
+        "annotation_end_minus_audio_seconds": -0.9519274376417286
+      },
+      "city_center_09": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_09.wav",
+        "frames": 9298944,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 210.8604081632653,
+        "file_bytes": 55793708,
+        "annotation_end_minus_audio_seconds": -0.8604081632653049
+      },
+      "city_center_10": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_10.wav",
+        "frames": 10609152,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.57034013605443,
+        "file_bytes": 63654956,
+        "annotation_end_minus_audio_seconds": -0.5703401360544262
+      },
+      "city_center_11": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_11.wav",
+        "frames": 10661376,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 241.75455782312926,
+        "file_bytes": 63968300,
+        "annotation_end_minus_audio_seconds": -0.7545578231292609
+      },
+      "city_center_12": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_12.wav",
+        "frames": 10610944,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.61097505668934,
+        "file_bytes": 63665708,
+        "annotation_end_minus_audio_seconds": -0.610975056689341
+      },
+      "city_center_14": {
+        "path": "data/raw/development_audio/development_audio/city_center/city_center_14.wav",
+        "frames": 7993856,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 181.26657596371882,
+        "file_bytes": 47963180,
+        "annotation_end_minus_audio_seconds": -0.26657596371882164
+      },
+      "grocery_store_00": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_00.wav",
+        "frames": 8002560,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 181.4639455782313,
+        "file_bytes": 48015404,
+        "annotation_end_minus_audio_seconds": -0.46394557823128935
+      },
+      "grocery_store_01": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_01.wav",
+        "frames": 13286400,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 301.27891156462584,
+        "file_bytes": 79718444,
+        "annotation_end_minus_audio_seconds": -0.27891156462584377
+      },
+      "grocery_store_02": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_02.wav",
+        "frames": 13327104,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 302.20190476190476,
+        "file_bytes": 79962668,
+        "annotation_end_minus_audio_seconds": -0.20190476190475692
+      },
+      "grocery_store_03": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_03.wav",
+        "frames": 8030976,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 182.1082993197279,
+        "file_bytes": 48185900,
+        "annotation_end_minus_audio_seconds": -0.10829931972790519
+      },
+      "grocery_store_04": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_04.wav",
+        "frames": 8029952,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 182.08507936507937,
+        "file_bytes": 48179756,
+        "annotation_end_minus_audio_seconds": -0.0850793650793662
+      },
+      "grocery_store_08": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_08.wav",
+        "frames": 9312512,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 211.16807256235828,
+        "file_bytes": 55875116,
+        "annotation_end_minus_audio_seconds": -0.16807256235827595
+      },
+      "grocery_store_09": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_09.wav",
+        "frames": 10610432,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.59936507936507,
+        "file_bytes": 63662636,
+        "annotation_end_minus_audio_seconds": -0.5993650793650716
+      },
+      "grocery_store_11": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_11.wav",
+        "frames": 9349376,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 212.00399092970522,
+        "file_bytes": 56096300,
+        "annotation_end_minus_audio_seconds": -0.003990929705224744
+      },
+      "grocery_store_12": {
+        "path": "data/raw/development_audio/development_audio/grocery_store/grocery_store_12.wav",
+        "frames": 7973888,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 180.81378684807257,
+        "file_bytes": 47843372,
+        "annotation_end_minus_audio_seconds": -0.8137868480725672
+      },
+      "metro_station_00": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_00.wav",
+        "frames": 13265920,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 300.81451247165535,
+        "file_bytes": 79595564,
+        "annotation_end_minus_audio_seconds": -0.8145124716553482
+      },
+      "metro_station_01": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_01.wav",
+        "frames": 13287936,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 301.31374149659865,
+        "file_bytes": 79727660,
+        "annotation_end_minus_audio_seconds": -0.31374149659865225
+      },
+      "metro_station_02": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_02.wav",
+        "frames": 13243136,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 300.29786848072564,
+        "file_bytes": 79458860,
+        "annotation_end_minus_audio_seconds": -0.29786848072564
+      },
+      "metro_station_04": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_04.wav",
+        "frames": 13255168,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 300.5707029478458,
+        "file_bytes": 79531052,
+        "annotation_end_minus_audio_seconds": -0.5707029478458026
+      },
+      "metro_station_05": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_05.wav",
+        "frames": 10606592,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 240.5122902494331,
+        "file_bytes": 63639596,
+        "annotation_end_minus_audio_seconds": -0.5122902494331072
+      },
+      "metro_station_07": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_07.wav",
+        "frames": 11938304,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 270.70984126984126,
+        "file_bytes": 71629868,
+        "annotation_end_minus_audio_seconds": -0.7098412698412631
+      },
+      "metro_station_10": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_10.wav",
+        "frames": 13250048,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 300.45460317460316,
+        "file_bytes": 79500332,
+        "annotation_end_minus_audio_seconds": -0.45460317460316446
+      },
+      "metro_station_11": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_11.wav",
+        "frames": 8107264,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 183.8381859410431,
+        "file_bytes": 48643628,
+        "annotation_end_minus_audio_seconds": -0.8381859410430934
+      },
+      "metro_station_12": {
+        "path": "data/raw/development_audio/development_audio/metro_station/metro_station_12.wav",
+        "frames": 9283328,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 210.50630385487528,
+        "file_bytes": 55700012,
+        "annotation_end_minus_audio_seconds": -0.5063038548752843
+      },
+      "residential_area_00": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_00.wav",
+        "frames": 8082176,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 183.2692970521542,
+        "file_bytes": 48493100,
+        "annotation_end_minus_audio_seconds": -0.26929705215420086
+      },
+      "residential_area_01": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_01.wav",
+        "frames": 8119040,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 184.10521541950112,
+        "file_bytes": 48714284,
+        "annotation_end_minus_audio_seconds": -0.10521541950112123
+      },
+      "residential_area_03": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_03.wav",
+        "frames": 9046016,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 205.12507936507936,
+        "file_bytes": 54276140,
+        "annotation_end_minus_audio_seconds": -0.12507936507935824
+      },
+      "residential_area_04": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_04.wav",
+        "frames": 10116864,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 229.4073469387755,
+        "file_bytes": 60701228,
+        "annotation_end_minus_audio_seconds": -0.407346938775504
+      },
+      "residential_area_05": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_05.wav",
+        "frames": 9303296,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 210.95909297052154,
+        "file_bytes": 55819820,
+        "annotation_end_minus_audio_seconds": -0.9590929705215387
+      },
+      "residential_area_06": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_06.wav",
+        "frames": 9521408,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 215.9049433106576,
+        "file_bytes": 57128492,
+        "annotation_end_minus_audio_seconds": -0.9049433106575862
+      },
+      "residential_area_07": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_07.wav",
+        "frames": 9485568,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 215.09224489795918,
+        "file_bytes": 56913452,
+        "annotation_end_minus_audio_seconds": -0.09224489795917634
+      },
+      "residential_area_08": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_08.wav",
+        "frames": 9913600,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 224.79818594104307,
+        "file_bytes": 59481644,
+        "annotation_end_minus_audio_seconds": -0.7981859410430729
+      },
+      "residential_area_09": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_09.wav",
+        "frames": 8698624,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 197.24770975056688,
+        "file_bytes": 52191788,
+        "annotation_end_minus_audio_seconds": -0.2477097505668837
+      },
+      "residential_area_12": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_12.wav",
+        "frames": 8868864,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 201.10802721088436,
+        "file_bytes": 53213228,
+        "annotation_end_minus_audio_seconds": -0.10802721088435874
+      },
+      "residential_area_14": {
+        "path": "data/raw/development_audio/development_audio/residential_area/residential_area_14.wav",
+        "frames": 9572352,
+        "sample_rate_hz": 44100,
+        "channels": 2,
+        "sample_width_bytes": 3,
+        "duration_seconds": 217.06013605442178,
+        "file_bytes": 57434156,
+        "annotation_end_minus_audio_seconds": -0.0601360544217755
+      }
+    },
+    "verification_scope": "WAV headers only; compressed archive integrity belongs to fetch_data.py."
+  },
+  "splits": {
+    "available": true,
+    "folds": {
+      "1": {
+        "counts": {
+          "train": 26,
+          "val": 12,
+          "test": 11
+        },
+        "overlaps": {
+          "train_val": [],
+          "train_test": [],
+          "val_test": []
+        },
+        "duplicates": {
+          "train": [],
+          "val": [],
+          "test": []
+        },
+        "union_count": 49,
+        "valid": true,
+        "unmatched_manifest_ids": [],
+        "annotations_absent_from_manifest": []
+      },
+      "2": {
+        "counts": {
+          "train": 27,
+          "val": 12,
+          "test": 10
+        },
+        "overlaps": {
+          "train_val": [],
+          "train_test": [],
+          "val_test": []
+        },
+        "duplicates": {
+          "train": [],
+          "val": [],
+          "test": []
+        },
+        "union_count": 49,
+        "valid": true,
+        "unmatched_manifest_ids": [],
+        "annotations_absent_from_manifest": []
+      },
+      "3": {
+        "counts": {
+          "train": 27,
+          "val": 12,
+          "test": 10
+        },
+        "overlaps": {
+          "train_val": [],
+          "train_test": [],
+          "val_test": []
+        },
+        "duplicates": {
+          "train": [],
+          "val": [],
+          "test": []
+        },
+        "union_count": 49,
+        "valid": true,
+        "unmatched_manifest_ids": [],
+        "annotations_absent_from_manifest": []
+      },
+      "4": {
+        "counts": {
+          "train": 27,
+          "val": 12,
+          "test": 10
+        },
+        "overlaps": {
+          "train_val": [],
+          "train_test": [],
+          "val_test": []
+        },
+        "duplicates": {
+          "train": [],
+          "val": [],
+          "test": []
+        },
+        "union_count": 49,
+        "valid": true,
+        "unmatched_manifest_ids": [],
+        "annotations_absent_from_manifest": []
+      },
+      "5": {
+        "counts": {
+          "train": 28,
+          "val": 13,
+          "test": 8
+        },
+        "overlaps": {
+          "train_val": [],
+          "train_test": [],
+          "val_test": []
+        },
+        "duplicates": {
+          "train": [],
+          "val": [],
+          "test": []
+        },
+        "union_count": 49,
+        "valid": true,
+        "unmatched_manifest_ids": [],
+        "annotations_absent_from_manifest": []
+      }
+    },
+    "test_recordings_exactly_once": true,
+    "test_multiplicities": {
+      "cafe_restaurant_00": 1,
+      "cafe_restaurant_04": 1,
+      "cafe_restaurant_06": 1,
+      "cafe_restaurant_07": 1,
+      "cafe_restaurant_08": 1,
+      "cafe_restaurant_10": 1,
+      "cafe_restaurant_11": 1,
+      "cafe_restaurant_12": 1,
+      "cafe_restaurant_13": 1,
+      "cafe_restaurant_14": 1,
+      "city_center_02": 1,
+      "city_center_04": 1,
+      "city_center_05": 1,
+      "city_center_06": 1,
+      "city_center_07": 1,
+      "city_center_09": 1,
+      "city_center_10": 1,
+      "city_center_11": 1,
+      "city_center_12": 1,
+      "city_center_14": 1,
+      "grocery_store_00": 1,
+      "grocery_store_01": 1,
+      "grocery_store_02": 1,
+      "grocery_store_03": 1,
+      "grocery_store_04": 1,
+      "grocery_store_08": 1,
+      "grocery_store_09": 1,
+      "grocery_store_11": 1,
+      "grocery_store_12": 1,
+      "metro_station_00": 1,
+      "metro_station_01": 1,
+      "metro_station_02": 1,
+      "metro_station_04": 1,
+      "metro_station_05": 1,
+      "metro_station_07": 1,
+      "metro_station_10": 1,
+      "metro_station_11": 1,
+      "metro_station_12": 1,
+      "residential_area_00": 1,
+      "residential_area_01": 1,
+      "residential_area_03": 1,
+      "residential_area_04": 1,
+      "residential_area_05": 1,
+      "residential_area_06": 1,
+      "residential_area_07": 1,
+      "residential_area_08": 1,
+      "residential_area_09": 1,
+      "residential_area_12": 1,
+      "residential_area_14": 1
+    },
+    "interpretation": "Official recording IDs are disjoint within each fold. This does not establish independence between recording locations or capture sessions."
+  },
+  "class_contract": {
+    "schema_version": 1,
+    "soft_labels": [
+      "birds_singing",
+      "car",
+      "people talking",
+      "footsteps",
+      "children voices",
+      "wind_blowing",
+      "brakes_squeaking",
+      "large_vehicle",
+      "cutlery and dishes",
+      "furniture dragging",
+      "coffee machine",
+      "metro approaching",
+      "metro leaving",
+      "door opens/closes",
+      "announcement",
+      "shopping cart",
+      "cash register beeping"
+    ],
+    "evaluation_labels": [
+      "birds_singing",
+      "car",
+      "people talking",
+      "footsteps",
+      "children voices",
+      "wind_blowing",
+      "brakes_squeaking",
+      "large_vehicle",
+      "cutlery and dishes",
+      "metro approaching",
+      "metro leaving"
+    ],
+    "source": {
+      "url": "https://raw.githubusercontent.com/marmoi/dcase2023_task4b_baseline/1f9e1a04d03ee17d4124b3e860867e6b0ae27662/config.py",
+      "commit": "1f9e1a04d03ee17d4124b3e860867e6b0ae27662",
+      "sha256": "356ad174040fa63ffd82735698f3f3234579ffe33b58f8c2d557be1c882b2745",
+      "retrieved_at": "2026-10-12T15:22:37.894176+00:00",
+      "bytes": 1519
+    },
+    "annotation_resolution_seconds": 1,
+    "annotation_window_seconds": 10,
+    "annotation_hop_seconds": 1,
+    "training_target": "soft annotator consensus",
+    "hard_label_rule": "soft label > 0.5 (official evaluation.py)",
+    "missing_class_policy": "Missing rows or scene-unoffered classes are not verified negative observations. Official baseline zero-fills them; report this convention if adopted.",
+    "timing_interpretation": "Labels aggregate overlapping 10-second tagging windows; boundary errors describe agreement with 1-second consensus labels, not exact acoustic onset/offset."
+  },
+  "known_source_conflict": {
+    "zenodo_development_duration_seconds": 11392,
+    "readme_development_duration_seconds": 5824,
+    "resolution": "Use measured audio headers. README's 97m04s conflicts with Zenodo's 189m52s; do not silently copy either."
+  },
+  "license": {
+    "url": "https://zenodo.org/records/7244360/files/LICENSE.txt?download=1",
+    "kind": "custom experimental and non-commercial",
+    "notice": "Retain full copyright notice and source acknowledgement; keep original data local and use official download links."
+  },
+  "causal_protocol": {
+    "official_baseline_is_causal": false,
+    "reason": "Bidirectional GRU and time-centered same-padded convolution in official model.py.",
+    "threshold_policy": "Select deployment thresholds on validation; official best-threshold test F1 is an oracle diagnostic.",
+    "context_caution": "Compare 5 to 15/30 seconds as well as 1 second. Annotation aggregation spans overlapping 10-second windows; extra context may fit label smoothing rather than latent acoustic memory."
+  }
+}
