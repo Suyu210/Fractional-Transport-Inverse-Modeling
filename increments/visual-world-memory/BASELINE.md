@@ -2,11 +2,11 @@
 
 **Component:** visual-world-memory
 
-**Version:** 0.2.1
+**Version:** 0.2.2
 
 **Status:** released research baseline
 
-**Component tag:** visual-memory-v0.2.1
+**Component tag:** visual-memory-v0.2.2
 
 This directory has one research narrative, one component version and one file baseline. The [README](README.md) develops spatial alignment, finite temporal memory, long-occlusion prediction and numerical mechanisms as a single investigation. The audio increment maintains its own baseline; the repository's original transport and inverse-modeling study remains the parent FTIM baseline.
 

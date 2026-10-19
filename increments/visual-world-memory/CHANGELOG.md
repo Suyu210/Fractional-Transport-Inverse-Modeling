@@ -2,6 +2,11 @@
 
 This record tracks the visual component as a whole. Experiment dates describe completed research; the versions below identify the component snapshots.
 
+## 0.2.2 — Mathematical typesetting
+
+- Separated inline mathematics from adjacent Chinese punctuation and protected star subscripts from Markdown emphasis parsing.
+- Preserved the unified research narrative, experimental code and numerical results of 0.2.1.
+
 ## 0.2.1 — Unified research presentation
 
 - Consolidated the visual research narrative into one README, from spatial transport and finite history through long-occlusion results and mathematical mechanisms.
