@@ -4,9 +4,11 @@
 
 How can a model represent effects spread across many spatial or temporal scales while keeping computation manageable? FTIM approaches this question through a reservoir inverse problem and two subsequent studies of memory in small learning models.
 
-The reservoir baseline grew from my participation in a faculty-led project on nonlocal gas transport. It provided a foundation in fractional operators, conservative discretization and inverse modeling. Limited access to field data and the difficulty of independent validation motivated my own exploration of environmental audio and image sequences, where public data and controlled experiments make the underlying mechanisms easier to examine.
+My work on FTIM began in a faculty-led project on nonlocal gas transport, as a coauthor of the resulting manuscript. The four-continuum physical model and original spatial solver came from the supervising project; the [collaborative attribution](docs/provenance.md) accompanies the reservoir baseline. This work shaped my interest in how conservation and nonlocality survive discretization, and what observations can identify about a model.
 
-The resulting research follows a progression: give nonlocal interactions a mathematical structure, establish which historical information improves prediction, and build a compact state that retains that information as the scene changes. Audio provides the first empirical test of useful history; vision brings temporal memory and spatial transport together.
+I subsequently initiated the audio and visual studies as independent extensions. Limited access to reservoir field data and the difficulty of independent validation motivated the move to public recordings and image sequences. The question became: **which information should a small model retain, and how can mathematical structure make that memory useful under a fixed state budget?**
+
+These extensions contribute a controlled study of acoustic history, a visual memory that combines temporal decay with spatial transport, and a mathematical analysis of what its normalized state retains. The progression is from identifying useful information, to designing its representation, to explaining the resulting predictions. It carries a modeling approach from physical transport into learning: choose the relationships worth preserving, make them computable, and test their effect.
 
 ## 1. Reservoir baseline: infer nonlocal transport from production
 
@@ -43,7 +45,7 @@ The diffusion-fractional formulation reduces SSE by **50.32%** and RMSE by **29.
 
 The reservoir work suggested a broader modeling question: **which effects outside the immediate observation should a reduced model retain?** Moving to public environmental recordings makes that question experimentally accessible. A brief sound can be ambiguous; its history can reveal a persistent background or a changing event.
 
-The first audio experiment isolates the value of that history before choosing a recurrent memory. A linear ridge readout receives the current one-second log-mel feature $x_t\in\mathbb R^{48}$ and a mean of strictly earlier features:
+I designed the first audio experiment to isolate the predictive value of history while holding the readout structure fixed. A linear ridge readout receives the current one-second log-mel feature $x_t\in\mathbb R^{48}$ and a mean of strictly earlier features:
 
 ```math
 \phi_t^{(H)}=
@@ -65,7 +67,7 @@ The current-only control sets the history block to zero. Training-recording stat
 
 Thirty seconds of history reduces error by **10.24%** relative to the current second alone and **2.83%** relative to five seconds, improving 34 of 49 recordings. The score averages squared error to soft annotation targets within each recording, then weights recordings equally.
 
-Decomposing prediction error into squared mean error and centered temporal variance shows improvement in both components. This motivates a slow background estimate paired with a faster event response. **The result establishes an information target for compact memory.** The audio comparison of fractional, free, uniform and single-scale recurrent kernels is the next experiment; the [audio report](increments/audio-event-detection/reports/first_pilot.md) and [mathematical analysis](increments/audio-event-detection/docs/mathematical_scope.md) develop that step.
+Decomposing prediction error into squared mean error and centered temporal variance shows improvement in both components. This turns an empirical gain into a design principle: pair a slow background estimate with a faster event response. **The contribution is a measured information target and a concrete direction for compact memory.** The audio comparison of fractional, free, uniform and single-scale recurrent kernels is the next experiment; the [audio report](increments/audio-event-detection/reports/first_pilot.md) and [mathematical analysis](increments/audio-event-detection/docs/mathematical_scope.md) develop that step.
 
 ## 3. Visual increment: retain and transport useful history
 
@@ -73,7 +75,7 @@ Longer history helps only if the retained information stays useful. In vision, t
 
 ### A finite state across time scales
 
-A regularized fractional kernel distributes memory across many observation ages. The controlled occlusion model approximates it with four exponential modes:
+For the visual study, I developed a finite-state memory that couples multiple retention scales with motion transport. Its feature and evidence states undergo the same retention and transport, linking what is remembered to where it moves and how much evidence supports it. A regularized fractional kernel specifies retention across observation ages; the controlled occlusion model approximates it with four exponential modes:
 
 ```math
 k_\alpha(\ell)=(1+\ell)^{\alpha-1}
@@ -101,7 +103,7 @@ The write gain $g_j$ connects the stored state to the effective kernel: the moti
 
 In the earlier motion-alignment pilot, camera compensation reduced fractional-memory prediction error by **48.3%**. This established the geometric requirement: useful history must be carried to the correct location.
 
-The next experiment trained on occlusions of 1, 2 and 4 frames and tested gaps up to 32 frames. All multi-scale controls share the same four decay rates, writer and decoder architectures, and **972 KiB** recurrent state; the comparison varies whether mixture weights are fractional, uniform or freely learned. Selection uses short-gap validation. The primary result averages foreground-weighted MSE over the last four hidden frames of a 32-frame gap, across 128 test episodes and five training seeds.
+To test whether this structure supports longer prediction horizons, the next experiment trained on occlusions of 1, 2 and 4 frames and tested gaps up to 32 frames. All multi-scale controls share the same four decay rates, writer and decoder architectures, and **972 KiB** recurrent state; the comparison varies whether mixture weights are fractional, uniform or freely learned. Selection uses short-gap validation. The primary result averages foreground-weighted MSE over the last four hidden frames of a 32-frame gap, across 128 test episodes and five training seeds.
 
 | Temporal memory | State | Error at gap 32 ↓ |
 |---|---:|---:|
@@ -120,7 +122,7 @@ The fractional model has **22,619 parameters**. On an RTX 4060 Laptop GPU, its m
 
 ## What the experiments reveal about memory
 
-The close kernel comparisons make the representation itself worth examining. Fix one velocity hypothesis and its modal states at occlusion onset. Along their common transport path, with positive modal evidence, the ideal normalized feature after $h$ transitions without new observations is a convex combination of the mode contents:
+To explain the close kernel comparisons, I analyzed how the normalized readout depends on the contents and weights of its modes. Fix one velocity hypothesis and its modal states at occlusion onset. Along their common transport path, with positive modal evidence, the ideal normalized feature after $h$ transitions without new observations is a convex combination of the mode contents:
 
 ```math
 \begin{aligned}
@@ -131,7 +133,7 @@ R_h&=\sum_j\pi_j(h)r_j,
 \end{aligned}
 ```
 
-Here $z_j,e_j$ are the feature numerator and evidence at occlusion onset, and $w_j$ is a positive readout weight. When different modes hold similar content, changing their weights has little effect on the normalized feature. Changing motion and conflicting observations provide the next test of temporal selection. Evidence confidence also enters the decoder.
+Here $z_j,e_j$ are the feature numerator and evidence at occlusion onset, and $w_j$ is a positive readout weight. The sensitivity identity makes the mechanism explicit: **a temporal weight matters through its mode's current share and the difference between that mode's content and the mixture.** When modes hold similar content, changing their weights has little effect on that feature. This identifies changing motion and conflicting observations as informative next tests of temporal selection. Evidence confidence also enters the decoder.
 
 Numerical normalization matters as well. A diagnostic on frozen checkpoints lowered the denominator floor and removed roughly **70–74% of the original single-scale error gaps** to fractional memory. This leads to a concrete improvement: store normalized content and log evidence so that very small evidence values remain usable. That representation has been derived and is the next implementation step.
 
